@@ -12,6 +12,10 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.2.9
+
+An automated dependency update changes the shipped files, so this PATCH ships them.
+
 ## 0.2.8
 
 This version is a patch with no code change. The repository moved to metrograph-labs. The fields `repository`, `homepage` and `bugs` of `package.json` and the links of the README name the new repository.
