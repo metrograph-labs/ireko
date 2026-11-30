@@ -225,7 +225,7 @@ importers:
         version: 0.2.9
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.12
-        version: 0.2.36
+        version: 0.2.37
       ireko:
         specifier: workspace:*
         version: link:../ireko
@@ -256,7 +256,7 @@ importers:
         version: https://codeload.github.com/mark1russell7/cue/tar.gz/da04dd56699a2ae806ab64da5b1d677476afe69e
       '@mark1russell7/highways':
         specifier: ^0.19.3
-        version: 0.19.3(zod@4.6.6)
+        version: 0.19.5(zod@4.6.6)
       '@mark1russell7/text':
         specifier: ^0.0.28
         version: 0.0.28
@@ -1421,8 +1421,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/highways@0.19.3':
-    resolution: {integrity: sha512-JxzI20DTa9aucvbEC7TxJchHz7La+EdQPT+S920FIxdxEsRmcQ2yMd2oZxk5pVwIfDEEWVJD/pqYr/IPTvwbiw==}
+  '@mark1russell7/highways@0.19.5':
+    resolution: {integrity: sha512-hdUYSDAN5tFY1FJ8W9CsQHmUXUYf8npPs2CrRTgvyXf5Aj1xdmds+EZ534361pQO3dyfx0en3G+t6mt51YwdEQ==}
 
   '@mark1russell7/layout-contract@0.10.6':
     resolution: {integrity: sha512-/al3v3Q/DH9QvSVZdAqxjKIcoC53FfhCR6T6p819lUIMFglNswy8AaXEo3EZ7rz0xBwBj5C4X0bPLWitrcOsLg==}
@@ -1473,6 +1473,10 @@ packages:
 
   '@mark1russell7/rigor-statistics@0.2.36':
     resolution: {integrity: sha512-YXASeVRo9zfRhO+kcf1h0XpTK20rGdpN1CsB4Z/vKiC7B8T5j/drorL1EarwW8q452E554ZJvcWbJkB1ZA7gFQ==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/rigor-statistics@0.2.37':
+    resolution: {integrity: sha512-SMFOJQk+5H2Xn0gCnQrSWfmiGS8L+wNJYi2McAUtvDap6vWuGEIC28GmBKq0SOUOG6V9NSDQsPgJ72CmgTjWXQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/ste-lint@https://codeload.github.com/mark1russell7/ste-lint/tar.gz/f597d6c1e09bcfcb487bb575825d6d5f29e9e0c7':
@@ -5454,7 +5458,7 @@ snapshots:
 
   '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/da04dd56699a2ae806ab64da5b1d677476afe69e': {}
 
-  '@mark1russell7/highways@0.19.3(zod@4.6.6)':
+  '@mark1russell7/highways@0.19.5(zod@4.6.6)':
     dependencies:
       '@mark1russell7/layout-contract': 0.10.6(zod@4.6.6)
       '@mark1russell7/predicates': 0.1.5
@@ -5488,7 +5492,7 @@ snapshots:
   '@mark1russell7/rigor-bench@0.3.22(esbuild@0.28.2)':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.9
-      '@mark1russell7/rigor-statistics': 0.2.36
+      '@mark1russell7/rigor-statistics': 0.2.37
       '@mark1russell7/text': 0.0.28
     optionalDependencies:
       esbuild: 0.28.2
@@ -5502,6 +5506,10 @@ snapshots:
       '@mark1russell7/rigor-generators': 0.1.19
 
   '@mark1russell7/rigor-statistics@0.2.36':
+    dependencies:
+      '@mark1russell7/rigor-generators': 0.2.9
+
+  '@mark1russell7/rigor-statistics@0.2.37':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.9
 
