@@ -174,10 +174,10 @@ importers:
         version: 3.1.0
       '@mark1russell7/api-report':
         specifier: ^0.5.3
-        version: 0.5.28
+        version: 0.5.29
       '@mark1russell7/conventions':
-        specifier: ^0.59.0
-        version: 0.59.2
+        specifier: ^0.60.0
+        version: 0.60.0
       '@mark1russell7/cue':
         specifier: github:mark1russell7/cue#da04dd56699a2ae806ab64da5b1d677476afe69e
         version: https://codeload.github.com/mark1russell7/cue/tar.gz/da04dd56699a2ae806ab64da5b1d677476afe69e
@@ -186,7 +186,7 @@ importers:
         version: https://codeload.github.com/mark1russell7/ste-lint/tar.gz/f597d6c1e09bcfcb487bb575825d6d5f29e9e0c7
       '@mark1russell7/template-cli':
         specifier: ^0.1.2
-        version: 0.1.14
+        version: 0.1.15
       '@size-limit/preset-small-lib':
         specifier: ^14.1.0
         version: 14.1.0(size-limit@14.1.0)
@@ -222,10 +222,10 @@ importers:
         version: 0.3.23(esbuild@0.28.2)
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
-        version: 0.2.9
+        version: 0.2.10
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.12
-        version: 0.2.41
+        version: 0.2.42
       ireko:
         specifier: workspace:*
         version: link:../ireko
@@ -1397,8 +1397,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/api-report@0.5.28':
-    resolution: {integrity: sha512-YTtqBG6whqKcmpCNfwseCJ4maANljkxDy5AV70EjBsbPpEs1NznxgUh2VXaEtGTLcMSdL1mmxC/sKgxf/NDWJg==}
+  '@mark1russell7/api-report@0.5.29':
+    resolution: {integrity: sha512-sBPLqnUFfzSTt4+i6ggqibYvoAyOY3HCp9vOrnijX/sOlc8Zn8jFhGGeAlWQlfBk+wt1L0xwbbzHxz5j//3Cow==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1410,8 +1410,8 @@ packages:
     resolution: {integrity: sha512-uOqrK6ZYqgbG8DLchTU2FO8DcNeeeLbNAqR8E3YTe/HKK3rk4ZpR0M0GlYG/7ApiWfrFkVhW1rCF6opaeiL16g==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/conventions@0.59.2':
-    resolution: {integrity: sha512-bifsEeUIL6bCoVywwT7Nkfu1fd6iX9/F+xMNqPdDh+w32CqJG/hXO40n6yUA+2PjMV5rUpoYw65mDsbtHdJDJw==}
+  '@mark1russell7/conventions@0.60.0':
+    resolution: {integrity: sha512-737tvELBXguXTBb+yhLZ9YNfeH+rEbHgi3qawBbhWC5aeQ4HvN5bDBVzl+Fy28kjwmjH70zMF0OzQ2kh/yBSOA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1463,16 +1463,16 @@ packages:
     resolution: {integrity: sha512-WIo/zJhj8RRRdNCz8JKEXOMZ4iPSh1h3igFGiWgRoAZGgETPuW7bP2oBgKVbMKEHn66c+hoXuCnwrIjguBaByA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-generators@0.2.9':
-    resolution: {integrity: sha512-ssTLlGcAJ8Se13LEmj6YkkuKLtjZMtYEbZi/l/E4Y4z9pknGBepQOJzwKO3YNfPVRRwkUEvi0ECYDr7HoqsH1g==}
+  '@mark1russell7/rigor-generators@0.2.10':
+    resolution: {integrity: sha512-/exYn3Jxc2+8QyE9e6/ZC4NJt29gnFI/dgg8hrPQ32eleHoye4eDsWNIWEYXPCUisyZC08jhG8uT/s0QMbNrJQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/rigor-statistics@0.1.29':
     resolution: {integrity: sha512-Wh91NJIwxIRN3+a5V2bqUkMhdPcjHI+gVZBCnohf12ZegdSTNqGlpqS2WXYmrRVjasF9EBgm1lC8GQNYpBSg7Q==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-statistics@0.2.41':
-    resolution: {integrity: sha512-H2Jh9g/IK+ZaHUrwg/byTfeyYiOeC1U/OdeoQjooMywqjg/XVlg28SDrQO3DZNQ1OhoGoCg+vcbBeQe/LRdlfg==}
+  '@mark1russell7/rigor-statistics@0.2.42':
+    resolution: {integrity: sha512-u/C8EoqbIQk0lbb79lFaVOL0LzdvTo/T2BoPc+gwfMQsshsZ6dXDiCcyTjMC1CanpZEByV5ocNeaWaiE+z1wtA==}
     engines: {node: '>=22'}
 
   '@mark1russell7/ste-lint@https://codeload.github.com/mark1russell7/ste-lint/tar.gz/f597d6c1e09bcfcb487bb575825d6d5f29e9e0c7':
@@ -1485,8 +1485,8 @@ packages:
     resolution: {integrity: sha512-E3zTfOPDRFE/KdvETa4PqXMu5Vm9eG7Ipy+oMAptB1kDMAQX9y2By+sH17sIezHoqODFWldi2+GwPNMaW301Vg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/template-cli@0.1.14':
-    resolution: {integrity: sha512-IPmnbXKn8BWF3wPZx/qTModz5+HRdZ7On1WxePUBcsi2xbyvxlX/u9JDOUKZshz0nkzOTSWu0w7tLmER1wioEA==}
+  '@mark1russell7/template-cli@0.1.15':
+    resolution: {integrity: sha512-7OLktkqEkdnCQq/MkxVwZ87Ioni5xqPDNJicZApgRabQAjP0ZGeHR1o+cJWh01NEi92P+ia0rybLEsS2y2H7UA==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -5432,9 +5432,9 @@ snapshots:
     optionalDependencies:
       zod: 4.6.6
 
-  '@mark1russell7/api-report@0.5.28':
+  '@mark1russell7/api-report@0.5.29':
     dependencies:
-      '@mark1russell7/conventions': 0.59.2
+      '@mark1russell7/conventions': 0.60.0
 
   '@mark1russell7/code-shape@0.0.2': {}
 
@@ -5446,7 +5446,7 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@mark1russell7/conventions@0.59.2':
+  '@mark1russell7/conventions@0.60.0':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
       '@mark1russell7/text': 0.0.28
@@ -5458,8 +5458,8 @@ snapshots:
     dependencies:
       '@mark1russell7/layout-contract': 0.10.6(zod@4.6.6)
       '@mark1russell7/predicates': 0.1.5
-      '@mark1russell7/rigor-generators': 0.2.9
-      '@mark1russell7/rigor-statistics': 0.2.41
+      '@mark1russell7/rigor-generators': 0.2.10
+      '@mark1russell7/rigor-statistics': 0.2.42
     transitivePeerDependencies:
       - zod
 
@@ -5487,23 +5487,23 @@ snapshots:
 
   '@mark1russell7/rigor-bench@0.3.23(esbuild@0.28.2)':
     dependencies:
-      '@mark1russell7/rigor-generators': 0.2.9
-      '@mark1russell7/rigor-statistics': 0.2.41
+      '@mark1russell7/rigor-generators': 0.2.10
+      '@mark1russell7/rigor-statistics': 0.2.42
       '@mark1russell7/text': 0.0.28
     optionalDependencies:
       esbuild: 0.28.2
 
   '@mark1russell7/rigor-generators@0.1.19': {}
 
-  '@mark1russell7/rigor-generators@0.2.9': {}
+  '@mark1russell7/rigor-generators@0.2.10': {}
 
   '@mark1russell7/rigor-statistics@0.1.29':
     dependencies:
       '@mark1russell7/rigor-generators': 0.1.19
 
-  '@mark1russell7/rigor-statistics@0.2.41':
+  '@mark1russell7/rigor-statistics@0.2.42':
     dependencies:
-      '@mark1russell7/rigor-generators': 0.2.9
+      '@mark1russell7/rigor-generators': 0.2.10
 
   '@mark1russell7/ste-lint@https://codeload.github.com/mark1russell7/ste-lint/tar.gz/f597d6c1e09bcfcb487bb575825d6d5f29e9e0c7':
     dependencies:
@@ -5514,7 +5514,7 @@ snapshots:
       '@mark1russell7/rigor-generators': 0.1.19
       '@mark1russell7/rigor-statistics': 0.1.29
 
-  '@mark1russell7/template-cli@0.1.14':
+  '@mark1russell7/template-cli@0.1.15':
     dependencies:
       '@clack/prompts': 1.8.1
 
