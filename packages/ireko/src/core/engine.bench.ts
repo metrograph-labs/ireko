@@ -33,7 +33,7 @@ const SIZES = [
   { name: "11111 nodes", depth: 4 },
 ];
 
-for (const strategy of ["grid", "radial", "tree", "layers"]) {
+for (const strategy of ["grid", "radial", "tree", "layers", "columns"]) {
   test(`the strategy ${strategy}`, async ({ bench }) => {
     const cases = SIZES.flatMap((s) =>
       (["linked", "nested"] as const).map((mode) => {

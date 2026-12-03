@@ -42,6 +42,7 @@ const grid: Builder<GridOptions>;
 const radial: Builder<RadialOptions>;
 const tree: Builder<TreeOptions>;
 const layers: Builder<LayersOptions>;
+const columns: Builder<ColumnsOptions>;
 function builder<O>(type: string): Builder<O>; // a builder for a strategy that you register
 function node(id: string, options?: Omit<ContainerOptions, "gap" | "padding" | "header">): NodeSpec;
 
@@ -70,7 +71,8 @@ const gridStrategy: Strategy<GridOptions>;
 const radialStrategy: Strategy<RadialOptions>;
 const treeStrategy: Strategy<TreeOptions>;
 const layersStrategy: Strategy<LayersOptions>;
-const BUILTIN_STRATEGY_NAMES: readonly string[]; // grid, radial, tree, layers
+const columnsStrategy: Strategy<ColumnsOptions>;
+const BUILTIN_STRATEGY_NAMES: readonly string[]; // grid, radial, tree, layers, columns
 const straight: Router;
 const orthogonal: Router;
 const avoid: Router;      // around the other boxes

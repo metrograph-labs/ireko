@@ -76,6 +76,20 @@ const layersLayout = fc.record(
   { requiredKeys: ["type"] },
 );
 
+const columnsLayout = fc.record(
+  {
+    type: fc.constant("columns"),
+    columns: fc.integer({ min: 0, max: 6 }),
+    shape: fc.constantFrom(0.5, 0.8, 1, 2),
+    justify: fc.constantFrom("start", "center", "end"),
+    side: fc.constantFrom("bottom", "top", "left", "right"),
+    distance: fc.integer({ min: 0, max: 40 }),
+    gap: fc.integer({ min: 0, max: 40 }),
+    padding: fc.integer({ min: 0, max: 40 }),
+  },
+  { requiredKeys: ["type"] },
+);
+
 const forceLayout = fc.record(
   {
     type: fc.constant("force"),
@@ -94,7 +108,7 @@ const size = fc.record({ width: fc.integer({ min: 4, max: 300 }), height: fc.int
 function shape(depth: number, settings: Required<TreeSettings>): fc.Arbitrary<Shape> {
   const children = depth <= 0 ? fc.constant([]) : fc.array(shape(depth - 1, settings), { maxLength: settings.maxChildren });
   return fc.record({
-    layout: settings.force ? fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout, forceLayout) : fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout),
+    layout: settings.force ? fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout, columnsLayout, forceLayout) : fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout, columnsLayout),
     mode: fc.constantFrom<Mode>("nested", "linked"),
     fit: fc.option(fc.constantFrom(...settings.fits), { nil: undefined }),
     size: fc.option(size, { nil: undefined }),
