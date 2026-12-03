@@ -124,7 +124,7 @@ describe("force", () => {
   });
 
   it("refuses a start that is not id or order with a finding of the engine", () => {
-    const out = engine.layout({ root: { id: "r", layout: { type: "force", start: "weight" } as never, mode: "nested", children: ["a", "b"].map((id) => ({ id, size: { width: 80, height: 40 } })) } });
+    const out = engine.layout({ root: { id: "r", layout: { type: "force", start: "weight" }, mode: "nested", children: ["a", "b"].map((id) => ({ id, size: { width: 80, height: 40 } })) } });
     expect(out.issues.map((i) => i.code)).toContain("INVALID_OPTION");
   });
 
