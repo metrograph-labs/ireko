@@ -84,19 +84,19 @@ jobs:
       - run: pnpm --filter @ireko/site exec playwright install --with-deps chromium
       - run: pnpm --filter @ireko/site og
       # The Releases page and the Status page. The list comes from the changelog, the tags and npm at each build.
-      - uses: mark1russell7/template/.github/actions/site-pages@70f126c78c99415b9d00c3b2a0f1e7dac8d3eb5d # main
+      - uses: mark1russell7/template/.github/actions/site-pages@8a9d8ff3dcf942949dfd77b7303578a7fdc51ba9 # main
         with:
           out: packages/site/dist
           packages: ireko
           changesets: packages/ireko/CHANGELOG.md
           site-name: ireko
       # A failed check stops the deployment. The artifact site-check has the screenshots.
-      - uses: mark1russell7/template/.github/actions/site-check@70f126c78c99415b9d00c3b2a0f1e7dac8d3eb5d # main
+      - uses: mark1russell7/template/.github/actions/site-check@8a9d8ff3dcf942949dfd77b7303578a7fdc51ba9 # main
         with:
           out: packages/site/dist
           site-check-pages: /,/playground/,/releases/,/status/
       # Old data on a page, or an old engine, stops the deployment
-      - uses: mark1russell7/template/.github/actions/data-stamps@70f126c78c99415b9d00c3b2a0f1e7dac8d3eb5d # main
+      - uses: mark1russell7/template/.github/actions/data-stamps@8a9d8ff3dcf942949dfd77b7303578a7fdc51ba9 # main
         with:
           stamps: packages/site/dist/data-stamps.json
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
