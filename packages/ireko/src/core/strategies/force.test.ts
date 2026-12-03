@@ -101,6 +101,33 @@ describe("force", () => {
     }), { numRuns: 100 });
   });
 
+  it("with start order, puts the children in the start grid in their order, from the top left", () => {
+    // With no force steps, the result is the start grid. The ids are in the reverse of the order of the children.
+    const list = ["e", "d", "c", "b", "a"].map((id) => leaf(id));
+    const out = arrange(list, [], "nested", { start: "order", iterations: 0 });
+    const cell = { x: 100 + 10, y: 50 + 10 };
+    const grid = [0, 1, 2, 3, 4].map((place) => ({ x: (place % 3) * cell.x, y: Math.floor(place / 3) * cell.y }));
+    expect(out.offsets).toEqual(grid);
+    // With start id, the child "a" (the last child) takes the first cell.
+    const byIds = arrange(list, [], "nested", { iterations: 0 });
+    expect(byIds.offsets[4]).toEqual({ x: 0, y: 0 });
+    expect(byIds.offsets[0]).toEqual(grid[4]);
+  });
+
+  it("with start order, makes a start grid that follows the order of the children and not the identifiers", () => {
+    // The relaxation itself reads the identifiers, so the property holds for the start grid: no force steps.
+    fc.assert(fc.property(withEdges, ([list, edges]) => {
+      const renamed = list.map((c, i) => ({ ...c, id: `z${String(list.length - i).padStart(2, "0")}` }));
+      const start = { start: "order", iterations: 0 } as const;
+      expect(arrange(renamed, edges, "nested", start).offsets).toEqual(arrange(list, edges, "nested", start).offsets);
+    }), { numRuns: 50 });
+  });
+
+  it("refuses a start that is not id or order with a finding of the engine", () => {
+    const out = engine.layout({ root: { id: "r", layout: { type: "force", start: "weight" } as never, mode: "nested", children: ["a", "b"].map((id) => ({ id, size: { width: 80, height: 40 } })) } });
+    expect(out.issues.map((i) => i.code)).toContain("INVALID_OPTION");
+  });
+
   it("gives the same positions after a new name for each child that keeps the order of the identifiers", () => {
     fc.assert(fc.property(withEdges, ([list, edges]) => {
       const renamed = list.map((c) => ({ ...c, id: `node-${c.id}` }));
