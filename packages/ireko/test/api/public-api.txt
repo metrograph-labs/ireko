@@ -17,6 +17,7 @@ type BuildOptions: dist/build.chunk.d.ts#BuildOptions
 type Builder: dist/build.chunk.d.ts#Builder
 type Child: dist/build.chunk.d.ts#Child
 ChildEdge: dist/model.chunk.d.ts#ChildEdge
+type ColumnsOptions: dist/build.chunk.d.ts#ColumnsOptions
 type ContainerOptions: dist/build.chunk.d.ts#ContainerOptions
 Direction: dist/model.chunk.d.ts#Direction
 EdgeSpec: dist/model.chunk.d.ts#EdgeSpec
@@ -72,6 +73,8 @@ builder: dist/build.chunk.d.ts#builder
 builtinRouters: dist/engine.chunk.d.ts#builtinRouters
 builtinStrategies: dist/engine.chunk.d.ts#builtinStrategies
 centerOf: dist/model.chunk.d.ts#centerOf
+columns: dist/build.chunk.d.ts#columns
+columnsStrategy: dist/build.chunk.d.ts#columns$1
 contains: dist/model.chunk.d.ts#contains
 createEngine: dist/engine.chunk.d.ts#createEngine
 defaultLimits: dist/engine.chunk.d.ts#defaultLimits
@@ -233,6 +236,15 @@ interface Builder<O> {
 ### dist/build.chunk.d.ts#Child
 type Child = NodeSpec | string;
 
+### dist/build.chunk.d.ts#ColumnsOptions
+interface ColumnsOptions {
+  readonly columns: number;
+  readonly shape: number;
+  readonly justify: "start" | "center" | "end";
+  readonly side: "bottom" | "top" | "left" | "right";
+  readonly distance: number;
+}
+
 ### dist/build.chunk.d.ts#ContainerOptions
 interface ContainerOptions {
   readonly label?: string;
@@ -278,6 +290,12 @@ interface TreeOptions {
 
 ### dist/build.chunk.d.ts#builder
 declare function builder<O>(type: string): Builder<O>;
+
+### dist/build.chunk.d.ts#columns
+declare const columns: Builder<ColumnsOptions>;
+
+### dist/build.chunk.d.ts#columns$1
+declare const columns$1: Strategy<ColumnsOptions>;
 
 ### dist/build.chunk.d.ts#grid
 declare const grid: Builder<GridOptions>;

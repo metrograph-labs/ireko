@@ -74,6 +74,10 @@ Each strategy has these options too. The engine reads them.
 
 <OptionsTable strategy="layers" />
 
+## columns
+
+<OptionsTable strategy="columns" />
+
 ## force
 
 The strategy `force` is opt-in. Register `forceStrategy` from `ireko/strategies/force` with `createEngine`.
@@ -134,7 +138,7 @@ The strategy `force` is opt-in. Register `forceStrategy` from `ireko/strategies/
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `strategies` | `BUILTIN_STRATEGY_NAMES`: `grid`, `radial`, `tree` and `layers` | The names of the strategies. Give the names of the strategies that you register. |
+| `strategies` | `BUILTIN_STRATEGY_NAMES`: `grid`, `radial`, `tree`, `layers` and `columns` | The names of the strategies. Give the names of the strategies that you register. |
 | `width` (print) | `80` | The largest length of a line of leaves. |
 
 ## layoutFlow

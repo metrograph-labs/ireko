@@ -8,6 +8,8 @@ import { grid, type GridOptions } from "./grid.ts";
 import { radial, type RadialOptions } from "./radial.ts";
 import { tree, type TreeOptions } from "./tree.ts";
 import { layers, type LayersOptions } from "./layers.ts";
+import { columns, type ColumnsOptions } from "./columns.ts";
+import * as fc from "fast-check";
 
 const leaf = (id: string, width = 100, height = 50): MeasuredChild => ({ id, box: { width, height }, extent: { x: 0, y: 0, width, height }, mode: "linked" });
 const gridOf = (options: Partial<GridOptions>, mode: "nested" | "linked", children: MeasuredChild[]) =>
@@ -362,5 +364,130 @@ describe("layers", () => {
     const push = out.nodes.find((n) => n.id === "push");
     expect(edge("push-lint")?.points[0]?.y).toBe((push?.y ?? 0) + (push?.height ?? 0));
     expect(edge("deploy-push")?.points.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+const columnsOf = (options: Partial<ColumnsOptions>, mode: "nested" | "linked", children: readonly MeasuredChild[]) =>
+  columns.arrange({ id: "p", mode, self: { width: 100, height: 50 }, children, options: { ...defaultsOf(columns.options), ...options }, gap: 10, depth: 0 });
+
+/** The rectangle of the extent of each child at its offset. */
+const extentsOf = (children: readonly MeasuredChild[], offsets: readonly { x: number; y: number }[]) =>
+  children.map((c, i) => ({ x: (offsets[i]?.x ?? 0) + c.extent.x, y: (offsets[i]?.y ?? 0) + c.extent.y, width: c.extent.width, height: c.extent.height }));
+
+/** The number of pairs of extents that overlap by more than a rounding error. */
+const overlaps = (rects: readonly { x: number; y: number; width: number; height: number }[]) => {
+  let n = 0;
+  for (let i = 0; i < rects.length; i += 1) {
+    for (let j = i + 1; j < rects.length; j += 1) {
+      const a = rects[i];
+      const b = rects[j];
+      if (a === undefined || b === undefined) continue;
+      if (a.x < b.x + b.width - 1e-6 && b.x < a.x + a.width - 1e-6 && a.y < b.y + b.height - 1e-6 && b.y < a.y + a.height - 1e-6) n += 1;
+    }
+  }
+  return n;
+};
+
+/** Seeded child sizes: a linear congruential generator, so the sizes are the same in each run. */
+const seeded = (seed: number, n: number): MeasuredChild[] => {
+  let s = seed;
+  const next = () => {
+    s = (s * 1103515245 + 12345) % 2147483648;
+    return s / 2147483648;
+  };
+  return Array.from({ length: n }, (_, i) => leaf(`c${String(i)}`, Math.round(40 + next() * 260), Math.round(30 + next() * 270)));
+};
+
+const columnsChildren = fc.array(
+  fc.record({ width: fc.integer({ min: 0, max: 300 }), height: fc.integer({ min: 0, max: 300 }), x: fc.integer({ min: -40, max: 0 }), y: fc.integer({ min: -40, max: 0 }) }),
+  { minLength: 1, maxLength: 30 },
+).map((list) => list.map((r, i): MeasuredChild => ({ id: `k${String(i)}`, box: { width: r.width, height: r.height }, extent: { x: r.x, y: r.y, width: r.width - r.x, height: r.height - r.y }, mode: "linked" })));
+
+describe("columns", () => {
+  it("puts each child in the shortest column", () => {
+    // The first two children fill the two columns. The third child goes under the short first child.
+    const out = columnsOf({ columns: 2 }, "nested", [leaf("a", 100, 20), leaf("b", 100, 80), leaf("c", 100, 20)]);
+    expect(out.offsets).toEqual([
+      { x: 0, y: 0 },
+      { x: 110, y: 0 },
+      { x: 0, y: 30 },
+    ]);
+    expect(out.content).toEqual({ x: 0, y: 0, width: 210, height: 80 });
+  });
+
+  it("makes a column as wide as its widest child, and places a child in it by justify", () => {
+    const children = [leaf("a", 40, 20), leaf("b", 100, 20), leaf("c", 100, 20)];
+    expect(columnsOf({ columns: 2, justify: "center" }, "nested", children).offsets[2]).toEqual({ x: 0, y: 30 });
+    expect(columnsOf({ columns: 2, justify: "end" }, "nested", children).offsets[0]).toEqual({ x: 60, y: 0 });
+    expect(columnsOf({ columns: 2, justify: "center" }, "nested", children).offsets[0]).toEqual({ x: 30, y: 0 });
+  });
+
+  it("uses no more columns than children", () => {
+    const out = columnsOf({ columns: 5 }, "nested", [leaf("a"), leaf("b")]);
+    expect(out.content).toEqual({ x: 0, y: 0, width: 210, height: 50 });
+  });
+
+  it("picks the column count from the sizes, so tall and wide children both come near the target shape", () => {
+    const tall = Array.from({ length: 30 }, (_, i) => leaf(`t${String(i)}`, 20, 200));
+    const wide = Array.from({ length: 30 }, (_, i) => leaf(`w${String(i)}`, 200, 20));
+    for (const children of [tall, wide]) {
+      const c = columnsOf({ shape: 1 }, "nested", children).content;
+      const shape = (c?.width ?? 0) / (c?.height ?? 1);
+      expect(Math.abs(Math.log(shape))).toBeLessThan(Math.log(1.6));
+    }
+  });
+
+  it("comes within 25 % of each target shape on 100 seeded child sizes", () => {
+    for (const seed of [1, 7, 42, 1234]) {
+      const children = seeded(seed, 100);
+      for (const target of [0.5, 0.8, 1, 2]) {
+        const c = columnsOf({ shape: target }, "nested", children).content;
+        const shape = (c?.width ?? 0) / (c?.height ?? 1);
+        expect(shape / target, `seed ${String(seed)}, target ${String(target)}`).toBeGreaterThan(0.75);
+        expect(shape / target, `seed ${String(seed)}, target ${String(target)}`).toBeLessThan(1.25);
+      }
+    }
+  });
+
+  it("never puts two extents over each other, and keeps them in the content", () => {
+    fc.assert(
+      fc.property(columnsChildren, fc.integer({ min: 0, max: 6 }), fc.constantFrom(0.5, 1, 2), fc.constantFrom("start" as const, "center" as const, "end" as const), (children, count, shape, justify) => {
+        const out = columnsOf({ columns: count, shape, justify }, "nested", children);
+        const rects = extentsOf(children, out.offsets);
+        expect(overlaps(rects)).toBe(0);
+        const c = out.content ?? { x: 0, y: 0, width: 0, height: 0 };
+        for (const r of rects) {
+          expect(r.x).toBeGreaterThanOrEqual(c.x - 1e-6);
+          expect(r.y).toBeGreaterThanOrEqual(c.y - 1e-6);
+          expect(r.x + r.width).toBeLessThanOrEqual(c.x + c.width + 1e-6);
+          expect(r.y + r.height).toBeLessThanOrEqual(c.y + c.height + 1e-6);
+        }
+        expect(columnsOf({ columns: count, shape, justify }, "nested", children)).toEqual(out);
+      }),
+    );
+  });
+
+  it("puts the linked columns on the side of the node, clear of it", () => {
+    const children = [leaf("a"), leaf("b"), leaf("c")];
+    for (const side of ["bottom", "top", "left", "right"] as const) {
+      const out = columnsOf({ side, columns: 2 }, "linked", children);
+      expect(out.direction).toBe({ bottom: "down", top: "up", left: "left", right: "right" }[side]);
+      const rects = extentsOf(children, out.offsets);
+      expect(overlaps([...rects, { x: 0, y: 0, width: 100, height: 50 }])).toBe(0);
+    }
+    // Below the node, the columns are centered under it, at 1.5 times the gap.
+    expect(columnsOf({ columns: 2 }, "linked", children).offsets[0]).toEqual({ x: -55, y: 65 });
+  });
+
+  it("gives no offsets for no children", () => {
+    expect(columnsOf({}, "nested", []).offsets).toEqual([]);
+  });
+
+  it("lays out a tree with no defects in the engine", () => {
+    const out = layout({
+      root: { id: "r", layout: { type: "columns", shape: 0.8 }, mode: "nested", children: ["a", "b", "c", "d", "e"].map((id, i) => ({ id, size: { width: 40 + 20 * i, height: 90 - 15 * i } })) },
+    });
+    expect(out.issues).toEqual([]);
+    expect(defectsOf(out)).toEqual([]);
   });
 });

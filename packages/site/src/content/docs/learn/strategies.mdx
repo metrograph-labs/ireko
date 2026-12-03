@@ -144,6 +144,18 @@ For a large directed graph with many crossings, use dagre or ELK: they have bett
 
 <OptionsTable strategy="layers" />
 
+## columns
+
+The columns strategy puts each child in the shortest column (a masonry layout). Thus the columns end at approximately the same height.
+
+With the column count 0, the strategy picks the count from the sizes of the children, not from their number. It picks the count that gives the shape nearest to the option `shape`, the width over the height. Thus a container of tall children and a container of wide children both come near the same shape.
+
+The count is an integer, so a container with few columns gets a coarse choice. One column more or less then changes the shape by a large step. With 100 children of random sizes, the shape is within 25 % of the target.
+
+Use it for a container that must fit a screen, for example a narrow screen with the shape 0.8. The children do not stay in rows, so use the grid strategy when the order of a row is important.
+
+<OptionsTable strategy="columns" />
+
 ## force
 
 The force strategy arranges a network with no hierarchy. The children repel each other, and each edge between two children is a spring. Thus children with edges between them come near to each other.
