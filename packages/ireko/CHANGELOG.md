@@ -12,6 +12,12 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.2.10
+
+### Patch Changes
+
+- aedbaf1: The new strategy `columns` puts each child in the shortest column. With the column count 0, it picks the count that gives the shape nearest to the option `shape`.
+
 ## 0.2.9
 
 An automated dependency update changes the shipped files, so this PATCH ships them.
