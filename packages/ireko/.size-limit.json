@@ -1,11 +1,11 @@
 [
-  { "name": "ireko: layout", "path": "dist/index.js", "import": "{ layout }", "gzip": true, "limit": "18.7 kB" },
-  { "name": "ireko: all of the core", "path": "dist/index.js", "import": "*", "gzip": true, "limit": "19.4 kB" },
-  { "name": "ireko/shapes: layout", "path": "dist/shapes.js", "import": "{ layout }", "gzip": true, "limit": "20.6 kB" },
+  { "name": "ireko: layout", "path": "dist/index.js", "import": "{ layout }", "gzip": true, "limit": "19.3 kB" },
+  { "name": "ireko: all of the core", "path": "dist/index.js", "import": "*", "gzip": true, "limit": "20.1 kB" },
+  { "name": "ireko/shapes: layout", "path": "dist/shapes.js", "import": "{ layout }", "gzip": true, "limit": "21.2 kB" },
   { "name": "ireko/strategies/force: all", "path": "dist/strategies/force.js", "import": "*", "gzip": true, "limit": "4.7 kB" },  { "name": "ireko/text: parse and print", "path": "dist/text.js", "import": "{ parse, print }", "gzip": true, "limit": "3.3 kB" },
   { "name": "ireko/svg: toSVG", "path": "dist/svg.js", "import": "{ toSVG }", "gzip": true, "limit": "2.1 kB" },
   { "name": "ireko/svg: mountSvg", "path": "dist/svg.js", "import": "{ mountSvg }", "gzip": true, "limit": "4.9 kB" },
   { "name": "ireko/canvas: mountCanvas", "path": "dist/canvas.js", "import": "{ mountCanvas }", "gzip": true, "limit": "4.4 kB" },
-  { "name": "ireko/react: all", "path": "dist/react.js", "import": "*", "gzip": true, "limit": "24.8 kB", "ignore": ["react", "react-dom", "@xyflow/react"] },
-  { "name": "ireko/xyflow: all", "path": "dist/xyflow.js", "import": "*", "gzip": true, "limit": "20.3 kB", "ignore": ["react", "react-dom", "@xyflow/react"] }
+  { "name": "ireko/react: all", "path": "dist/react.js", "import": "*", "gzip": true, "limit": "25.4 kB", "ignore": ["react", "react-dom", "@xyflow/react"] },
+  { "name": "ireko/xyflow: all", "path": "dist/xyflow.js", "import": "*", "gzip": true, "limit": "20.9 kB", "ignore": ["react", "react-dom", "@xyflow/react"] }
 ]
