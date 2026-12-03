@@ -12,6 +12,12 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.2.11
+
+### Patch Changes
+
+- 7f8da3f: The strategy `force` has the new option `start`. With `order`, the start grid takes the children in their order, from the top left. The default `id` keeps the order of the identifiers.
+
 ## 0.2.10
 
 ### Patch Changes
