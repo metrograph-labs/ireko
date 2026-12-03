@@ -937,6 +937,7 @@ interface ForceOptions {
   readonly margin: number;
   readonly distance: number;
   readonly theta: number;
+  readonly start: "id" | "order";
 }
 
 ### dist/strategies/force.d.ts#MAX_SPRING_STRENGTH

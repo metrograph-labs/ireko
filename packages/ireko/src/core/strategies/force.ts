@@ -3,8 +3,10 @@
  * hierarchy. The children repel each other, and each extra edge between two children is a spring. The relaxation
  * moves the extent of each child, so no two subtrees overlap.
  *
- * The start is a grid in the order of the identifiers of the children. Thus the result depends on the identifiers,
- * not on the order of the children. A new name that keeps the order of the identifiers gives the same positions.
+ * The start is a grid, row by row from the top left. The option `start` sets the order of the children in the grid.
+ * - With `id` (the default), the order is the order of the identifiers. Thus the result does not depend on the order of the children.
+ *   A new name that keeps the order of the identifiers gives the same positions.
+ * - With `order`, the order is the order of the children. Thus a caller can put its first children near the top left.
  */
 import { at } from "../at.ts";
 import { relaxForces, type RelaxEdge, type RelaxNode } from "../relax.ts";
@@ -26,6 +28,8 @@ export interface ForceOptions {
   readonly distance: number;
   /** The accuracy of the repulsion of far children, from 0 to 1. With 0, each pair repels exactly. With more, many children are faster. */
   readonly theta: number;
+  /** The order of the children in the start grid: `id` for the order of the identifiers, `order` for the order of the children. */
+  readonly start: "id" | "order";
 }
 
 /** The order of two identifiers: the order of their UTF-16 code units. */
@@ -43,6 +47,7 @@ export const force: Strategy<ForceOptions> = defineStrategy<ForceOptions>({
     margin: { type: "number", default: 0, min: 0, description: "The smallest distance between two extents. With 0, it is the gap." },
     distance: { type: "number", default: 0, min: 0, description: "In the linked mode, the distance between the node and its children. With 0, it is 1.5 times the gap." },
     theta: { type: "number", default: 0, min: 0, max: 1, description: "The accuracy of the repulsion of far children. With 0, each pair repels exactly. With more, a far group repels as one child, and many children are faster." },
+    start: { type: "enum", values: ["id", "order"], default: "id", description: "The order of the children in the start grid. With id, it is the order of the identifiers. With order, it is the order of the children." },
   },
   arrange({ mode, self, children, options, gap, edges = [] }) {
     const k = children.length;
@@ -51,8 +56,9 @@ export const force: Strategy<ForceOptions> = defineStrategy<ForceOptions>({
     const springLength = options.springLength > 0 ? options.springLength : (2 * children.reduce((sum, c) => sum + Math.max(c.extent.width, c.extent.height), 0)) / k;
     const repulsion = options.repulsion > 0 ? options.repulsion : springLength * springLength;
 
-    // The start: a grid in the order of the identifiers, with cells as large as the largest extent and the margin.
-    const order = children.map((c, i) => ({ id: c.id, i })).toSorted((a, b) => byId(a.id, b.id));
+    // The start: a grid in the order of the option start, with cells as large as the largest extent and the margin.
+    const listed = children.map((c, i) => ({ id: c.id, i }));
+    const order = options.start === "order" ? listed : listed.toSorted((a, b) => byId(a.id, b.id));
     const columns = Math.ceil(Math.sqrt(k));
     const rows = Math.ceil(k / columns);
     const cellW = Math.max(...children.map((c) => c.extent.width)) + margin;
