@@ -28,7 +28,7 @@ jobs:
   node:
     name: Node.js version of the release build
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     permissions:
       contents: read
     outputs:
@@ -126,7 +126,7 @@ jobs:
     if: ${{ !cancelled() }}
     needs: [ci, site, bytes]
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 10
     permissions: {}
     steps:
       - uses: mark1russell7/template/.github/actions/gate-summary@03d19379d7203b6241cf6ca1d168fe0f4564dfbe # main
