@@ -1,4 +1,0 @@
-[submodule "external/concat-src"]
-	path = external/concat-src
-	url = https://github.com/mark1russell7/concat-src.git
-	branch = main
