@@ -139,7 +139,7 @@
   "devDependencies": {
     "@mark1russell7/cue": "^2.1.5",
     "@mark1russell7/highways": "^0.20.0",
-    "@mark1russell7/text": "^0.0.36",
+    "@mark1russell7/text": "^0.0.37",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "^26.6.4",
