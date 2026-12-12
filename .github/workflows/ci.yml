@@ -46,7 +46,7 @@ jobs:
     needs: node
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@0de4dcd52f8db9142a5ca694c2861fcbd2741a9a # main
     with:
       # 22.12 is the floor of "engines". The job coverage uses the first version, and its action needs Node.js 22.18 or
       # later, so 24 comes first.
@@ -93,7 +93,7 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: "1"
       # Chromium and its system libraries, from a cache, with a time limit and one more try. The share cards and the
       # browser tests use it. The command gives the Playwright version of the site.
-      - uses: mark1russell7/template/.github/actions/setup-playwright@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+      - uses: mark1russell7/template/.github/actions/setup-playwright@0de4dcd52f8db9142a5ca694c2861fcbd2741a9a # main
         with:
           browsers: chromium
           command: pnpm --filter @ireko/site exec playwright
@@ -129,6 +129,6 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@0de4dcd52f8db9142a5ca694c2861fcbd2741a9a # main
         with:
           needs: ${{ toJSON(needs) }}
