@@ -225,7 +225,7 @@ importers:
         version: 0.2.10
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.12
-        version: 0.2.43
+        version: 0.2.44
       ireko:
         specifier: workspace:*
         version: link:../ireko
@@ -1466,8 +1466,8 @@ packages:
     resolution: {integrity: sha512-/exYn3Jxc2+8QyE9e6/ZC4NJt29gnFI/dgg8hrPQ32eleHoye4eDsWNIWEYXPCUisyZC08jhG8uT/s0QMbNrJQ==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-statistics@0.2.43':
-    resolution: {integrity: sha512-+vYZpQa1XHYNwFiARzumnBSiXDoO6QXkGyyksg773x+HBIiAbODHmNaylF7XehFfxpayx4/2s6k6TWIn1DkgjA==}
+  '@mark1russell7/rigor-statistics@0.2.44':
+    resolution: {integrity: sha512-Vhc8rT8yuGbN+AniJjh0xF3BB3IwWqtfcOhZLYBuFyAgD+MfzImRHDvnH3jTn1qUEXcLYyv92TULjqQCSNSN+Q==}
     engines: {node: '>=22'}
 
   '@mark1russell7/ste-lint@0.12.0':
@@ -2674,6 +2674,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3211,6 +3212,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -5423,7 +5425,7 @@ snapshots:
   '@mark1russell7/algebra@0.9.16(zod@4.6.6)':
     dependencies:
       '@mark1russell7/quantity': 0.5.3(zod@4.6.6)
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
     optionalDependencies:
       zod: 4.6.6
 
@@ -5437,7 +5439,7 @@ snapshots:
     dependencies:
       '@mark1russell7/algebra': 0.9.16(zod@4.6.6)
       '@mark1russell7/optional': 1.5.0
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
     transitivePeerDependencies:
       - zod
 
@@ -5456,7 +5458,7 @@ snapshots:
       '@mark1russell7/layout-contract': 0.12.1(zod@4.6.6)
       '@mark1russell7/predicates': 0.1.5
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
     transitivePeerDependencies:
       - zod
 
@@ -5465,7 +5467,7 @@ snapshots:
       '@mark1russell7/collections': 0.12.5(zod@4.6.6)
       '@mark1russell7/predicates': 0.1.5
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
       '@mark1russell7/strategy-space': 0.1.2
       '@mark1russell7/typeset': 0.8.1(zod@4.6.6)
     transitivePeerDependencies:
@@ -5486,14 +5488,14 @@ snapshots:
   '@mark1russell7/rigor-bench@0.3.33(esbuild@0.28.2)':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
       '@mark1russell7/text': 0.0.37
     optionalDependencies:
       esbuild: 0.28.2
 
   '@mark1russell7/rigor-generators@0.2.10': {}
 
-  '@mark1russell7/rigor-statistics@0.2.43':
+  '@mark1russell7/rigor-statistics@0.2.44':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
 
@@ -5505,7 +5507,7 @@ snapshots:
   '@mark1russell7/strategy-space@0.1.2':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
 
   '@mark1russell7/template-cli@0.1.16':
     dependencies:
