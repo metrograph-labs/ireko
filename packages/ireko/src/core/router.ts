@@ -44,7 +44,10 @@ export interface GraphBox {
 export interface GraphNode {
   readonly id: string;
   readonly box: GraphBox;
-  /** The identifier of the nested container that holds the node, if that container is a node of the input. */
+  /**
+   * The identifier of the nested container that holds the node, if that container is a node of the input. When an edge
+   * joins boxes of two containers, the first node is a frame that holds all the others.
+   */
   readonly parent?: string;
 }
 

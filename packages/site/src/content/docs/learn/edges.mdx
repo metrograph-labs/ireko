@@ -135,6 +135,8 @@ const result = layout(input, { graphRouter: corners });
 const through = result.issues.filter((issue) => issue.code === "EDGE_THROUGH_BOX");
 ```
 
+For routes with horizontal and vertical lines in the containers, give `cornersRouter` the options `inner: "gutter"` and `outside: "clamp"`. These routes go around the boxes, as the routes of `avoid` do. In a layout with no edge between two containers, the routes outside the containers can have diagonal lines.
+
 ireko has no dependency on highways. A graph router is an object with a `route` function and an optional `name`:
 
 ```ts
@@ -149,6 +151,7 @@ interface GraphRouter {
 
 - The engine uses the graph router after the router of the option `router`. The routes of the graph router replace the first routes.
 - The obstacles are all boxes, also the containers. A root in the nested mode holds each other box, so it is not an obstacle.
+- When an edge joins boxes of two containers, the router also gets a frame, and each box without a `parent` is in it. The frame is the nested root. Without a nested root, it is a box around all boxes with the identifier `frame`.
 - `parent` is the nested container of a box. A router can use it to route an edge between two boxes of one container inside that container.
 - An edge between a container and a box inside it keeps its first route.
 - The `bounds` of the layout grow to hold each new route.
