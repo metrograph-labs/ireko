@@ -3,7 +3,7 @@
  * the placements into absolute positions and scales.
  */
 import { at } from "../at.ts";
-import type { Issue, PlacedNode } from "../model.ts";
+import type { Issue, PlacedLane, PlacedNode } from "../model.ts";
 import { finite } from "./finite.ts";
 import type { Measurement } from "./measure.ts";
 import { placeOf, type PlaceColumn, type PlaceRecord } from "./place.generated.js";
@@ -56,4 +56,25 @@ export function place(norm: Normalized, m: Measurement, ctx: Context, issues: Is
     };
   });
   return { nodes: out, container };
+}
+
+/** This function gives the absolute lanes of each node, in the order of the nodes. The first child gives the origin and the scale. */
+export function placeLanes(norm: Normalized, m: Measurement, nodes: readonly PlacedNode[], issues: Issue[]): PlacedLane[] {
+  return norm.nodes.flatMap((node, i) => {
+    const lanes = m.lanes[i];
+    if (lanes === undefined) return [];
+    const child = at(nodes, at(node.children, 0));
+    const s = child.scale;
+    const num = (v: number, field: string): number => finite(v, 0, { node: node.id, field: `lanes.${field}`, phase: "place" }, issues);
+    return lanes.areas.map((a) => ({
+      node: node.id,
+      name: a.name,
+      x: num(child.x + (a.x - lanes.first.x) * s, "x"),
+      y: num(child.y + (a.y - lanes.first.y) * s, "y"),
+      width: num(a.width * s, "width"),
+      height: num(a.height * s, "height"),
+      header: a.header * s,
+      scale: s,
+    }));
+  });
 }

@@ -3,6 +3,7 @@
  * the text and the TypeScript code. The controls come from the option schema of each strategy.
  */
 import { createEngine, type LayoutWithOptions, type Mode, type NodeSpec, type OptionSpec } from "ireko";
+import { CONTROL_MAX } from "ireko/strategy-catalog";
 import { print } from "ireko/text";
 import { useMemo, useState, type ReactElement } from "react";
 import { DOC_OPTIONS, playgroundHref } from "../lib/docs.ts";
@@ -13,9 +14,6 @@ const engine = createEngine();
 const STRATEGIES = [...engine.strategies.keys()];
 const NAMES = "abcdefghijklmnop";
 const NO_OPTIONS: Readonly<Record<string, unknown>> = Object.freeze({});
-
-/** The range of a slider for a number option without a maximum in its schema. */
-const SLIDER_MAX: Readonly<Record<string, number>> = { columns: 6, distance: 80 };
 
 /** This function makes the children: leaves, and with `subtrees`, a small subtree in each third child. */
 function childrenOf(count: number, subtrees: boolean): NodeSpec[] {
@@ -140,9 +138,17 @@ function Control({ name, spec, value, onChange }: { readonly name: string; reado
       </label>
     );
   }
+  if (spec.type === "text") {
+    return (
+      <label className="ik-config-field" title={spec.description}>
+        <span>{name}</span>
+        <input className="ik-input" type="text" value={typeof value === "string" ? value : spec.default} onChange={(e) => onChange(e.target.value)} />
+      </label>
+    );
+  }
   const current = typeof value === "number" ? value : spec.default;
   const min = spec.min ?? 0;
-  const max = spec.max ?? SLIDER_MAX[name] ?? 100;
+  const max = spec.max ?? CONTROL_MAX[name] ?? 100;
   return (
     <label className="ik-config-field" title={spec.description}>
       <span>

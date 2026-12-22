@@ -29,11 +29,18 @@ export interface EnumOption<V extends string = string> {
   readonly description: string;
 }
 
-/** The schema of one option. */
-export type OptionSpec = NumberOption | BooleanOption | EnumOption;
+/** The schema of an option with a free text, for example the name of a field. */
+export interface TextOption {
+  readonly type: "text";
+  readonly default: string;
+  readonly description: string;
+}
 
-/** The schema type that matches the value type `T`. */
-export type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? EnumOption<T> : never;
+/** The schema of one option. */
+export type OptionSpec = NumberOption | BooleanOption | EnumOption | TextOption;
+
+/** The schema type that matches the value type `T`. The type `string` also takes a free text. */
+export type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? (string extends T ? EnumOption<T> | TextOption : EnumOption<T>) : never;
 
 /** The schema of all options of a strategy. */
 export type OptionSchema<O> = { readonly [K in keyof O]-?: OptionSpecFor<O[K]> };
@@ -87,6 +94,8 @@ function checkValue(spec: OptionSpec, value: unknown): string | undefined {
     }
     case "boolean":
       return typeof value === "boolean" ? undefined : "The value must be true or false.";
+    case "text":
+      return typeof value === "string" ? undefined : "The value must be a text.";
     case "enum":
       return typeof value === "string" && spec.values.includes(value) ? undefined : `The value must be one of: ${spec.values.join(", ")}.`;
   }

@@ -15,6 +15,7 @@ export default defineConfig({
     examples: "src/examples/index.ts",
     "strategies/force": "src/strategies/force.ts",
     shapes: "src/shapes/index.ts",
+    "strategy-catalog": "src/catalog/index.ts",
   },
   outDir: "dist",
   format: "esm",

@@ -140,6 +140,14 @@ function OptionControl({ name, spec, value, onChange }: { name: string; spec: Op
       </label>
     );
   }
+  if (spec.type === "text") {
+    return (
+      <label className="pg-field pg-inline" title={spec.description}>
+        <span>{name}</span>
+        <input className="ik-input" type="text" value={typeof value === "string" ? value : spec.default} onChange={(e) => onChange(e.target.value === spec.default ? undefined : e.target.value)} />
+      </label>
+    );
+  }
   return (
     <label className="pg-field pg-inline" title={spec.description}>
       <span>{name}</span>

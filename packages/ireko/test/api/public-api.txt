@@ -37,6 +37,7 @@ type GridOptions: dist/build.chunk.d.ts#GridOptions
 IrekoError: dist/model.chunk.d.ts#IrekoError
 Issue: dist/model.chunk.d.ts#Issue
 IssueCode: dist/model.chunk.d.ts#IssueCode
+LaneArea: dist/model.chunk.d.ts#LaneArea
 type LayersOptions: dist/build.chunk.d.ts#LayersOptions
 Layout: dist/model.chunk.d.ts#Layout
 LayoutInput: dist/model.chunk.d.ts#LayoutInput
@@ -53,6 +54,7 @@ type OptionSchema: dist/model.chunk.d.ts#OptionSchema
 type OptionSpec: dist/model.chunk.d.ts#OptionSpec
 type OptionSpecFor: dist/model.chunk.d.ts#OptionSpecFor
 PlacedEdge: dist/model.chunk.d.ts#PlacedEdge
+PlacedLane: dist/model.chunk.d.ts#PlacedLane
 PlacedNode: dist/model.chunk.d.ts#PlacedNode
 type Point: dist/model.chunk.d.ts#Point
 type RadialOptions: dist/build.chunk.d.ts#RadialOptions
@@ -64,6 +66,7 @@ Shape: dist/model.chunk.d.ts#Shape
 type ShapePart: dist/engine.chunk.d.ts#ShapePart
 type Size: dist/model.chunk.d.ts#Size
 Strategy: dist/model.chunk.d.ts#Strategy
+type TextOption: dist/model.chunk.d.ts#TextOption
 TraceEvent: dist/model.chunk.d.ts#TraceEvent
 TreeEdges: dist/model.chunk.d.ts#TreeEdges
 type TreeOptions: dist/build.chunk.d.ts#TreeOptions
@@ -145,6 +148,7 @@ type Frame: dist/renderer.chunk.d.ts#Frame
 type FrameEdge: dist/renderer.chunk.d.ts#FrameEdge
 type FrameNode: dist/renderer.chunk.d.ts#FrameNode
 LABEL_SCALE: dist/render.d.ts#LABEL_SCALE
+type PaintBox: dist/renderer.chunk.d.ts#PaintBox
 type Renderer: dist/renderer.chunk.d.ts#Renderer
 type RendererOptions: dist/renderer.chunk.d.ts#RendererOptions
 type Surface: dist/renderer.chunk.d.ts#Surface
@@ -152,6 +156,7 @@ type Theme: dist/viewport.chunk.d.ts#Theme
 type View: dist/viewport.chunk.d.ts#View
 type Viewport: dist/viewport.chunk.d.ts#Viewport
 type ViewportOptions: dist/viewport.chunk.d.ts#ViewportOptions
+boxesOf: dist/renderer.chunk.d.ts#boxesOf
 clipRoots: dist/renderer.chunk.d.ts#clipRoots
 createViewport: dist/viewport.chunk.d.ts#createViewport
 darkTheme: dist/viewport.chunk.d.ts#darkTheme
@@ -218,6 +223,18 @@ relaxForces: dist/strategies/force.d.ts#relaxForces
 
 layout: dist/shapes.d.ts#layout
 
+## ./strategy-catalog (dist/strategy-catalog.d.ts): names
+
+CONTROL_MAX: dist/strategy-catalog.d.ts#CONTROL_MAX
+CatalogEntry: dist/strategy-catalog.d.ts#CatalogEntry
+CatalogOption: dist/strategy-catalog.d.ts#CatalogOption
+StrategyCatalogSource: dist/strategy-catalog.d.ts#StrategyCatalogSource
+strategyCatalog: dist/strategy-catalog.d.ts#strategyCatalog
+
+## ./strategy-catalog.json: no declaration file for ./strategy-catalog.json
+
+file ./strategy-catalog.json: strategy-catalog.json
+
 ## Declarations
 
 ### dist/build.chunk.d.ts#BuildOptions
@@ -271,6 +288,9 @@ interface LayersOptions {
   readonly side: Side;
   readonly distance: number;
   readonly align: "center" | "start" | "end";
+  readonly lanes: string;
+  readonly laneOrder: string;
+  readonly laneHeader: number;
 }
 
 ### dist/build.chunk.d.ts#RadialOptions
@@ -470,6 +490,7 @@ interface Arrangement {
   readonly flow?: Direction;
   readonly offsets: readonly Point[];
   readonly content?: Rect;
+  readonly lanes?: readonly LaneArea[];
 }
 
 ### dist/model.chunk.d.ts#AuditInput
@@ -593,10 +614,17 @@ interface Issue {
 ### dist/model.chunk.d.ts#IssueCode
 type IssueCode = "DUPLICATE_ID" | "EMPTY_ID" | "UNKNOWN_LAYOUT" | "UNKNOWN_ROUTER" | "INVALID_OPTION" | "INVALID_SIZE" | "UNKNOWN_EDGE_END" | "SELF_LOOP" | "LIMIT_NODES" | "LIMIT_DEPTH" | "LIMIT_CHILDREN" | "STRATEGY_FAILED" | "ROUTER_FAILED" | "EDGE_THROUGH_BOX" | "NON_FINITE" | "OVERLAP" | "ESCAPE" | (string & {});
 
+### dist/model.chunk.d.ts#LaneArea
+interface LaneArea extends Rect {
+  readonly name: string;
+  readonly header: number;
+}
+
 ### dist/model.chunk.d.ts#Layout
 interface Layout {
   readonly nodes: readonly PlacedNode[];
   readonly edges: readonly PlacedEdge[];
+  readonly lanes?: readonly PlacedLane[];
   readonly bounds: Rect;
   readonly issues: readonly Issue[];
 }
@@ -638,6 +666,7 @@ interface MeasuredChild {
   readonly extent: Rect;
   readonly mode: Mode;
   readonly shape?: Shape;
+  readonly data?: unknown;
 }
 
 ### dist/model.chunk.d.ts#Mode
@@ -669,10 +698,10 @@ interface NumberOption {
 type OptionSchema<O> = { readonly [K in keyof O]-?: OptionSpecFor<O[K]>; };
 
 ### dist/model.chunk.d.ts#OptionSpec
-type OptionSpec = NumberOption | BooleanOption | EnumOption;
+type OptionSpec = NumberOption | BooleanOption | EnumOption | TextOption;
 
 ### dist/model.chunk.d.ts#OptionSpecFor
-type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? EnumOption<T> : never;
+type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? (string extends T ? EnumOption<T> | TextOption : EnumOption<T>) : never;
 
 ### dist/model.chunk.d.ts#PlacedEdge
 interface PlacedEdge {
@@ -683,6 +712,14 @@ interface PlacedEdge {
   readonly points: readonly Point[];
   readonly label?: string;
   readonly data?: unknown;
+}
+
+### dist/model.chunk.d.ts#PlacedLane
+interface PlacedLane extends Rect {
+  readonly node: string;
+  readonly name: string;
+  readonly header: number;
+  readonly scale: number;
 }
 
 ### dist/model.chunk.d.ts#PlacedNode
@@ -750,6 +787,13 @@ interface Strategy<O = Record<string, never>> {
   readonly shapes?: boolean;
   arrange(input: ArrangeInput<O>): Arrangement;
   audit?(input: AuditInput<O>): readonly Issue[];
+}
+
+### dist/model.chunk.d.ts#TextOption
+interface TextOption {
+  readonly type: "text";
+  readonly default: string;
+  readonly description: string;
 }
 
 ### dist/model.chunk.d.ts#TraceEvent
@@ -858,8 +902,13 @@ interface FrameEdge extends PlacedEdge {
 }
 
 ### dist/renderer.chunk.d.ts#FrameNode
-interface FrameNode extends PlacedNode {
+interface FrameNode extends PaintBox {
   readonly opacity: number;
+}
+
+### dist/renderer.chunk.d.ts#PaintBox
+interface PaintBox extends PlacedNode {
+  readonly lane?: true;
 }
 
 ### dist/renderer.chunk.d.ts#Renderer
@@ -888,6 +937,9 @@ interface Surface {
   resize?(width: number, height: number): void;
   destroy(): void;
 }
+
+### dist/renderer.chunk.d.ts#boxesOf
+declare function boxesOf(layout: Layout): readonly PaintBox[];
 
 ### dist/renderer.chunk.d.ts#clipRoots
 declare function clipRoots(nodes: readonly FrameNode[]): Map<string, FrameNode>;
@@ -989,6 +1041,51 @@ declare const force$1: Strategy<ForceOptions>;
 
 ### dist/strategies/force.d.ts#relaxForces
 export declare function relaxForces(nodes: readonly RelaxNode[], edges: readonly RelaxEdge[], options: Partial<RelaxOptions> & Pick<RelaxOptions, "bound">): Map<string, Point>;
+
+### dist/strategy-catalog.d.ts#CONTROL_MAX
+export declare const CONTROL_MAX: Readonly<Record<string, number>>;
+
+### dist/strategy-catalog.d.ts#CatalogEntry
+export interface CatalogEntry {
+  readonly key: string;
+  readonly id: string;
+  readonly step: "layout" | "route";
+  readonly family: string;
+  readonly kind: "single";
+  readonly describe: string;
+  readonly supports: Readonly<Record<string, readonly string[]>>;
+  readonly limits: Readonly<Record<string, never>>;
+  readonly deterministic: true;
+  readonly optIn: boolean;
+  readonly options: Readonly<Record<string, CatalogOption>>;
+}
+
+### dist/strategy-catalog.d.ts#CatalogOption
+export type CatalogOption = {
+  readonly type: "number" | "integer";
+  readonly describe: string;
+  readonly min: number;
+  readonly max: number;
+  readonly default: number;
+} | {
+  readonly type: "boolean";
+  readonly describe: string;
+  readonly default: boolean;
+} | {
+  readonly type: "enum";
+  readonly describe: string;
+  readonly values: readonly string[];
+  readonly default: string;
+};
+
+### dist/strategy-catalog.d.ts#StrategyCatalogSource
+export interface StrategyCatalogSource {
+  readonly engine: string;
+  readonly strategies: readonly CatalogEntry[];
+}
+
+### dist/strategy-catalog.d.ts#strategyCatalog
+export declare const strategyCatalog: StrategyCatalogSource;
 
 ### dist/svg.d.ts#SvgOptions
 export interface SvgOptions {

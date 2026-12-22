@@ -37,7 +37,7 @@ The input is `{ root, edges }`. The root and each child is a `NodeSpec`.
 | `fit` | `"grow"`, `"scale"`, `"clip"` | `"grow"` | The policy of a nested container with a size. See [fit](/learn/modes/#fit-a-container-with-a-fixed-size). |
 | `size` | `{ width?, height? }` | `nodeSize` | The size of a leaf, or the smallest size of a container. |
 | `children` | `NodeSpec[]` | none | The children. |
-| `data` | any | none | Your data. The engine copies it to the output, and does not read it. |
+| `data` | any | none | Your data. The engine copies it to the output. A strategy reads only a field that an option names, for example `lanes` of [layers](#layers). |
 
 ## An edge
 

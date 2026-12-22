@@ -4,7 +4,7 @@
  */
 export { centerOf, contains, inflate, overlaps, rectAt, translate, union, unionAll, type Point, type Rect, type Size } from "./geometry.ts";
 export * from "./model.ts";
-export { defaultsOf, type BooleanOption, type EnumOption, type NumberOption, type OptionSchema, type OptionSpec, type OptionSpecFor } from "./options.ts";
+export { defaultsOf, type BooleanOption, type EnumOption, type NumberOption, type OptionSchema, type OptionSpec, type OptionSpecFor, type TextOption } from "./options.ts";
 export * from "./strategy.ts";
 export { borderPoint, defineRouter, type GraphBox, type GraphEdge, type GraphNode, type GraphRoute, type GraphRouter, type GraphRouterInput, type GraphRouterResult, type RouteInput, type Router } from "./router.ts";
 export { straight, orthogonal } from "./routers.ts";
