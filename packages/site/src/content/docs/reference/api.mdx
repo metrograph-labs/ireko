@@ -192,6 +192,7 @@ The strategies, the routers and their options as data, for a chooser with no cod
 
 ```ts
 const strategyCatalog: StrategyCatalogSource; // { engine: "ireko", strategies: CatalogEntry[] }
+type CatalogOption = { type: "number" | "integer" | "boolean" | "enum"; describe: string; default; min?; max?; values? }; // in CatalogEntry.options
 const CONTROL_MAX: Record<string, number>;    // the end of a control, for an option with no largest value
 ```
 
