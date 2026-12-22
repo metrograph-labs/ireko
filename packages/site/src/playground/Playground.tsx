@@ -103,13 +103,27 @@ export default function Playground(): ReactElement {
     [names],
   );
 
-  // The state of a shared link.
+  // The state of a shared link. A second link to the playground in the same tab changes only the hash and does not load the
+  // page again, so the playground reads the hash at its start and at each `hashchange` event. The share button writes its
+  // own hash with `history.replaceState`, which sends no event.
   useEffect(() => {
-    void readHash(location.hash, DEFAULT).then((s) => {
-      if (s === undefined) return;
-      setState(s);
-      if (parse(s.text, { strategies: names }).ok) setGoodText(s.text);
-    });
+    let latest = 0;
+    const load = (): void => {
+      latest += 1;
+      const mine = latest;
+      void readHash(location.hash, DEFAULT).then((s) => {
+        // A newer hash makes this answer old.
+        if (s === undefined || mine !== latest) return;
+        setState(s);
+        if (parse(s.text, { strategies: names }).ok) setGoodText(s.text);
+      });
+    };
+    load();
+    addEventListener("hashchange", load);
+    return () => {
+      latest += 1;
+      removeEventListener("hashchange", load);
+    };
   }, [names]);
 
   const error = useMemo(() => {
