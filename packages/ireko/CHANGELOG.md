@@ -12,6 +12,21 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.3.0
+
+### Minor Changes
+
+- 5695104: The strategy `layers` has lanes. The option `lanes` names a field of the data of each child, and `laneOrder` gives the order of the lanes. The layers stay the layers of all children, so an edge between two lanes also goes forward. Each lane has a header, `Layout.lanes` gives the lanes, and `toSVG` and the live renderers draw them.
+  
+  An option schema can have the new type `text`. Code that examines each type of an `OptionSpec` gets one more type.
+
+### Patch Changes
+
+- 4b0d118: The strategy `force` has the new options `aspect` and `rounds`. `aspect` is the target for the width of the content divided by its height, for example the shape of a screen. The start grid then has that shape, and a short search of at most `rounds` layouts comes nearer to it. The margin between the children stays the same. The default 0 keeps each layout the same.
+- 2bb091c: An edge between two nested containers now goes around the other boxes with the option `graphRouter` and a router of `@mark1russell7/highways`. Before, these routers found no container that holds the two ends, so they drew a line through the boxes. The engine now gives the router one frame that holds all the boxes when an edge joins boxes of two containers. The nested root is the frame. Without a nested root, the frame is a box around all the boxes. An input with no such edge gives the router the same nodes as before.
+- 4b0d118: `relaxForces` and the strategy `force` are faster for the first small picture in a new process. Each layout stays the same, bit for bit. Version 0.2.5 made the first use slower at 100 boxes or fewer. The cause was one long function that operates one time: V8 compiled only its inner loop, and left the compiled code after each box. In this version, the loop is a function of its own, so V8 compiles it one time and keeps it.
+- 5695104: The new entry `ireko/strategy-catalog` gives each strategy, each router and each option as data, and the file `ireko/strategy-catalog.json` holds the same data with the version. A chooser shows them with no code for each strategy. `CONTROL_MAX` gives the end of a control for each option with no largest value.
+
 ## 0.2.11
 
 ### Patch Changes
