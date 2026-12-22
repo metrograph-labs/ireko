@@ -123,6 +123,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "prepack": "tsx scripts/write-catalog.ts",
     "size": "size-limit",
     "smoke": "tsx scripts/smoke.ts",
     "test": "vitest run",
