@@ -53,10 +53,17 @@ describe("strategyCatalog", () => {
     expect(strategyCatalog.strategies.filter((s) => s.optIn).map((s) => s.key)).toEqual(["layout/force"]);
   });
 
-  it("is the file strategy-catalog.json with the version of the package", () => {
-    const { version } = JSON.parse(text("../../package.json")) as { version: string };
+  // A version pull request changes only package.json and the changelog. Thus the file in git can hold the version before it.
+  it("is the file strategy-catalog.json, with the version that the file holds", () => {
     const file = text("../../strategy-catalog.json");
+    const { version } = JSON.parse(file) as { version: string };
+    expect(version).toMatch(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u);
     expect(file).toBe(writeStrategyCatalog(strategyCatalog, version));
     expect(parseStrategyCatalog(JSON.parse(file))).toMatchObject({ ok: true, catalog: { schema: "strategy-catalog/1", engine: "ireko", version } });
+  });
+
+  it("gets the version of the package at each pack, so the file on npm holds its own version", () => {
+    const { scripts } = JSON.parse(text("../../package.json")) as { scripts: Record<string, string> };
+    expect(scripts["prepack"]).toBe("tsx scripts/write-catalog.ts");
   });
 });
