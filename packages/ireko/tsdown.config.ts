@@ -28,7 +28,7 @@ export default defineConfig({
     // The store path contains the version (.pnpm/<name>@<version>/node_modules/<name>/). With that path, an update of a
     // dependency with the same code changes a shipped file, and the release check stops the update.
     // On Windows the path comes with backslashes: the map gets forward slashes on each OS.
-    // scripts/smoke.mjs fails when a source map in the tarball names a store path.
+    // scripts/smoke.ts fails when a source map in the tarball names a store path.
     sourcemapPathTransform: (source) => source.replaceAll("\\", "/").replace(/node_modules\/\.pnpm\/[^/]+\/node_modules\//g, "node_modules/"),
   },
   // React and React Flow are optional peers: the build imports them, and does not include them.

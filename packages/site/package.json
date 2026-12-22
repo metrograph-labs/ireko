@@ -8,11 +8,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "og": "node scripts/og-image.mjs",
+    "og": "node scripts/og-image.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "typecheck": "astro sync && tsc -p tsconfig.json"
+    "typecheck": "astro sync && tsc -p tsconfig.json && tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

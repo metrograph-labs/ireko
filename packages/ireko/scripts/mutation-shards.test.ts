@@ -1,10 +1,10 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { byPath, coreFiles, mergeReports, shardsOf } from "./mutation-shards.mjs";
+import { byPath, coreFiles, mergeReports, shardsOf, type ShardReport, type WeightedFile } from "./mutation-shards.ts";
 
-const file = (path, weight) => ({ path, weight });
-const report = (files) => ({ schemaVersion: "2", thresholds: { high: 95, low: 90 }, files });
+const file = (path: string, weight: number): WeightedFile => ({ path, weight });
+const report = (files: ShardReport["files"]): ShardReport => ({ schemaVersion: "2", thresholds: { high: 95, low: 90 }, files });
 
 describe("the shards of the mutation tests", () => {
   it("puts each file in one shard, the heaviest first to the lightest shard", () => {
