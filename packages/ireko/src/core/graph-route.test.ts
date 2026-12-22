@@ -46,6 +46,16 @@ function fake(points: (id: string) => readonly Point[], through: readonly string
   };
 }
 
+/** A nested container with leaves in rows of three. */
+const group = (id: string, ...ids: string[]) => ({ id, mode: "nested" as const, layout: { type: "grid", columns: 3 }, children: ids.map((x) => ({ id: x })) });
+
+/** The layout with a fake router, and the nodes that the router gets. */
+const seenBy = (input: LayoutInput) => {
+  const router = fake(() => [{ x: 0, y: 0 }, { x: 1, y: 1 }], ["frame", "root"]);
+  const out = layout(input, { graphRouter: router, treeEdges: "none" });
+  return { out, nodes: router.seen[0]?.nodes ?? [] };
+};
+
 describe("the option graphRouter", () => {
   it("routes around a box that the straight router goes through, with the router corners of highways", () => {
     const plain = layout(ROW);
@@ -60,6 +70,54 @@ describe("the option graphRouter", () => {
     for (const id of ["a", "b", "c"]) expect(routeCrosses(points, box(out, id))).toBe(false);
   });
 
+  describe("an edge between two containers", () => {
+    const children = [group("G", "a", "b", "c"), group("H", "d", "e", "f")];
+    const edges = [
+      { id: "a-f", source: "a", target: "f" },
+      { id: "f-a", source: "f", target: "a" },
+      { id: "a-c", source: "a", target: "c" },
+    ];
+    const nestedRoot: LayoutInput = { root: { id: "root", mode: "nested", layout: { type: "grid", columns: 2 }, children }, edges };
+    const linkedRoot: LayoutInput = { root: { id: "root", children }, edges };
+
+    for (const [name, input] of Object.entries({ "a nested root": nestedRoot, "a linked root": linkedRoot }))
+      for (const inner of ["corners", "gutter"] as const)
+        it(`goes around the other boxes, with ${name} and the inner router ${inner} of highways`, () => {
+          const out = layout(input, { graphRouter: cornersRouter({ name: "corners", inner, outside: "clamp" }), treeEdges: "none" });
+          expect(out.issues).toEqual([]);
+          for (const e of out.edges) for (const id of ["a", "b", "c", "d", "e", "f"]) expect([e.id, id, routeCrosses(e.points, box(out, id))]).toEqual([e.id, id, false]);
+        });
+
+    it("gives the router the nested root as the frame of all the boxes", () => {
+      const { out, nodes } = seenBy(nestedRoot);
+      const root = box(out, "root");
+      expect(nodes[0]).toEqual({ id: "root", box: { x: root.x, y: root.y, w: root.width, h: root.height } });
+      expect(nodes.slice(1).map((n) => [n.id, n.parent])).toEqual([["G", "root"], ["a", "G"], ["b", "G"], ["c", "G"], ["H", "root"], ["d", "H"], ["e", "H"], ["f", "H"]]);
+      expect(out.issues).toEqual([]);
+    });
+
+    it("makes a frame with a margin around all the boxes when the root is not nested, and does not report it as a box", () => {
+      const { out, nodes } = seenBy(linkedRoot);
+      const left = Math.min(...out.nodes.map((n) => n.x));
+      const top = Math.min(...out.nodes.map((n) => n.y));
+      const right = Math.max(...out.nodes.map((n) => n.x + n.width));
+      const bottom = Math.max(...out.nodes.map((n) => n.y + n.height));
+      expect(nodes[0]).toEqual({ id: "frame", box: { x: left - 24, y: top - 24, w: right - left + 48, h: bottom - top + 48 } });
+      expect(nodes.filter((n) => n.parent === "frame").map((n) => n.id)).toEqual(["root", "G", "H"]);
+      expect(out.issues.map((i) => i.detail)).toEqual(out.edges.map(() => ({ boxes: ["root"], router: "fake" })));
+    });
+
+    it("gives the frame an identifier that no node has", () => {
+      const { nodes } = seenBy({ root: { id: "frame", children: [group("frame~", "a"), group("H", "f")] }, edges: [{ id: "a-f", source: "a", target: "f" }] });
+      expect(nodes[0]?.id).toBe("frame~~");
+      expect(new Set(nodes.map((n) => n.id)).size).toBe(nodes.length);
+    });
+
+    it("gives no frame when the two ends of each edge are in one container", () => {
+      expect(seenBy({ ...nestedRoot, edges: [{ id: "a-c", source: "a", target: "c" }] }).nodes.map((n) => n.id)).toEqual(["G", "a", "b", "c", "H", "d", "e", "f"]);
+    });
+  });
+
   it("gives the router each box but the nested root, and the edges between boxes that do not hold each other", () => {
     const router = fake(() => [
       { x: 0, y: 0 },
@@ -69,7 +127,7 @@ describe("the option graphRouter", () => {
       {
         root: { id: "root", mode: "nested", children: [{ id: "C", mode: "nested", children: [{ id: "a" }] }, { id: "d" }] },
         edges: [
-          { id: "a-d", source: "a", target: "d" },
+          { id: "C-d", source: "C", target: "d" },
           { id: "C-a", source: "C", target: "a" },
         ],
       },
@@ -81,7 +139,7 @@ describe("the option graphRouter", () => {
       ["a", "C"],
       ["d", undefined],
     ]);
-    expect(input?.edges.map((e) => e.id)).toEqual(["a-d"]);
+    expect(input?.edges.map((e) => e.id)).toEqual(["C-d"]);
     expect(input?.nodes[0]?.box).toEqual({ x: expect.any(Number), y: expect.any(Number), w: expect.any(Number), h: expect.any(Number) });
   });
 
