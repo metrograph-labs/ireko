@@ -12,6 +12,12 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.3.1
+
+### Patch Changes
+
+- de576e4: The package comes from a build with newer versions of the build tools. Its API does not change.
+
 ## 0.3.0
 
 ### Minor Changes
