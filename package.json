@@ -81,15 +81,6 @@
           "packages/site/tsconfig.test.json"
         ],
         "reason": "The site has no tsconfig.test.json on 2026-11-25. The end: the same change as typed-files adds it, with its typecheck."
-      },
-      "playwright-install": {
-        "ignore": [
-          ".github/workflows/pages.yml"
-        ],
-        "reason": "pages.yml installs Chromium with its own command. The end: pages.yml calls reusable-pages.yml (rule pages-site), and the shared workflow uses setup-playwright."
-      },
-      "pages-site": {
-        "off": "pages.yml builds and deploys the site with its own jobs (share cards, e2e tests). The end: a pull request that moves pages.yml to reusable-pages.yml of the template, with .github/site.json."
       }
     }
   },

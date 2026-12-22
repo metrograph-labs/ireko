@@ -2,7 +2,7 @@
 #   node    the Node.js version of .nvmrc, for the release check of the job ci
 #   ci      the shared CI of the template (reusable-ci.yml, its CI.md): the scripts on each supported Node.js version,
 #           the size budgets and the smoke test of the package, and the release check on a pull request
-#   site    the type check and the build of the site, the share cards and the browser tests
+#   site    the shared site check of the template: the build of the site, the share cards, the browser tests and the pages
 #   bytes   each committed module of Vex equals the print of the pinned commit of vex
 #   ci-ok   the one check that a pull request must pass
 # release.yml calls this workflow before it builds a release.
@@ -66,49 +66,14 @@ jobs:
       release-build: ""
       release-node-version: ${{ needs.node.outputs.version }}
 
+  # The same build as the deploy of pages.yml, from .github/site.json: the site, one share card for each page, the smoke
+  # tests, the head of each page, axe in both themes and the budgets (packages/site/e2e). Then the site check opens the
+  # pages at phone and desktop widths. The type check of the site is in the job ci. The job deploys nothing.
   site:
     name: Site
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # The whole history: the sitemap gets the date of each page from its last commit.
-          fetch-depth: 0
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # The generated types of Astro (astro sync), then the type check of the site and of its browser tests
-      - run: pnpm --filter @ireko/site typecheck
-      - name: Build the site
-        run: pnpm --filter @ireko/site build
-        env:
-          SITE_BASE: ireko
-          ASTRO_TELEMETRY_DISABLED: "1"
-      # Chromium and its system libraries, from a cache, with a time limit and one more try. The share cards and the
-      # browser tests use it. The command gives the Playwright version of the site.
-      - uses: mark1russell7/template/.github/actions/setup-playwright@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
-        with:
-          browsers: chromium
-          command: pnpm --filter @ireko/site exec playwright
-      # One share card (1200 by 630) for each page, in dist/og
-      - run: pnpm --filter @ireko/site og
-      # The smoke tests, the head of each page, axe in both themes and the budgets (packages/site/e2e)
-      - run: pnpm --filter @ireko/site test:e2e
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-report
-          path: |
-            packages/site/playwright-report
-            packages/site/test-results
-          retention-days: 7
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
 
   # To move the pin, change both lines and print the files again in one pull request. Then the size budgets read the change.
   bytes:
