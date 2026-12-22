@@ -21,6 +21,9 @@ const extents = (children: readonly MeasuredChild[], offsets: readonly { x: numb
 const apart = (a: Rect, b: Rect, margin: number) =>
   a.x + a.width + margin <= b.x + 1e-9 || b.x + b.width + margin <= a.x + 1e-9 || a.y + a.height + margin <= b.y + 1e-9 || b.y + b.height + margin <= a.y + 1e-9;
 
+/** The ratio between a shape and its target, 1 or more. */
+const off = (value: number, aim: number) => Math.max(value / aim, aim / value);
+
 type Offsets = { offsets: readonly { x: number; y: number }[] };
 /** The distance between the first and the fifth child. */
 const distance = (out: Offsets) => Math.hypot((out.offsets[0]?.x ?? 0) - (out.offsets[4]?.x ?? 0), (out.offsets[0]?.y ?? 0) - (out.offsets[4]?.y ?? 0));
@@ -88,6 +91,59 @@ describe("force", () => {
       const used = margin > 0 ? margin : 10;
       for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) expect(apart(at(boxes, i), at(boxes, j), used)).toBe(true);
     }), { numRuns: 200 });
+  });
+
+  describe("the option aspect", () => {
+    // 40 children of different sizes with some springs, as a picture of cards.
+    const list = Array.from({ length: 40 }, (_, i) => leaf(`c${String(i).padStart(2, "0")}`, 120 + ((i * 37) % 90), 40 + ((i * 53) % 140)));
+    const edges = list.slice(5).map((_, i) => ({ from: i + 5, to: (i * 3) % 5 }));
+    const shape = (options: Partial<ForceOptions>): number => {
+      const { content } = arrange(list, edges, "nested", options);
+      return (content?.width ?? 0) / (content?.height ?? 1);
+    };
+    it("gives the content approximately the width divided by the height that the caller asks for", () => {
+      for (const aspect of [0.6, 1, 1.6, 2.2]) expect(off(shape({ aspect }), aspect)).toBeLessThan(1.25);
+      expect(off(shape({}), 2.2)).toBeGreaterThan(1.5);
+    });
+
+    it("starts from a grid with the shape of the target", () => {
+      // With no force steps, the result is the start grid at the first scale.
+      const [tall, wide] = [0.5, 2.5].map((aspect) => shape({ aspect, iterations: 0, rounds: 1 }));
+      expect(tall).toBeLessThan(0.75);
+      expect(wide).toBeGreaterThan(1.6);
+    });
+
+    it("gives the layout with no target for the value 0", () => {
+      expect(defaultsOf(force.options).aspect).toBe(0);
+      expect(arrange(list, edges, "nested", { aspect: 0, rounds: 5 })).toEqual(arrange(list, edges, "nested", { rounds: 1 }));
+    });
+
+    it("gives a shape that is as near or nearer with more rounds", () => {
+      for (const aspect of [0.4, 1, 2.5]) {
+        const shapes = [1, 2, 3, 5].map((rounds) => off(shape({ aspect, rounds }), aspect));
+        for (let i = 1; i < shapes.length; i++) expect(at(shapes, i)).toBeLessThanOrEqual(at(shapes, i - 1));
+      }
+    });
+
+    it("keeps the margin between each two extents", () => {
+      fc.assert(fc.property(withEdges, fc.integer({ min: 0, max: 30 }), fc.double({ min: 0.1, max: 10, noNaN: true }), ([cs, es], margin, aspect) => {
+        const boxes = extents(cs, arrange(cs, es, "nested", { margin, aspect }).offsets);
+        const used = margin > 0 ? margin : 10;
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) expect(apart(at(boxes, i), at(boxes, j), used)).toBe(true);
+      }), { numRuns: 200 });
+    });
+
+    it("takes extents with no width or no height", () => {
+      const out = arrange([leaf("a", 0, 0), leaf("b", 0, 0)], [], "nested", { aspect: 2 });
+      expect(out.offsets.flatMap((p) => [p.x, p.y]).every(Number.isFinite)).toBe(true);
+    });
+
+    it("refuses 0 rounds and an aspect below 0 with a finding of the engine", () => {
+      for (const option of [{ rounds: 0 }, { aspect: -1 }]) {
+        const out = engine.layout({ root: { id: "r", layout: { type: "force", ...option }, mode: "nested", children: ["a", "b"].map((id) => ({ id, size: { width: 80, height: 40 } })) } });
+        expect(out.issues.map((i) => i.code)).toContain("INVALID_OPTION");
+      }
+    });
   });
 
   it("does not depend on the order of the children: the identifiers set the order", () => {
