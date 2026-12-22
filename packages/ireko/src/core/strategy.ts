@@ -39,6 +39,15 @@ export interface MeasuredChild {
   readonly mode: Mode;
   /** The shape of the subtree of the child. The engine gives it only to a strategy with `shapes: true`. */
   readonly shape?: Shape;
+  /** The data of the user from the spec of the child. A strategy can read a field that an option names. */
+  readonly data?: unknown;
+}
+
+/** An area with a name behind some children, for example a lane. Its coordinates are the coordinates of the offsets. */
+export interface LaneArea extends Rect {
+  readonly name: string;
+  /** The height of the header at the top of the area. The header holds the name, and no child is in it. */
+  readonly header: number;
 }
 
 /** An edge between the subtrees of two children of a node, as the indexes of the two children. */
@@ -91,6 +100,8 @@ export interface Arrangement {
   readonly offsets: readonly Point[];
   /** In the nested mode, an area that the content must hold, in the coordinates of the offsets. The extents of the children always count. */
   readonly content?: Rect;
+  /** The lanes behind the children. The box or the extent of the node holds each lane, and the layout gives them to a renderer. */
+  readonly lanes?: readonly LaneArea[];
 }
 
 /** The input of `Strategy.audit`. All rectangles are absolute. */

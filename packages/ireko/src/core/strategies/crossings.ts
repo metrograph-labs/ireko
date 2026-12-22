@@ -96,13 +96,21 @@ function inversions(values: number[]): number {
  * the way up, they are in the layer after it.
  *
  * A node with no such neighbor keeps its place. Nodes with equal keys keep their current order.
+ *
+ * With `lane` (the lane of each child), the nodes of one lane stay together, and the lanes keep their order in each
+ * layer. A virtual node is in the lane of the upper end of its edge.
  */
-export function orderLayers(k: number, layer: readonly number[], edges: readonly ChildEdge[], passes: number = PASSES): Ordering {
+export function orderLayers(k: number, layer: readonly number[], edges: readonly ChildEdge[], passes: number = PASSES, lane: readonly number[] = []): Ordering {
   const graph = properGraph(k, layer, edges);
   const n = graph.layer.length;
   const count = n === 0 ? 0 : Math.max(...graph.layer) + 1;
   const order: number[][] = Array.from({ length: count }, () => []);
   for (let v = 0; v < n; v++) at(order, at(graph.layer, v)).push(v);
+  const lanes = Array.from({ length: n }, (_, v) => lane[v] ?? 0);
+  // The segments of an edge go down from its upper end, so the lane of the upper node is known.
+  for (const [upper, lower] of graph.segments) if (lower >= k) lanes[lower] = at(lanes, upper);
+  const byLane = (a: number, b: number): number => at(lanes, a) - at(lanes, b);
+  for (const nodes of order) nodes.sort(byLane);
   const above: number[][] = Array.from({ length: n }, () => []);
   const below: number[][] = Array.from({ length: n }, () => []);
   for (const [upper, lower] of graph.segments) {
@@ -118,7 +126,7 @@ export function orderLayers(k: number, layer: readonly number[], edges: readonly
       const ns = at(near, v);
       keys.set(v, ns.length === 0 ? at(place, v) : ns.reduce((sum, u) => sum + at(place, u), 0) / ns.length);
     }
-    order[l] = at(order, l).toSorted((a, b) => (keys.get(a) ?? 0) - (keys.get(b) ?? 0) || at(place, a) - at(place, b));
+    order[l] = at(order, l).toSorted((a, b) => byLane(a, b) || (keys.get(a) ?? 0) - (keys.get(b) ?? 0) || at(place, a) - at(place, b));
     remember();
   };
   let best = order.map((nodes) => [...nodes]);

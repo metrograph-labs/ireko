@@ -11,6 +11,8 @@ interface Shape {
   readonly mode: Mode;
   readonly fit: Fit | undefined;
   readonly size: { width: number; height: number } | undefined;
+  /** The value of the field `team` of the data: the lane of the node in a `layers` parent. */
+  readonly team: string | undefined;
   readonly children: readonly Shape[];
 }
 
@@ -70,6 +72,23 @@ const layersLayout = fc.record(
     side: fc.constantFrom("bottom", "top", "left", "right"),
     distance: fc.integer({ min: 0, max: 40 }),
     align: fc.constantFrom("center", "start", "end"),
+    lanes: fc.constant("team"),
+    laneOrder: fc.constantFrom("", "c, a", "b"),
+    laneHeader: fc.integer({ min: 0, max: 30 }),
+    gap: fc.integer({ min: 0, max: 40 }),
+    padding: fc.integer({ min: 0, max: 40 }),
+  },
+  { requiredKeys: ["type"] },
+);
+
+const columnsLayout = fc.record(
+  {
+    type: fc.constant("columns"),
+    columns: fc.integer({ min: 0, max: 6 }),
+    shape: fc.constantFrom(0.5, 0.8, 1, 2),
+    justify: fc.constantFrom("start", "center", "end"),
+    side: fc.constantFrom("bottom", "top", "left", "right"),
+    distance: fc.integer({ min: 0, max: 40 }),
     gap: fc.integer({ min: 0, max: 40 }),
     padding: fc.integer({ min: 0, max: 40 }),
   },
@@ -94,10 +113,11 @@ const size = fc.record({ width: fc.integer({ min: 4, max: 300 }), height: fc.int
 function shape(depth: number, settings: Required<TreeSettings>): fc.Arbitrary<Shape> {
   const children = depth <= 0 ? fc.constant([]) : fc.array(shape(depth - 1, settings), { maxLength: settings.maxChildren });
   return fc.record({
-    layout: settings.force ? fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout, forceLayout) : fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout),
+    layout: settings.force ? fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout, columnsLayout, forceLayout) : fc.oneof(gridLayout, radialLayout, treeLayout, layersLayout, columnsLayout),
     mode: fc.constantFrom<Mode>("nested", "linked"),
     fit: fc.option(fc.constantFrom(...settings.fits), { nil: undefined }),
     size: fc.option(size, { nil: undefined }),
+    team: fc.constantFrom("a", "b", "c", undefined),
     children,
   });
 }
@@ -113,6 +133,7 @@ export function treeArbitrary(settings: TreeSettings = {}): fc.Arbitrary<NodeSpe
       mode: x.mode,
       ...(x.fit === undefined ? {} : { fit: x.fit }),
       ...(x.size === undefined ? {} : { size: x.size }),
+      ...(x.team === undefined ? {} : { data: { team: x.team } }),
       children: x.children.map(toSpec),
     });
     return toSpec(s);

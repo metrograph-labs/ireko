@@ -16,6 +16,7 @@ The second argument of `layout(input, options)` and `engine.layout(input, option
 | `nodeSize` | `{ width, height }` | `120 × 48` | The size of a leaf with no size in its spec. |
 | `header` | number | `24` | The smallest space above the content of a nested container, for its label. The padding counts as a part of it. |
 | `router` | string | `"straight"` | The router of the edges: `straight`, `orthogonal`, `avoid` or a router that you register. |
+| `graphRouter` | `GraphRouter` | none | A router that routes all edges together after `router`, for example `cornersRouter` of highways. See [edges](/learn/edges/#route-all-edges-together). |
 | `treeEdges` | `"linked"`, `"all"`, `"none"` | `"linked"` | The tree edges of the output. See [edges](/learn/edges/#tree-edges). |
 | `origin` | `{ x, y }` | `{ x: 0, y: 0 }` | The top-left corner of the root box. |
 | `measure` | `(node) => size or undefined` | none | The size of a node: a leaf gets it, and a container gets it as its smallest size. `fitText()` makes boxes that fit their labels. |
@@ -36,7 +37,7 @@ The input is `{ root, edges }`. The root and each child is a `NodeSpec`.
 | `fit` | `"grow"`, `"scale"`, `"clip"` | `"grow"` | The policy of a nested container with a size. See [fit](/learn/modes/#fit-a-container-with-a-fixed-size). |
 | `size` | `{ width?, height? }` | `nodeSize` | The size of a leaf, or the smallest size of a container. |
 | `children` | `NodeSpec[]` | none | The children. |
-| `data` | any | none | Your data. The engine copies it to the output, and does not read it. |
+| `data` | any | none | Your data. The engine copies it to the output. A strategy reads only a field that an option names, for example `lanes` of [layers](#layers). |
 
 ## An edge
 
@@ -72,6 +73,10 @@ Each strategy has these options too. The engine reads them.
 ## layers
 
 <OptionsTable strategy="layers" />
+
+## columns
+
+<OptionsTable strategy="columns" />
 
 ## force
 
@@ -133,7 +138,7 @@ The strategy `force` is opt-in. Register `forceStrategy` from `ireko/strategies/
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `strategies` | `BUILTIN_STRATEGY_NAMES`: `grid`, `radial`, `tree` and `layers` | The names of the strategies. Give the names of the strategies that you register. |
+| `strategies` | `BUILTIN_STRATEGY_NAMES`: `grid`, `radial`, `tree`, `layers` and `columns` | The names of the strategies. Give the names of the strategies that you register. |
 | `width` (print) | `80` | The largest length of a line of leaves. |
 
 ## layoutFlow

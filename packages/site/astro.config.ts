@@ -9,16 +9,16 @@ import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import { examples } from "../ireko/src/examples/index.ts";
-import rehypeBase from "./scripts/rehype-base.mjs";
+import rehypeBase from "./scripts/rehype-base.ts";
 
 /**
  * This function gives the base path with one slash at the start and none at the end. Git Bash on Windows changes an
- * argument that starts with a slash into a Windows path, so the base can also come without its slash: SITE_BASE=ireko.
+ * argument that starts with a slash into a Windows path. Thus the base can also come without its slash: SITE_BASE=ireko.
  */
-const normalizeBase = (value) => `/${value.replace(/^.*[\\/](?=[^\\/]+[\\/]?$)/, "").replace(/^\/+|\/+$/g, "")}`;
-const base = normalizeBase(process.env.SITE_BASE ?? "ireko");
-const site = "https://mark1russell7.github.io";
-// The share card of the pages without their own card. scripts/og-image.mjs draws each card with ireko itself.
+const normalizeBase = (value: string): string => `/${value.replace(/^.*[\\/](?=[^\\/]+[\\/]?$)/, "").replace(/^\/+|\/+$/g, "")}`;
+const base = normalizeBase(process.env["SITE_BASE"] ?? "ireko");
+const site = "https://metrograph-labs.github.io";
+// The share card of the pages without their own card. scripts/og-image.ts draws each card with ireko itself.
 const card = `${site}${base}/og/index.png`;
 const docs = fileURLToPath(new URL("./src/content/docs/", import.meta.url));
 
@@ -26,7 +26,7 @@ const docs = fileURLToPath(new URL("./src/content/docs/", import.meta.url));
  * This function gives the date of the last commit of the page of a URL. With no git history (a shallow clone),
  * it gives no date, and the sitemap has no lastmod.
  */
-const lastmodOf = (url) => {
+const lastmodOf = (url: string): string | undefined => {
   const path = new URL(url).pathname.slice(base.length).replace(/^\/+|\/+$/g, "") || "index";
   for (const file of [`${path}.mdx`, `${path}.md`, `${path}/index.mdx`, `${path}/index.md`]) {
     const full = join(docs, file);
@@ -81,10 +81,10 @@ export default defineConfig({
       logo: { src: "./src/assets/mark.svg", replacesTitle: false },
       favicon: "/favicon.svg",
       social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/mark1russell7/ireko" },
+        { icon: "github", label: "GitHub", href: "https://github.com/metrograph-labs/ireko" },
         { icon: "npm", label: "npm", href: "https://www.npmjs.com/package/ireko" },
       ],
-      editLink: { baseUrl: "https://github.com/mark1russell7/ireko/edit/main/packages/site/" },
+      editLink: { baseUrl: "https://github.com/metrograph-labs/ireko/edit/main/packages/site/" },
       customCss: [
         "@fontsource-variable/atkinson-hyperlegible-next",
         "@fontsource-variable/atkinson-hyperlegible-mono",

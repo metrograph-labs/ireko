@@ -8,19 +8,25 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 5 * * 1"
+    - cron: "38 5 * * 1"
   workflow_dispatch:
 
 permissions: {}
 
+# Each pull request has its own group, and a newer push cancels its run. Each push to main has the group of its
+# commit, so each commit of main gets its result.
 concurrency:
-  group: security-${{ github.ref }}
-  cancel-in-progress: true
+  group: security-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  security:
-    uses: mark1russell7/template/.github/workflows/reusable-security.yml@5143e18349916a156f3c80c8cbc7691f9ae2cfc3 # main
+  security-ok:
+    name: Security OK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       security-events: write
       actions: read
+    steps:
+      - uses: mark1russell7/template/.github/actions/security-scan@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main

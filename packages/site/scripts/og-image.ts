@@ -1,23 +1,24 @@
 // This script draws the share card (1200 by 630) of each page of a built site. Start it after `astro build`:
-//   node scripts/og-image.mjs [dist]
+//   node scripts/og-image.ts [dist]
 // Each card goes to <dist>/og/<path>.png. The head of each page points there (cardOf in src/routeData.ts).
 // Each card shows a real layout of ireko, drawn with toSVG. Node.js 24 reads the TypeScript of the workspace package.
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
-import { layout } from "ireko";
+import { layout, type Layout, type LayoutInput } from "ireko";
 import { examples } from "ireko/examples";
 import { toSVG } from "ireko/svg";
+import { escapeAttribute as esc } from "@mark1russell7/text";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 const dist = process.argv[2] ?? fileURLToPath(new URL("../dist", import.meta.url));
 const modules = fileURLToPath(new URL("../node_modules/", import.meta.url));
 
-const leaves = (...ids) => ids.map((id) => ({ id }));
+const leaves = (...ids: readonly string[]): { id: string }[] => ids.map((id) => ({ id }));
 // The first text of the playground, as data. The card of the playground shows the same layout.
-const PLAYGROUND = {
+const PLAYGROUND: LayoutInput = {
   root: {
     id: "app",
     label: "My app",
@@ -37,7 +38,7 @@ const PLAYGROUND = {
 };
 
 /** The label above the title of a card, for each first part of the path. */
-const KICKERS = {
+const KICKERS: Readonly<Record<string, string>> = {
   learn: "Learn",
   design: "How it works",
   guides: "Guide",
@@ -49,7 +50,7 @@ const KICKERS = {
 };
 
 /** The example that each page shows. A page without an entry gets an example from a hash of its path. */
-const ART = {
+const ART: Readonly<Record<string, string>> = {
   index: "mixed",
   "learn/tour": "mind-map",
   "learn/quick-start": "org-chart",
@@ -74,7 +75,7 @@ const ART = {
 
 const THEME = { fontFamily: "'Atkinson Hyperlegible Next Variable', sans-serif" };
 
-const font = (file) => readFileSync(join(modules, file)).toString("base64");
+const font = (file: string): string => readFileSync(join(modules, file)).toString("base64");
 const sans = font("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2");
 const mono = font("@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2");
 
@@ -143,32 +144,30 @@ h1 { font-weight: 750; letter-spacing: -0.02em; line-height: 1.06; text-wrap: ba
 .home .pill { font-family: "Atkinson Hyperlegible Mono Variable", monospace; font-size: 17px; padding: 5px 11px; border-radius: 999px; border: 1px solid #aeb6c7; background: #ffffff; color: #454f67; }
 `;
 
-const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 /** This function decodes the character references of an attribute or a title of the built HTML. */
-const decode = (text) =>
+const decode = (text: string): string =>
   text
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&");
 
 /** This function gives the content of the first meta tag with the attribute `key` equal to `value`. */
-const metaOf = (html, key, value) => {
+const metaOf = (html: string, key: string, value: string): string | undefined => {
   for (const tag of html.match(/<meta\b[^>]*>/g) ?? []) {
     if (!tag.includes(`${key}="${value}"`)) continue;
-    const content = /\bcontent="([^"]*)"/.exec(tag);
-    if (content !== null) return decode(content[1]);
+    const content = /\bcontent="([^"]*)"/.exec(tag)?.[1];
+    if (content !== undefined) return decode(content);
   }
   return undefined;
 };
 
 /** This function gives the path of each HTML page of the build, relative to the build folder. */
-function pagesOf(folder) {
-  const out = [];
-  const walk = (dir) => {
+function pagesOf(folder: string): string[] {
+  const out: string[] = [];
+  const walk = (dir: string): void => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) {
@@ -181,53 +180,54 @@ function pagesOf(folder) {
 }
 
 /** This function gives a number from 0 to n - 1 for a text. The same text gives the same number. */
-const hashOf = (text, n) => {
+const hashOf = (text: string, n: number): number => {
   let h = 2166136261;
-  for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  for (const c of text) h = Math.imul(h ^ (c.codePointAt(0) ?? 0), 16777619) >>> 0;
   return h % n;
 };
 
 /** This function gives the layout of the card of the page at `path`, and the name of its example. */
-function artOf(path) {
+function artOf(path: string): Layout {
   if (path === "playground") return layout(PLAYGROUND, { spacing: 20, nodeSize: { width: 92, height: 38 } });
   const gallery = /^gallery\/([^/]+)$/.exec(path);
-  const name = gallery?.[1] ?? ART[path] ?? examples[hashOf(path, examples.length)].name;
-  const example = examples.find((e) => e.name === name) ?? examples[0];
+  const name = gallery?.[1] ?? ART[path];
+  const example = examples.find((e) => e.name === name) ?? examples[hashOf(path, examples.length)];
+  if (example === undefined) throw new Error("og-image: ireko/examples has no example.");
   return layout(example.input, example.options);
 }
 
-function svgOf(out) {
+function svgOf(out: Layout): string {
   return toSVG(out, { background: false, padding: 6, theme: THEME })
     .replace(/^<svg /, '<svg class="layout" preserveAspectRatio="xMidYMid meet" ')
     .replace(/ width="[^"]*" height="[^"]*"/, "");
 }
 
-function captionOf(out) {
+function captionOf(out: Layout): string {
   const overlaps = out.issues.filter((issue) => issue.code === "OVERLAP").length;
   const boxes = `${String(out.nodes.length)} boxes · ${String(out.edges.length)} edges`;
   const check = overlaps === 0 ? `<span class="good">${CHECK}0 overlaps</span>` : `<span>${String(overlaps)} overlaps</span>`;
   return `<figcaption class="caption"><span>${boxes}</span>${check}</figcaption>`;
 }
 
-const figure = (out) =>
+const figure = (out: Layout): string =>
   `<figure class="art"><div class="frame"><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>${svgOf(out)}</div>${captionOf(out)}</figure>`;
 
-const titleSize = (title, band) => {
+const titleSize = (title: string, band: boolean): number => {
   const n = title.length;
   if (band) return n <= 34 ? 58 : n <= 56 ? 50 : 44;
   return n <= 22 ? 64 : n <= 40 ? 56 : n <= 64 ? 48 : 42;
 };
 
-const FOOT = `<span class="url">mark1russell7.github.io/ireko</span><span class="chip"><b>npm</b> install ireko</span>`;
+const FOOT = `<span class="url">metrograph-labs.github.io/ireko</span><span class="chip"><b>npm</b> install ireko</span>`;
 const BRAND = `<div class="brand">${MARK}<span>ireko</span></div>`;
 
-function cardHtml(path, title, description) {
+function cardHtml(path: string, title: string, description: string): string {
   const out = artOf(path);
   const ratio = out.bounds.width / Math.max(1, out.bounds.height);
   if (path === "index") {
     return `<main class="card side home"><section class="text"><span></span><div class="body">${BRAND}<p class="lead">Composable graph and tree layout for TypeScript</p><div class="pills"><span class="pill">nested</span><span class="pill">linked</span><span class="pill">grid</span><span class="pill">radial</span><span class="pill">SVG · Canvas · DOM · React Flow</span></div></div><footer class="foot">${FOOT}</footer></section>${figure(out)}</main>`;
   }
-  const kicker = KICKERS[path.split("/")[0]] ?? "ireko";
+  const kicker = KICKERS[path.split("/")[0] ?? ""] ?? "ireko";
   const band = ratio > 1.7;
   const h1 = `<h1 style="font-size:${String(titleSize(title, band))}px">${esc(title)}</h1>`;
   const desc = description === "" ? "" : `<p class="desc">${esc(description)}</p>`;

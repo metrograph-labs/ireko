@@ -1,7 +1,8 @@
 # The gates of each change.
-#   check   the type check, Oxlint, the tests and the prose lint, on each supported Node.js version
-#   package the package as npm gives it: the build, the size budgets, publint, attw and the smoke test
-#   site    the type check and the build of the site, the share cards and the browser tests
+#   node    the Node.js version of .nvmrc, for the release check of the job ci
+#   ci      the shared CI of the template (reusable-ci.yml, its CI.md): the scripts on each supported Node.js version,
+#           the size budgets and the smoke test of the package, and the release check on a pull request
+#   site    the shared site check of the template: the build of the site, the share cards, the browser tests and the pages
 #   bytes   each committed module of Vex equals the print of the pinned commit of vex
 #   ci-ok   the one check that a pull request must pass
 # release.yml calls this workflow before it builds a release.
@@ -22,126 +23,77 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
-    name: Check (Node.js ${{ matrix.node }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        # 22.12 is the floor of "engines".
-        node: ["22.12", "24", "26"]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # The pnpm version comes from "packageManager" in package.json
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: ${{ matrix.node }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # The source and the tests of each package (tsconfig.json and tsconfig.test.json)
-      - run: pnpm typecheck
-      # Oxlint, with the type-aware rules
-      - run: pnpm lint
-      - run: pnpm test
-      # The coverage of the core and the SVG export, with the gates of vitest.config.ts
-      - run: pnpm test:coverage
-      # The writing rules (ASD-STE100) of the README files, the docs and the doc comments
-      - run: pnpm lint:ste
-
-  package:
-    name: Package
+  # The release build of release.yml reads .nvmrc (its input node-version-file). The release check of the job ci gets
+  # the same version from this job, so the two cannot drift.
+  node:
+    name: Node.js version of the release build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      version: ${{ steps.nvmrc.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # tsdown writes an ES module and its declarations for each entry point to packages/ireko/dist
-      - run: pnpm build
-      # The report of the API is current, and the API page shows each export of the package
-      - run: pnpm check:api
-      # The budgets of .size-limit.json, minified and gzipped
-      - run: pnpm size
-      # pnpm pack, publint, attw, an install in an empty project, plain Node.js and two TypeScript consumers
-      - run: pnpm --filter ireko smoke
+          sparse-checkout: .nvmrc
+          sparse-checkout-cone-mode: false
+      - id: nvmrc
+        run: echo "version=$(tr -d '[:space:]' < .nvmrc)" >> "$GITHUB_OUTPUT"
 
-  site:
-    name: Site
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  ci:
+    needs: node
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # The whole history: the sitemap gets the date of each page from its last commit.
-          fetch-depth: 0
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # The generated types of Astro (astro sync), then the type check of the site and of its browser tests
-      - run: pnpm --filter @ireko/site typecheck
-      - name: Build the site
-        run: pnpm --filter @ireko/site build
-        env:
-          SITE_BASE: ireko
-          ASTRO_TELEMETRY_DISABLED: "1"
-      - name: The version of Playwright
-        id: playwright
-        run: echo "version=$(node -p "require('./packages/site/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-      # Chromium and its system libraries. The share cards and the browser tests use it.
-      - run: pnpm --filter @ireko/site exec playwright install --with-deps chromium
-      # One share card (1200 by 630) for each page, in dist/og
-      - run: pnpm --filter @ireko/site og
-      # The smoke tests, the head of each page, axe in both themes and the budgets (packages/site/e2e)
-      - run: pnpm --filter @ireko/site test:e2e
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: failure()
-        with:
-          name: playwright-report
-          path: |
-            packages/site/playwright-report
-            packages/site/test-results
-          retention-days: 7
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    with:
+      # 22.12 is the floor of "engines". The job coverage uses the first version, and its action needs Node.js 22.18 or
+      # later, so 24 comes first.
+      node-versions: '["24", "22.12", "26"]'
+      # The type check, Oxlint, the conventions, the tests, the build, the API report and the writing rules (ASD-STE100).
+      # The build comes before check:api, because the API report reads the built declarations.
+      scripts: typecheck lint check:conventions test build check:api lint:ste
+      # The budgets of .size-limit.json, then pnpm pack, publint, attw, an install in an empty project, plain Node.js
+      # and two TypeScript consumers. The two commands read the build of the scripts.
+      run: |
+        pnpm size
+        pnpm --filter ireko smoke
+      # The tests with coverage, with the thresholds of vitest.config.ts, on each pull request. A failure fails the CI,
+      # as pnpm test:coverage did in the old job check. The artifact coverage has the reports.
+      coverage: true
+      # The release check runs the build of release.yml. That file gives no input build, so the default build runs.
+      release-build: ""
+      release-node-version: ${{ needs.node.outputs.version }}
+
+  # The same build as the deploy of pages.yml, from .github/site.json: the site, one share card for each page, the smoke
+  # tests, the head of each page, axe in both themes and the budgets (packages/site/e2e). Then the site check opens the
+  # pages at phone and desktop widths. The type check of the site is in the job ci. The job deploys nothing.
+  site:
+    name: Site
+    permissions:
+      contents: read
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
 
   # To move the pin, change both lines and print the files again in one pull request. Then the size budgets read the change.
   bytes:
     name: Module bytes
     permissions:
       contents: read
-    uses: mark1russell7/vex/.github/workflows/module-bytes.yml@ead65a70bde9f31b9fef4a8cc35cb69289167298 # main
+    uses: metrograph-labs/vex/.github/workflows/module-bytes.yml@ead65a70bde9f31b9fef4a8cc35cb69289167298 # main
     with:
       vex-ref: ead65a70bde9f31b9fef4a8cc35cb69289167298
 
+  # The summary check of the ruleset of main: each job passed (CI.md of the template, "The check of the ruleset").
+  # The release check is a job inside ci, so a skip of it on a push does not make ci skipped.
   ci-ok:
     name: CI OK
     if: ${{ !cancelled() }}
-    needs: [check, package, site, bytes]
+    needs: [ci, site, bytes]
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 10
     permissions: {}
     steps:
-      - name: All jobs passed
-        run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = "false"
+      - uses: mark1russell7/template/.github/actions/gate-summary@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+        with:
+          needs: ${{ toJSON(needs) }}

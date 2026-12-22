@@ -63,7 +63,7 @@ const articleData = (url: string, title: string, description: string): unknown =
   ],
 });
 
-/** This function gives the address of the share card of a page. scripts/og-image.mjs draws one card for each page. */
+/** This function gives the address of the share card of a page. scripts/og-image.ts draws one card for each page. */
 function cardOf(url: string): string {
   const path = url.slice(SITE.length).replace(/\/$/, "") || "index";
   return `${SITE}og/${path}.png`;

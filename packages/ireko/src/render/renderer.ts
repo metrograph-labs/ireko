@@ -135,7 +135,7 @@ export function pickIn(frame: Frame, p: Point): string | undefined {
   for (const list of [leaves, containers]) {
     for (let i = list.length - 1; i >= 0; i--) {
       const n = list[i];
-      if (n !== undefined && n.opacity > 0 && p.x >= n.x && p.x <= n.x + n.width && p.y >= n.y && p.y <= n.y + n.height) return n.id;
+      if (n !== undefined && n.lane !== true && n.opacity > 0 && p.x >= n.x && p.x <= n.x + n.width && p.y >= n.y && p.y <= n.y + n.height) return n.id;
     }
   }
   return undefined;

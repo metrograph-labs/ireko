@@ -124,14 +124,20 @@ function labelBoxOf(c: PlacedNode): Rect {
   return { x: c.x + 4 * c.scale, y: c.y + 2 * c.scale, width: Math.min(c.width - 8 * c.scale, estimateWidth(c.label, size) + 8 * c.scale), height: size + 8 * c.scale };
 }
 
+/**
+ * This function gives the clean points of a route, or no value for a bad route. A good route has two or more finite points.
+ * A router of the user can give anything, so the check reads the route as unknown data first.
+ */
+export function cleanRoute(points: readonly Point[] | undefined): Point[] | undefined {
+  const raw: unknown = points;
+  if (points === undefined || !Array.isArray(raw) || raw.length < 2 || !points.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))) return undefined;
+  return points.map((p) => ({ x: clean(p.x), y: clean(p.y) }));
+}
+
 function routeSafely(router: Router, input: Parameters<Router["route"]>[0], issues: Issue[]): Point[] {
   try {
-    const points = router.route(input);
-    // A router of the user can give anything, so the check reads the route as unknown data first.
-    const raw: unknown = points;
-    if (Array.isArray(raw) && raw.length >= 2 && points.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))) {
-      return points.map((p) => ({ x: clean(p.x), y: clean(p.y) }));
-    }
+    const points = cleanRoute(router.route(input));
+    if (points !== undefined) return points;
     issues.push({ code: "ROUTER_FAILED", severity: "error", message: `The router "${router.type}" gave a bad route for the edge "${input.id}". The engine uses "straight".`, edge: input.id });
   } catch (error) {
     issues.push({ code: "ROUTER_FAILED", severity: "error", message: `The router "${router.type}" threw for the edge "${input.id}": ${error instanceof Error ? error.message : String(error)} The engine uses "straight".`, edge: input.id });

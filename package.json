@@ -3,7 +3,7 @@
   "name": "ireko-monorepo",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.10.1",
+  "packageManager": "pnpm@12.16.1",
   "engines": {
     "node": ">=22.12"
   },
@@ -18,6 +18,7 @@
     "lint:ste": "ste-lint",
     "check": "pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm test && pnpm lint:ste",
     "check:api": "api-report check",
+    "check:conventions": "pnpm --filter @ireko/site exec astro sync && conventions check",
     "dump:src": "cd packages/ireko/src && node ../../../external/concat-src/concat-src.js ../../../src-catalog.md",
     "test:coverage": "pnpm --filter ireko test:coverage",
     "size": "pnpm --filter ireko size",
@@ -25,11 +26,14 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@mark1russell7/api-report": "^0.4.1",
-    "@mark1russell7/cue": "github:mark1russell7/cue",
-    "@mark1russell7/ste-lint": "github:mark1russell7/ste-lint",
+    "@changesets/cli": "^3.1.0",
+    "@mark1russell7/api-report": "^0.5.3",
+    "@mark1russell7/conventions": "^0.70.1",
+    "@mark1russell7/cue": "^2.1.5",
+    "@mark1russell7/ste-lint": "^0.12.0",
     "@mark1russell7/template-cli": "^0.1.2",
     "@size-limit/preset-small-lib": "^14.1.0",
+    "@vitest/coverage-v8": "^5.0.3",
     "oxlint": "^1.87.0",
     "oxlint-tsgolint": "^7.0.2004",
     "publint": "^0.3.25",
@@ -37,6 +41,26 @@
     "tsdown": "^0.23.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "conventions": {
+    "rules": {
+      "no-console": {
+        "baseline": 0,
+        "failFrom": "2026-12-23",
+        "reason": "The sources of ireko had 0 console calls on 2026-11-25, and the count stays at 0. Each console call fails from 2026-12-23. Output for a person goes to the printer of @mark1russell7/text, and a diagnostic goes to a log record of @mark1russell7/otel-ts."
+      },
+      "typed-scripts": {
+        "ignore": [
+          "packages/ireko/scripts/smoke.mjs",
+          "packages/ireko/src/core/engine/measure.generated.js",
+          "packages/ireko/src/core/engine/place.generated.js",
+          "packages/ireko/src/core/engine/shape.generated.js",
+          "packages/ireko/src/core/strategies/grid.generated.js",
+          "packages/ireko/src/core/strategies/radial.generated.js"
+        ],
+        "reason": "Two kinds of JavaScript stay. The release workflow starts smoke.mjs, which only loads smoke.ts: the file goes when that workflow starts smoke.ts. @mark1russell7/vex-compiler writes the 5 generated modules as JavaScript with a .d.ts file: they go when the compiler writes TypeScript or the rule skips generated output. The list only gets shorter, and a new JavaScript file fails."
+      }
+    }
   },
   "apiReport": {
     "packages": [

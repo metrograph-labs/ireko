@@ -5,7 +5,7 @@ import { layout } from "../core/engine.ts";
 import type { NodeSpec, Rect } from "../core/index.ts";
 import { mountDom } from "../dom/index.ts";
 import { examples } from "../examples/index.ts";
-import { mountSvg } from "../svg/index.ts";
+import { mountSvg, toSVG } from "../svg/index.ts";
 import { clipRoots, isContainer, paintOrder, pickIn } from "./renderer.ts";
 import { haloOf, labelAt } from "./label.ts";
 import { darkTheme, lightTheme, themeOf } from "./theme.ts";
@@ -371,6 +371,41 @@ describe("live renderers", () => {
       }
       r.destroy();
     }
+  });
+
+  it("draws each lane as a container with its name, and `pick` does not find a lane", () => {
+    const children: NodeSpec[] = [{ id: "a", data: { team: "x" } }, { id: "b", data: { team: "<y>" } }];
+    const out = layout({ root: { id: "r", mode: "nested", layout: { type: "layers", lanes: "team" }, children } });
+    const plain = layout({ root: { id: "r", mode: "nested", layout: "layers", children } });
+    const names = ["r", "lane:r:x", "lane:r:<y>"];
+    for (const mountOf of [mountSvg, mountDom]) {
+      const r = mountOf(host(), { duration: 0 });
+      r.update(out);
+      expect(ids(r, ".ireko-container")).toEqual(names);
+      expect(r.element.textContent).toContain("<y>");
+      const view = r.viewport.get();
+      const lane = out.lanes?.[0];
+      if (lane === undefined) throw new Error("no lane");
+      expect(r.pick({ x: (lane.x + 1) * view.k + view.x, y: (lane.y + 1) * view.k + view.y })).toBe("r");
+      r.update(plain);
+      expect(ids(r, ".ireko-container")).toEqual(["r"]);
+      r.destroy();
+    }
+    const rec = recorder();
+    drawFrame(rec.ctx, frameOf(out), { x: 0, y: 0, k: 1 }, lightTheme, { width: 800, height: 600, dpr: 1 });
+    expect(rec.boxes).toHaveLength(5);
+    expect(rec.texts).toEqual(["r", "x", "<y>", "a", "b"]);
+    const svg = toSVG(out);
+    expect(svg).toContain('data-id="lane:r:x"');
+    expect(svg).toContain("&lt;y&gt;</text>");
+    // The change from no lanes to lanes fades the lanes in.
+    expect(interpolate(frameOf(plain), out, 0.5).nodes.filter((n) => n.lane === true).map((n) => n.opacity)).toEqual([0.5, 0.5]);
+  });
+
+  it("clips a lane at the container with the fit clip", () => {
+    const out = layout({ root: { id: "r", mode: "nested", fit: "clip", size: { width: 100, height: 60 }, layout: { type: "layers", lanes: "team" }, children: [{ id: "a", data: { team: "x" } }, { id: "b", data: { team: "y" } }] } });
+    expect(clipRoots(frameOf(out).nodes).get("lane:r:x")?.id).toBe("r");
+    expect(toSVG(out)).toMatch(/data-id="lane:r:x" clip-path=/);
   });
 
   it("draws the edge labels in each renderer, and removes them with their edges", () => {

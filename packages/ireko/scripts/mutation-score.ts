@@ -1,9 +1,14 @@
 // This script reads the JSON report of Stryker and writes the mutation score of each file as a Markdown table.
-// The nightly workflow adds the table to the summary of its run. Usage: node scripts/mutation-score.mjs [report]
+// The nightly workflow adds the table to the summary of its run. Usage: node scripts/mutation-score.ts [report]
 import { readFileSync } from "node:fs";
 
-const report = JSON.parse(readFileSync(process.argv[2] ?? "reports/mutation/mutation.json", "utf8"));
-const rows = [];
+/** The part of the JSON report of Stryker that this script reads. */
+interface MutationReport {
+  readonly files: Readonly<Record<string, { readonly mutants: readonly { readonly status: string }[] }>>;
+}
+
+const report = JSON.parse(readFileSync(process.argv[2] ?? "reports/mutation/mutation.json", "utf8")) as MutationReport;
+const rows: string[] = [];
 const total = { detected: 0, undetected: 0 };
 for (const [file, data] of Object.entries(report.files)) {
   let detected = 0;

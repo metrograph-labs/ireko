@@ -1,0 +1,135 @@
+# The bench of relaxForces: the source of packages/ireko against ireko 0.2.4 from npm.
+# It starts packages/bench, keeps the raw PairedTime records, the hashes, the facts of the computer and the report,
+# and the CPU profiles of the arm theta at 800 boxes and of the arms base and head at 50 boxes.
+# The job fails when the result of the head is not the same as the result of ireko 0.2.4 on a case, or has no read.
+# It also fails when a size class is slower than its limit, or when the job has too much noise for a verdict.
+# The limits come from 5 or more jobs of this workflow on main (packages/bench/src/limits.ts).
+# The case of 5000 boxes reports its time and does not gate.
+# Start it on a branch with: gh workflow run bench-relax.yml -R metrograph-labs/ireko --ref <branch>
+name: Bench relax
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - packages/ireko/src/core/relax.ts
+      - packages/ireko/src/core/relax-far.ts
+      - packages/ireko/src/core/relax-apart.ts
+      - packages/ireko/src/core/relax-pairs.ts
+      - packages/ireko/src/core/typed.ts
+      - packages/ireko/src/strategies/force.ts
+      - packages/bench/**
+      - .github/workflows/bench-relax.yml
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: The rounds of each case and pair
+        default: "7"
+      cases:
+        description: The names of the cases, with commas. Empty means each case.
+        default: ""
+
+permissions: {}
+
+# A newer push cancels the job of a pull request. Each commit of main has its own group.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pull-requests: read
+    outputs:
+      match: ${{ steps.changes.outputs.match }}
+    steps:
+      - id: changes
+        uses: mark1russell7/template/.github/actions/changes@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+        with:
+          paths: |
+            packages/ireko/src/core/relax.ts
+            packages/ireko/src/core/relax-far.ts
+            packages/ireko/src/core/relax-apart.ts
+            packages/ireko/src/core/relax-pairs.ts
+            packages/ireko/src/core/typed.ts
+            packages/ireko/src/strategies/force.ts
+            packages/bench/**
+            pnpm-lock.yaml
+            .github/workflows/bench-relax.yml
+
+  bench:
+    needs: changes
+    if: needs.changes.outputs.match == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      ROUNDS: ${{ inputs.rounds || '7' }}
+      CASES: ${{ inputs.cases }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The pnpm version comes from "packageManager" in package.json
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: mark1russell7/template/.github/actions/pnpm-install@e925b4eafad204447aa33c6073a737e81e16be57 # main
+      - name: The computer
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          { lscpu; nproc; free -m; node --version; git rev-parse HEAD; } > "$RUNNER_TEMP/out/machine.txt"
+          cat "$RUNNER_TEMP/out/machine.txt"
+      - name: Bench
+        working-directory: packages/bench
+        run: node src/bench.ts --out "$RUNNER_TEMP/out" --rounds "$ROUNDS" ${CASES:+--cases "$CASES"}
+      # One more start of the arm theta on the case of a picture of 30 days, with the CPU profile of V8.
+      - name: CPU profile
+        if: always()
+        working-directory: packages/bench
+        run: node --cpu-prof --cpu-prof-dir "$RUNNER_TEMP/out/profile" src/arm.ts --arm theta --case picture-800
+      # The first use of a small picture: the CPU profile of each arm, and the exits of V8 from its compiled code.
+      # An exit "from OSR'd inner loop" after each box was the cause of the slow first use in 0.2.5.
+      - name: The first use of a small picture
+        if: always()
+        working-directory: packages/bench
+        run: |
+          for arm in base head; do
+            node --cpu-prof --cpu-prof-interval 100 --cpu-prof-dir "$RUNNER_TEMP/out/profile-50-$arm" src/arm.ts --arm "$arm" --case picture-50
+            node --trace-deopt src/arm.ts --arm "$arm" --case picture-50 > "$RUNNER_TEMP/out/deopt-50-$arm.txt"
+            count="$(grep -c "exit from OSR'd inner loop" "$RUNNER_TEMP/out/deopt-50-$arm.txt" || true)"
+            echo "- The arm $arm left a compiled inner loop $count times at 50 boxes." >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Summary
+        if: always()
+        run: cat "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+      # The raw records, the hashes, the profile and the report, kept 90 days.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bench-relax
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 90
+
+  bench-ok:
+    name: Bench relax OK
+    if: ${{ !cancelled() }}
+    needs: [changes, bench]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: mark1russell7/template/.github/actions/gate-summary@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+        with:
+          needs: ${{ toJSON(needs) }}

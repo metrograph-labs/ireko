@@ -3,6 +3,7 @@
  * All types are plain data. JSON can hold each value without loss.
  */
 import type { Point, Rect, Size } from "./geometry.ts";
+import type { GraphRouter } from "./router.ts";
 
 /** The place of the children of a node. In the `nested` mode, the children are inside the node box. In the `linked` mode, they are around it. */
 export type Mode = "nested" | "linked";
@@ -38,7 +39,7 @@ export interface NodeSpec {
   /** The sizing policy of a nested container. The default is `grow`. */
   readonly fit?: Fit;
   readonly children?: readonly NodeSpec[];
-  /** Data of the user. The engine copies it to the output and does not read it. */
+  /** Data of the user. The engine copies it to the output. A strategy reads only a field that an option names (`lanes`). */
   readonly data?: unknown;
 }
 
@@ -70,6 +71,11 @@ export interface LayoutOptions {
   readonly header?: number;
   /** The router of the edges. The default is `straight`. */
   readonly router?: string;
+  /**
+   * A router that routes all the edges together, after the router `router`. It gets each box but a root in the nested mode.
+   * Its routes replace the points of the edges, and the bounds grow to hold them. The default is none.
+   */
+  readonly graphRouter?: GraphRouter;
   /** The tree edges of the output. The default is `linked`. */
   readonly treeEdges?: TreeEdges;
   /** The position of the top-left corner of the root box. The default is the origin. */
@@ -118,6 +124,7 @@ export type IssueCode =
   | "LIMIT_CHILDREN"
   | "STRATEGY_FAILED"
   | "ROUTER_FAILED"
+  | "EDGE_THROUGH_BOX"
   | "NON_FINITE"
   | "OVERLAP"
   | "ESCAPE"
@@ -158,12 +165,26 @@ export interface PlacedEdge {
   readonly data?: unknown;
 }
 
+/** One lane of the layout: an area behind the children of a node with the same value of a field. The rectangle is absolute. */
+export interface PlacedLane extends Rect {
+  /** The identifier of the node with the children. */
+  readonly node: string;
+  /** The value of the field. The lane of the children with no value has an empty name. */
+  readonly name: string;
+  /** The height of the header at the top of the lane. */
+  readonly header: number;
+  /** The scale of the coordinate space of the lane. */
+  readonly scale: number;
+}
+
 /** The output of one layout. */
 export interface Layout {
   /** The boxes, in paint order. Each container comes before the nodes inside it. */
   readonly nodes: readonly PlacedNode[];
   readonly edges: readonly PlacedEdge[];
-  /** The smallest rectangle that contains each box and each edge. */
+  /** The lanes, from the strategies that make them. A layout with no lane does not have this field. */
+  readonly lanes?: readonly PlacedLane[];
+  /** The smallest rectangle that contains each box, each edge and each lane. */
   readonly bounds: Rect;
   readonly issues: readonly Issue[];
 }
