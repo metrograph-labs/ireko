@@ -2,6 +2,8 @@ import { relaxForces } from "ireko/strategies/force";
 import { describe, expect, it } from "vitest";
 import { ARMS, caseOf, CASES, PICTURE, sceneOf, THETA } from "./scene.ts";
 
+const boxesOf = (id: string): number[] => CASES.filter((spec) => spec.class === id).map((spec) => spec.boxes);
+
 describe("the cases", () => {
   it("has 5 cases or more, each with its own id and its own count of boxes", () => {
     expect(CASES.length).toBeGreaterThanOrEqual(5);
@@ -11,8 +13,14 @@ describe("the cases", () => {
   });
 
   it("finds a case by its id, and refuses an id that is not a case", () => {
-    expect(caseOf("picture-100")).toEqual({ id: "picture-100", boxes: 100 });
+    expect(caseOf("picture-100")).toEqual({ id: "picture-100", boxes: 100, class: "small" });
     expect(() => caseOf("picture-7")).toThrow(/no case picture-7/);
+  });
+
+  it("has a small class to 100 boxes, a large class from 200 to 2000 boxes, and one watched case", () => {
+    expect(boxesOf("small")).toEqual([50, 100]);
+    expect(boxesOf("large")).toEqual([200, 400, 800, 1600, 2000]);
+    expect(boxesOf("watch")).toEqual([5000]);
   });
 
   it("has the three arms, and a theta in the range of the option", () => {
@@ -38,7 +46,7 @@ describe("sceneOf", () => {
   });
 
   it("starts on a grid in the bound, as the strategy force makes it", () => {
-    const { nodes, options } = sceneOf({ id: "small", boxes: 30 });
+    const { nodes, options } = sceneOf({ id: "small", boxes: 30, class: "small" });
     // 30 boxes: 6 columns and 5 rows. The largest box is 260 by 120, and the margin is 56.
     expect(options.bound).toEqual({ width: 6 * (260 + 56), height: 5 * (120 + 56) });
     expect(nodes[0]?.rect).toEqual({ x: 0, y: 0, width: 260, height: 64 });
@@ -62,8 +70,8 @@ describe("sceneOf", () => {
   });
 
   it("refuses a count of boxes that is not a whole number of 1 or more", () => {
-    expect(() => sceneOf({ id: "none", boxes: 0 })).toThrow(RangeError);
-    expect(() => sceneOf({ id: "part", boxes: 2.5 })).toThrow(RangeError);
+    expect(() => sceneOf({ id: "none", boxes: 0, class: "small" })).toThrow(RangeError);
+    expect(() => sceneOf({ id: "part", boxes: 2.5, class: "small" })).toThrow(RangeError);
   });
 
   it("is an input of relaxForces: each box gets a finite place, and the option theta changes the places", () => {

@@ -1,8 +1,10 @@
 # The bench of relaxForces: the source of packages/ireko against ireko 0.2.4 from npm.
 # It starts packages/bench, keeps the raw PairedTime records, the hashes, the facts of the computer and the report,
-# and a CPU profile of the arm theta on the case picture-800.
+# and the CPU profiles of the arm theta at 800 boxes and of the arms base and head at 50 boxes.
 # The job fails when the result of the head is not the same as the result of ireko 0.2.4 on a case, or has no read.
-# The time verdicts are a report. A limit on a time comes from 5 or more jobs of this workflow.
+# It also fails when a size class is slower than its limit, or when the job has too much noise for a verdict.
+# The limits come from 5 or more jobs of this workflow on main (packages/bench/src/limits.ts).
+# The case of 5000 boxes reports its time and does not gate.
 # Start it on a branch with: gh workflow run bench-relax.yml -R metrograph-labs/ireko --ref <branch>
 name: Bench relax
 
