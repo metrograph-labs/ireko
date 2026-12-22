@@ -47,6 +47,22 @@ test.describe("the playground", () => {
     expect(errors).toEqual([]);
   });
 
+  test("follows a second link in the same tab", async ({ page }) => {
+    const errors = errorsOf(page);
+    // A second link to the page changes only the hash. The page does not load again.
+    await page.evaluate(() => {
+      location.hash = `#${encodeURIComponent("solo { one two }")}`;
+    });
+    await expect(page.locator(".pg-status")).toContainText("3 boxes, 2 edges");
+    await expect(page.locator(".pg-stage")).toContainText("solo");
+    await page.evaluate(() => {
+      location.hash = `#${encodeURIComponent("other { x y z w }")}`;
+    });
+    await expect(page.locator(".pg-status")).toContainText("5 boxes, 4 edges");
+    await expect(page.locator(".pg-stage")).toContainText("other");
+    expect(errors).toEqual([]);
+  });
+
   test("shows each renderer", async ({ page }) => {
     const errors = errorsOf(page);
     const renderers = page.getByRole("group", { name: "Renderer" });
