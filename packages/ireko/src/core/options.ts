@@ -48,8 +48,7 @@ export type OptionSchema<O> = { readonly [K in keyof O]-?: OptionSpecFor<O[K]> }
 /** This function gives the default value of each option of a schema. */
 export function defaultsOf<O>(schema: OptionSchema<O>): O {
   const out: Record<string, unknown> = {};
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Each value of a schema is an option spec.
-  for (const [key, spec] of Object.entries(schema) as [string, OptionSpec][]) out[key] = spec.default;
+  for (const [key, spec] of Object.entries<OptionSpec>(schema)) out[key] = spec.default;
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- A schema of O has one spec for each key of O.
   return out as O;
 }
