@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import fc from "fast-check";
+import { assert, constantFrom, property } from "fast-check";
 import { describe, expect, it } from "vitest";
 
 // The step of the mutation tests in nightly.yml starts a sampler in the background and stops it at its end. The tests
@@ -25,8 +25,10 @@ describe.skipIf(process.platform === "win32")("the sampler of the runner use in 
 
   // A builtin child ends before the sampler gets to its trap, so many of these runs stop the sampler there.
   it("writes no message of the shell, and holds no output open, for a child that ends at once", () => {
-    const child = fc.constantFrom("true", ":", "/bin/sh -c 'exit 0'", "sleep 0.01", "sleep 0.05");
-    fc.assert(fc.property(child, (one) => { expect(run(sampler, one)).toEqual(good); }), { seed: 20_261_222, numRuns: 40, endOnFailure: true });
+    const child = constantFrom("true", ":", "/bin/sh -c 'exit 0'", "sleep 0.01", "sleep 0.05");
+    assert(property(child, (one) => {
+      expect(run(sampler, one)).toEqual(good);
+    }), { seed: 20_261_222, numRuns: 40, endOnFailure: true });
   });
 
   it("keeps the exit code of the child", () => {
