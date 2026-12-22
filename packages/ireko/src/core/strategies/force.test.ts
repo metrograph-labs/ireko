@@ -9,7 +9,8 @@ import * as entry from "../../strategies/force.ts";
 import type { Rect } from "../geometry.ts";
 import { defaultsOf } from "../options.ts";
 import type { ChildEdge, MeasuredChild } from "../strategy.ts";
-import { force, type ForceOptions } from "./force.ts";
+import { force } from "./force.ts";
+import type { ForceOptions } from "./force-options.ts";
 
 const leaf = (id: string, width = 100, height = 50): MeasuredChild => ({ id, box: { width, height }, extent: { x: 0, y: 0, width, height }, mode: "linked" });
 const arrange = (children: MeasuredChild[], edges: ChildEdge[] = [], mode: "nested" | "linked" = "nested", options: Partial<ForceOptions> = {}) =>

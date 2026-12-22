@@ -13,7 +13,7 @@
  */
 import { builtinRouters, builtinStrategies } from "../core/engine.ts";
 import type { OptionSpec } from "../core/options.ts";
-import { force } from "../core/strategies/force.ts";
+import { forceDeclaration } from "../core/strategies/force-options.ts";
 
 /** The declaration of one option in the catalog. */
 export type CatalogOption =
@@ -56,7 +56,7 @@ const FAMILIES: Readonly<Record<string, string>> = { grid: "grid", columns: "gri
  * The end of the control of each number option that has no largest value. A larger value is also valid.
  * The key is the name of the option, because an option with one name has one meaning in each strategy.
  */
-export const CONTROL_MAX: Readonly<Record<string, number>> = { columns: 12, distance: 200, laneHeader: 80, iterations: 1000, springLength: 1000, repulsion: 1_000_000, margin: 200 };
+export const CONTROL_MAX: Readonly<Record<string, number>> = { columns: 12, distance: 200, laneHeader: 80, iterations: 1000, springLength: 1000, repulsion: 1_000_000, margin: 200, aspect: 4, rounds: 10 };
 
 /** This function gives the declaration of one option. The catalog has no type for a free text, so a text option gives nothing. */
 function optionOf(name: string, spec: OptionSpec): CatalogOption | undefined {
@@ -107,7 +107,7 @@ export const strategyCatalog: StrategyCatalogSource = /* @__PURE__ */ (() => ({
   engine: "ireko",
   strategies: [
     ...builtinStrategies.map((s) => entryOf("layout", s, s.options, false)),
-    entryOf("layout", force, force.options, true),
+    entryOf("layout", forceDeclaration, forceDeclaration.options, true),
     ...builtinRouters.map((r) => entryOf("route", r, {}, false)),
   ].toSorted(byKey),
 }))();
