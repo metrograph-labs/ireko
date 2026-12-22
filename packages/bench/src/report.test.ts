@@ -1,6 +1,7 @@
 import type { PairedTime } from "@mark1russell7/rigor-bench";
 import { describe, expect, it } from "vitest";
-import { type HashLine, hashLines, markdown, MINIMUM_CASES, report } from "./report.ts";
+import { classGate } from "./classes.ts";
+import { badResults, type HashLine, hashLines, markdown, MINIMUM_CASES, report } from "./report.ts";
 
 const ROUNDS = 7;
 
@@ -77,6 +78,13 @@ describe("report", () => {
   });
 });
 
+describe("badResults", () => {
+  it("names each case with another result or with no hash, and not a watched case", () => {
+    const cases = report({ head: [...pair(1, 1), { case: "picture-50", round: 0, first: "a", a: 1, b: 1 }, { case: "picture-5000", round: 0, first: "a", a: 1, b: 1 }] }, [line("base", "picture-50", "aa"), line("head", "picture-50", "bb")]);
+    expect(badResults(cases, ["picture-50", "picture-100", "picture-5000"])).toEqual(["picture-50", "picture-100"]);
+  });
+});
+
 describe("hashLines", () => {
   it("reads one hash line for each line of the text, and ignores an empty line", () => {
     const text = '{"arm":"base","case":"picture-50","hash":"aa"}\n\n{"arm":"head","case":"picture-50","hash":"aa","more":1}\n';
@@ -109,7 +117,7 @@ describe("markdown", () => {
   });
 
   it("shows a time that is not a finite number as it is", () => {
-    const text = markdown({ cases: [{ case: "one", rounds: 1, baseMs: Number.NaN, headMs: Infinity, headRatio: 1, thetaMs: 2, thetaRatio: 0.5, sameResult: true }], head: { outcome: "same", reason: "A." }, theta: { outcome: "faster", reason: "B." } }, 0.5);
+    const text = markdown({ cases: [{ case: "one", rounds: 1, baseMs: Number.NaN, headMs: Infinity, headRatio: 1, thetaMs: 2, thetaRatio: 0.5, sameResult: true }], head: { outcome: "same", reason: "A." }, theta: { outcome: "faster", reason: "B." }, classes: classGate([], []) }, 0.5);
     expect(text).toContain("| one | 1 | NaN | Infinity | 1.000 | 2.0 | 0.500 | yes |");
     expect(text).toContain("- Time (theta 0.5 against base, with the A/A pair): **faster**. B.");
   });

@@ -1,8 +1,10 @@
 # The bench of relaxForces: the source of packages/ireko against ireko 0.2.4 from npm.
 # It starts packages/bench, keeps the raw PairedTime records, the hashes, the facts of the computer and the report,
-# and a CPU profile of the arm theta on the case picture-800.
+# and the CPU profiles of the arm theta at 800 boxes and of the arms base and head at 50 boxes.
 # The job fails when the result of the head is not the same as the result of ireko 0.2.4 on a case, or has no read.
-# The time verdicts are a report. A limit on a time comes from 5 or more jobs of this workflow.
+# It also fails when a size class is slower than its limit, or when the job has too much noise for a verdict.
+# The limits come from 5 or more jobs of this workflow on main (packages/bench/src/limits.ts).
+# The case of 5000 boxes reports its time and does not gate.
 # Start it on a branch with: gh workflow run bench-relax.yml -R metrograph-labs/ireko --ref <branch>
 name: Bench relax
 
@@ -14,6 +16,7 @@ on:
       - packages/ireko/src/core/relax.ts
       - packages/ireko/src/core/relax-far.ts
       - packages/ireko/src/core/relax-apart.ts
+      - packages/ireko/src/core/relax-pairs.ts
       - packages/ireko/src/core/typed.ts
       - packages/ireko/src/strategies/force.ts
       - packages/bench/**
@@ -54,6 +57,7 @@ jobs:
             packages/ireko/src/core/relax.ts
             packages/ireko/src/core/relax-far.ts
             packages/ireko/src/core/relax-apart.ts
+            packages/ireko/src/core/relax-pairs.ts
             packages/ireko/src/core/typed.ts
             packages/ireko/src/strategies/force.ts
             packages/bench/**
@@ -94,6 +98,18 @@ jobs:
         if: always()
         working-directory: packages/bench
         run: node --cpu-prof --cpu-prof-dir "$RUNNER_TEMP/out/profile" src/arm.ts --arm theta --case picture-800
+      # The first use of a small picture: the CPU profile of each arm, and the exits of V8 from its compiled code.
+      # An exit "from OSR'd inner loop" after each box was the cause of the slow first use in 0.2.5.
+      - name: The first use of a small picture
+        if: always()
+        working-directory: packages/bench
+        run: |
+          for arm in base head; do
+            node --cpu-prof --cpu-prof-interval 100 --cpu-prof-dir "$RUNNER_TEMP/out/profile-50-$arm" src/arm.ts --arm "$arm" --case picture-50
+            node --trace-deopt src/arm.ts --arm "$arm" --case picture-50 > "$RUNNER_TEMP/out/deopt-50-$arm.txt"
+            count="$(grep -c "exit from OSR'd inner loop" "$RUNNER_TEMP/out/deopt-50-$arm.txt" || true)"
+            echo "- The arm $arm left a compiled inner loop $count times at 50 boxes." >> "$GITHUB_STEP_SUMMARY"
+          done
       - name: Summary
         if: always()
         run: cat "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY" || true

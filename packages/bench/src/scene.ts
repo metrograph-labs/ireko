@@ -33,15 +33,30 @@ const CARD_HEIGHTS = [56, 72, 88, 104, 120] as const;
 /** The strength of the spring between a box and the box before it. */
 const WEAK = 0.02;
 
+/** The size classes with a limit on the time. A small picture has 100 boxes or fewer, and a large picture has 200 to 2000. */
+export const GATED = ["small", "large"] as const;
+
+/** The id of a size class with a limit. */
+export type GatedId = (typeof GATED)[number];
+
+/** The id of a size class. The class `watch` reports its time and has no limit. */
+export type ClassId = GatedId | "watch";
+
 /** One case of the bench: a picture with a count of boxes. */
 export interface CaseSpec {
   readonly id: string;
   /** The count of the boxes. */
   readonly boxes: number;
+  readonly class: ClassId;
 }
 
+/** The largest count of boxes of the class `small`, and of the class `large`. */
+const SMALL = 100, LARGE = 2000;
+
 /** The cases of the bench. The A/A band of a time verdict needs 5 cases or more. */
-export const CASES: readonly CaseSpec[] = [50, 100, 200, 400, 800, 1600].map((boxes): CaseSpec => ({ id: `picture-${String(boxes)}`, boxes }));
+export const CASES: readonly CaseSpec[] = [50, 100, 200, 400, 800, 1600, 2000, 5000].map(
+  (boxes): CaseSpec => ({ id: `picture-${String(boxes)}`, boxes, class: boxes <= SMALL ? "small" : boxes <= LARGE ? "large" : "watch" }),
+);
 
 /** The options of the relaxation of a scene. Each arm adds its own `theta`. */
 export interface SceneOptions {

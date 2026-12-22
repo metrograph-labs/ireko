@@ -144,6 +144,20 @@
             "order"
           ],
           "default": "id"
+        },
+        "aspect": {
+          "type": "number",
+          "describe": "The target for the width of the content divided by its height. With 0, there is no target, and the forces give the shape.",
+          "min": 0,
+          "max": 4,
+          "default": 0
+        },
+        "rounds": {
+          "type": "integer",
+          "describe": "The largest number of layouts of the search for the option aspect. The time grows with it.",
+          "min": 1,
+          "max": 10,
+          "default": 3
         }
       }
     },

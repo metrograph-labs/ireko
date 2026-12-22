@@ -16,9 +16,9 @@ import { int, num } from "./typed.ts";
 /** The deepest level of the tree. A cell at this level keeps each of its boxes in a list, so boxes at the same place do not make an endless tree. */
 const DEPTH = 24;
 
-/** The repulsion of the far boxes. */
-export interface FarField {
-  /** This function makes the tree from the centers of the boxes. */
+/** The repulsion on each box: exact (`pairField`), or with the method of Barnes and Hut (`farField`). */
+export interface Repulsion {
+  /** This function reads the centers of the boxes at the start of a force step. */
   build(): void;
   /**
    * This function writes the repulsion on the box `i` at the point (`x`, `y`) into `out`: the x part, then the y part.
@@ -31,7 +31,7 @@ export interface FarField {
  * This function makes the repulsion of the far boxes for the centers `xs` and `ys`.
  * `floor` is the square of the smallest distance, and `repulsion` is the strength between two boxes.
  */
-export function farField(xs: Float64Array, ys: Float64Array, theta: number, floor: number, repulsion: number): FarField {
+export function farField(xs: Float64Array, ys: Float64Array, theta: number, floor: number, repulsion: number): Repulsion {
   const count = xs.length;
   const theta2 = theta * theta;
   // The cells. The cell 0 is the root. A list grows when the tree needs more cells.
