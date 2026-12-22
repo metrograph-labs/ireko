@@ -3,11 +3,12 @@
   "name": "@ireko/bench",
   "version": "0.1.0",
   "private": true,
-  "description": "The bench of relaxForces of ireko: fixed scenes, a fresh process for each arm, and the verdicts of rigor-bench.",
+  "description": "The benches of ireko: relaxForces against an earlier release, and the Vex modules against the hand code. Each arm runs in a fresh process, with the verdicts of rigor-bench.",
   "type": "module",
   "main": "./src/index.ts",
   "scripts": {
     "bench": "node src/bench.ts",
+    "bench:modules": "node src/modules-bench.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"

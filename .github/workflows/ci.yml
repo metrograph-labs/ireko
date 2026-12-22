@@ -80,9 +80,9 @@ jobs:
     name: Module bytes
     permissions:
       contents: read
-    uses: metrograph-labs/vex/.github/workflows/module-bytes.yml@1dfda19e20fe64973e9d674b14695752b0730747 # the module of the strategy tree
+    uses: metrograph-labs/vex/.github/workflows/module-bytes.yml@df2542c2a4405d9b473aeb46d7fde6ad11b21b35 # the module of the strategy tree
     with:
-      vex-ref: 1dfda19e20fe64973e9d674b14695752b0730747
+      vex-ref: df2542c2a4405d9b473aeb46d7fde6ad11b21b35
 
   # The summary check of the ruleset of main: each job passed (CI.md of the template, "The check of the ruleset").
   # The release check is a job inside ci, so a skip of it on a push does not make ci skipped.

@@ -9,21 +9,22 @@ function F() { throw E; }
 function G(x) { return x === E ? F() : x; }
 function L(f) { let done = false, v; return () => { if (!done) { done = true; try { v = f(); } catch { v = E; } } return v; }; }
 function LPC(l, h) { return l.map(h > 0 ? (x) => LPC(x, h - 1) : (x) => x); }
-function SKI(l, f) {
-  const n = l.length, k = new Array(n);
+function SKN(l, f) {
+  const n = l.length;
+  let k = new Array(n), b = new Array(n), h = new Array(n);
   for (let i = 0; i < n; i++) k[i] = f(l[i]);
-  const t = n > 0 ? typeof k[0] : "number";
-  for (const v of k) if (typeof v !== t || (t !== "number" && t !== "string") || v !== v) F();
-  if (n > 64) {
-    const o = new Array(n), c = l.slice();
-    for (let i = 0; i < n; i++) o[i] = i;
-    o.sort((a, b) => (k[a] < k[b] ? -1 : k[a] > k[b] ? 1 : 0));
-    for (let i = 0; i < n; i++) l[i] = c[o[i]];
-  } else for (let i = 1; i < n; i++) {
-    const v = k[i], x = l[i];
-    let j = i - 1;
-    for (; j >= 0 && k[j] > v; j--) { k[j + 1] = k[j]; l[j + 1] = l[j]; }
-    k[j + 1] = v; l[j + 1] = x;
+  for (let c = 2; c > 1; [l, b, k, h] = [b, l, h, k]) {
+    c = 0;
+    for (let i = 0; i < n; c++) {
+      let m = i + 1;
+      while (m < n && k[m - 1] <= k[m]) m++;
+      let p = i, q = m, e = m + 1;
+      while (e < n && k[e - 1] <= k[e]) e++;
+      for (e = Math.min(e, n); i < e; i++) {
+        const s = p < m && (q >= e || k[p] <= k[q]) ? p++ : q++;
+        h[i] = k[s]; b[i] = l[s];
+      }
+    }
   }
   return l;
 }
@@ -126,7 +127,7 @@ export function nodeShape(records, vars) {
           o38.length = m39;
         }
       }
-      const z47 = SKI(o38, ((x40) => k_number((x40.from))));
+      const z47 = SKN(o38, ((x40) => k_number((x40.from))));
       for (let i = 0; i < z47.length; i++) o27.push(z47[i]);
       const A42 = G(b26);
       for (let q43 = 0; q43 < A42.length; q43++) {
@@ -282,10 +283,13 @@ export function nodeShape(records, vars) {
     o127.push(G(fn107(c125)));
     return o127;
   });
+  const c129 = L(() => {
+    return LPC(G(c128()), 1);
+  });
   const out = new Array(n);
   for (let o = 0; o < n; o++) {
     try {
-      out[o] = LPC(G(c128()), 1);
+      out[o] = G(c129());
     } catch {
       out[o] = VEX_ERROR;
     }

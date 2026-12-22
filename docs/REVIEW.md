@@ -594,6 +594,7 @@ The properties run at the end of the pipeline and also between its phases, the s
 | `release.yml` | a change of the version on `main`, or by hand | The standard release of the template: CI again, build and pack, smoke test of the tarball, publish with provenance from a job with no checkout, then the tag and the GitHub release. |
 | `nightly.yml` | each night | Mutation tests and benchmarks |
 | `bench-relax.yml` | a change of the relaxation or of `packages/bench`, or by hand | The bench of `relaxForces` against ireko 0.2.4: each arm in a fresh process, with the raw records as an artifact. It fails when the default gives a different position. |
+| `bench-modules.yml` | a change of the Vex modules of `ireko/shapes` or of their bench, or by hand | The bench of the Vex modules against the hand code: each arm in a fresh process, with an A/A pair. It fails when a result differs, or when a case takes more than 1.1 times the time of the hand code. |
 
 Each workflow starts with `permissions: {}` and gives each job only what it needs. Each action is pinned to a commit SHA, with the version in a comment. Renovate keeps the pins current.
 
