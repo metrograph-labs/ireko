@@ -103,8 +103,11 @@ jobs:
           SHARD: ${{ matrix.shard }}
           SHARDS: "6"
         run: |
+          # The stop of the sampler also stops its sleep: a sleep that stays keeps the output of the step open for 10 s.
+          # The trap stops $!, not a copy of the number, thus it also stops a sleep that started just before the stop.
           (
-            while sleep 10; do
+            trap 'kill -s KILL "$!" 2>/dev/null; exit 0' TERM
+            while sleep 10 & wait "$!"; do
               mem=$(free -m | awk '/^Mem:/ {print "memory used " $3 " MB, available " $7 " MB of " $2 " MB"}')
               swap=$(free -m | awk '/^Swap:/ {print "swap used " $3 " MB"}')
               disk=$(df -m / | awk 'NR == 2 {print "disk free " $4 " MB"}')
@@ -113,7 +116,7 @@ jobs:
             done
           ) &
           sampler=$!
-          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          trap 'kill "$sampler" 2>/dev/null || true; wait "$sampler" 2>/dev/null || true' EXIT
           files=$(node scripts/mutation-shards.ts list "$SHARD" "$SHARDS")
           echo "The files of shard $SHARD of $SHARDS: $files"
           # The heap limit alone did not hold (run 45782070119: shard 4 lost its runner after 47 minutes), since a
