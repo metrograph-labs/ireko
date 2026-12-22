@@ -35,6 +35,7 @@ import { at } from "./at.ts";
 import type { Point, Rect } from "./geometry.ts";
 import { separation } from "./relax-apart.ts";
 import { farField } from "./relax-far.ts";
+import { pairField } from "./relax-pairs.ts";
 import { flag, num } from "./typed.ts";
 
 /** A box of the relaxation. */
@@ -169,30 +170,16 @@ export function relaxForces(nodes: readonly RelaxNode[], edges: readonly RelaxEd
 
   // Step 1: the forces. Each free box moves in turn, so a box sees the new place of each box before it.
   const cx = width / 2, cy = height / 2;
-  const far = theta > 0 ? farField(xs, ys, theta, floor, repulsion) : undefined;
+  const field = theta > 0 ? farField(xs, ys, theta, floor, repulsion) : pairField(xs, ys, floor, repulsion);
   const sum = new Float64Array(2);
   for (let step = 0; step < iterations; step++) {
     const cooling = 1 - step / iterations;
-    far?.build();
+    field.build();
     for (let i = 0; i < count; i++) {
       if (!isFree(i)) continue;
       const nx = num(xs, i), ny = num(ys, i);
-      let fx = 0, fy = 0;
-      if (far === undefined) {
-        for (let j = 0; j < count; j++) {
-          if (i === j) continue;
-          const dx = nx - num(xs, j), dy = ny - num(ys, j);
-          const d2 = Math.max(floor, dx * dx + dy * dy);
-          const f = repulsion / d2;
-          const d = Math.sqrt(d2);
-          fx += (dx / d) * f;
-          fy += (dy / d) * f;
-        }
-      } else {
-        far.sum(i, nx, ny, sum);
-        fx = num(sum, 0);
-        fy = num(sum, 1);
-      }
+      field.sum(i, nx, ny, sum);
+      let fx = num(sum, 0), fy = num(sum, 1);
       fx += (cx - nx) * centering;
       fy += (cy - ny) * centering;
       xs[i] = nx + Math.max(-maxStep, Math.min(maxStep, fx)) * cooling;
