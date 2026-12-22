@@ -39,7 +39,7 @@ const NONE: readonly Band[] = [];
 const NOT_FINITE = { x: Number.NaN, y: Number.NaN };
 
 /** This function gives the record of one child for the module. */
-function recordOf({ box, extent: e, shape }: MeasuredChild, i: number): TreeRecord {
+function treeRecord({ box, extent: e, shape }: MeasuredChild, i: number): TreeRecord {
   return { i, bw: box.width, bh: box.height, ex: e.x, ey: e.y, ew: e.width, eh: e.height, shaped: shape !== undefined, rows: shape?.rows ?? NONE, cols: shape?.columns ?? NONE };
 }
 
@@ -47,7 +47,7 @@ function recordOf({ box, extent: e, shape }: MeasuredChild, i: number): TreeReco
 export const vexTree: Strategy<TreeOptions> = defineStrategy<TreeOptions>({
   ...treeDeclaration,
   arrange({ mode, self, children, options, gap }) {
-    const values = run(children.map(recordOf), { ...options, mode, gap, selfW: self.width, selfH: self.height });
+    const values = run(children.map(treeRecord), { ...options, mode, gap, selfW: self.width, selfH: self.height });
     const offsets = values.map((v) => ("vexError" in v ? NOT_FINITE : v));
     return mode === "nested" ? { offsets } : { offsets, direction: DIRECTION[options.side] };
   },
