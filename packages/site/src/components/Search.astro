@@ -1,0 +1,21 @@
+---
+/**
+ * The search of Starlight, with the keys of its shortcut in the name of the button.
+ * The button shows "Search Ctrl K", but Starlight gives it the name "Search". A person who controls the page by voice
+ * says the text that the button shows, so the name must contain that text (WCAG 2.5.3, Label in Name).
+ * The spaces divide the keys for a tool that reads the text. The button is a flex box, so they change no pixel.
+ */
+import Default from "@astrojs/starlight/components/Search.astro";
+---
+
+<Default />
+<script is:inline>
+  (() => {
+    const open = document.querySelector("button[data-open-modal]");
+    const label = open?.getAttribute("aria-label");
+    const keys = open === null ? [] : [...open.querySelectorAll("kbd > kbd")];
+    if (!label || keys.length === 0) return;
+    for (const part of [open.querySelector("kbd"), ...keys.slice(1)]) part.before(" ");
+    open.setAttribute("aria-label", [label, ...keys.map((key) => key.textContent)].join(" "));
+  })();
+</script>

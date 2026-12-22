@@ -95,7 +95,7 @@ export default defineConfig({
         "./src/styles/docs.css",
         "./src/styles/figures.css",
       ],
-      components: { Hero: "./src/components/Hero.astro" },
+      components: { Hero: "./src/components/Hero.astro", Search: "./src/components/Search.astro" },
       expressiveCode: { defaultProps: { wrap: true } },
       routeMiddleware: "./src/routeData.ts",
       lastUpdated: true,
