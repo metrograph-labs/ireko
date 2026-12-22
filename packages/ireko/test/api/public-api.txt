@@ -21,8 +21,8 @@ type ColumnsOptions: dist/build.chunk.d.ts#ColumnsOptions
 type ContainerOptions: dist/build.chunk.d.ts#ContainerOptions
 Direction: dist/model.chunk.d.ts#Direction
 EdgeSpec: dist/model.chunk.d.ts#EdgeSpec
-type Engine: dist/engine.chunk.d.ts#Engine
-type EngineConfig: dist/engine.chunk.d.ts#EngineConfig
+type Engine: dist/make.chunk.d.ts#Engine
+type EngineConfig: dist/make.chunk.d.ts#EngineConfig
 type EnumOption: dist/model.chunk.d.ts#EnumOption
 Fit: dist/model.chunk.d.ts#Fit
 type FitTextOptions: dist/index.d.ts#FitTextOptions
@@ -44,8 +44,8 @@ LayoutInput: dist/model.chunk.d.ts#LayoutInput
 LayoutOptions: dist/model.chunk.d.ts#LayoutOptions
 LayoutRef: dist/model.chunk.d.ts#LayoutRef
 LayoutWithOptions: dist/model.chunk.d.ts#LayoutWithOptions
-type Limits: dist/engine.chunk.d.ts#Limits
-type LinkedShape: dist/engine.chunk.d.ts#LinkedShape
+type Limits: dist/make.chunk.d.ts#Limits
+type LinkedShape: dist/make.chunk.d.ts#LinkedShape
 MeasuredChild: dist/model.chunk.d.ts#MeasuredChild
 Mode: dist/model.chunk.d.ts#Mode
 NodeSpec: dist/model.chunk.d.ts#NodeSpec
@@ -63,7 +63,7 @@ type RouteInput: dist/model.chunk.d.ts#RouteInput
 type Router: dist/model.chunk.d.ts#Router
 Severity: dist/model.chunk.d.ts#Severity
 Shape: dist/model.chunk.d.ts#Shape
-type ShapePart: dist/engine.chunk.d.ts#ShapePart
+type ShapePart: dist/make.chunk.d.ts#ShapePart
 type Size: dist/model.chunk.d.ts#Size
 Strategy: dist/model.chunk.d.ts#Strategy
 type TextOption: dist/model.chunk.d.ts#TextOption
@@ -73,14 +73,14 @@ type TreeOptions: dist/build.chunk.d.ts#TreeOptions
 avoid: dist/index.d.ts#avoid
 borderPoint: dist/model.chunk.d.ts#borderPoint
 builder: dist/build.chunk.d.ts#builder
-builtinRouters: dist/engine.chunk.d.ts#builtinRouters
-builtinStrategies: dist/engine.chunk.d.ts#builtinStrategies
+builtinRouters: dist/index.d.ts#builtinRouters
+builtinStrategies: dist/index.d.ts#builtinStrategies
 centerOf: dist/model.chunk.d.ts#centerOf
 columns: dist/build.chunk.d.ts#columns
 columnsStrategy: dist/build.chunk.d.ts#columns$1
 contains: dist/model.chunk.d.ts#contains
-createEngine: dist/engine.chunk.d.ts#createEngine
-defaultLimits: dist/engine.chunk.d.ts#defaultLimits
+createEngine: dist/index.d.ts#createEngine
+defaultLimits: dist/make.chunk.d.ts#defaultLimits
 defaultsOf: dist/model.chunk.d.ts#defaultsOf
 defineRouter: dist/model.chunk.d.ts#defineRouter
 defineStrategy: dist/model.chunk.d.ts#defineStrategy
@@ -91,7 +91,7 @@ gridStrategy: dist/build.chunk.d.ts#grid$1
 inflate: dist/model.chunk.d.ts#inflate
 layers: dist/build.chunk.d.ts#layers
 layersStrategy: dist/build.chunk.d.ts#layers$1
-layout: dist/engine.chunk.d.ts#layout
+layout: dist/index.d.ts#layout
 node: dist/build.chunk.d.ts#node
 orthogonal: dist/index.d.ts#orthogonal
 overlaps: dist/model.chunk.d.ts#overlaps
@@ -101,7 +101,7 @@ rectAt: dist/model.chunk.d.ts#rectAt
 straight: dist/index.d.ts#straight
 translate: dist/model.chunk.d.ts#translate
 tree: dist/build.chunk.d.ts#tree
-treeStrategy: dist/build.chunk.d.ts#tree$1
+treeStrategy: dist/index.d.ts#tree$1
 union: dist/model.chunk.d.ts#union
 unionAll: dist/model.chunk.d.ts#unionAll
 
@@ -341,9 +341,6 @@ declare const radial$1: Strategy<RadialOptions>;
 ### dist/build.chunk.d.ts#tree
 export declare const tree: Builder<TreeOptions>;
 
-### dist/build.chunk.d.ts#tree$1
-declare const tree$1: Strategy<TreeOptions>;
-
 ### dist/canvas.d.ts#Context2D
 export type Context2D = Pick<CanvasRenderingContext2D, "save" | "restore" | "setTransform" | "clearRect" | "fillRect" | "beginPath" | "moveTo" | "lineTo" | "arcTo" | "closePath" | "fill" | "stroke" | "rect" | "clip" | "fillText" | "strokeText" | "lineJoin" | "setLineDash" | "fillStyle" | "strokeStyle" | "lineWidth" | "font" | "textAlign" | "textBaseline" | "globalAlpha">;
 
@@ -369,56 +366,6 @@ export declare function domSurface(host: HTMLElement, theme: Theme): Surface;
 
 ### dist/dom.d.ts#mountDom
 export declare function mountDom(container: HTMLElement, options?: RendererOptions): Renderer;
-
-### dist/engine.chunk.d.ts#Engine
-export interface Engine {
-  layout(input: LayoutInput, options?: LayoutOptions): Layout;
-  extend(config: EngineConfig): Engine;
-  readonly strategies: ReadonlyMap<string, AnyStrategy>;
-  readonly routers: ReadonlyMap<string, Router>;
-  readonly limits: Limits;
-}
-
-### dist/engine.chunk.d.ts#EngineConfig
-export interface EngineConfig {
-  readonly strategies?: readonly AnyStrategy[];
-  readonly routers?: readonly Router[];
-  readonly defaults?: LayoutOptions;
-  readonly limits?: Partial<Limits>;
-  readonly linkedShape?: LinkedShape;
-}
-
-### dist/engine.chunk.d.ts#Limits
-export interface Limits {
-  readonly maxNodes: number;
-  readonly maxDepth: number;
-  readonly maxChildren: number;
-}
-
-### dist/engine.chunk.d.ts#LinkedShape
-export type LinkedShape = (own: Size, parts: readonly ShapePart[]) => Shape;
-
-### dist/engine.chunk.d.ts#ShapePart
-export interface ShapePart {
-  readonly shape: Shape;
-  readonly x: number;
-  readonly y: number;
-}
-
-### dist/engine.chunk.d.ts#builtinRouters
-export declare const builtinRouters: readonly Router[];
-
-### dist/engine.chunk.d.ts#builtinStrategies
-export declare const builtinStrategies: readonly AnyStrategy[];
-
-### dist/engine.chunk.d.ts#createEngine
-export declare function createEngine(config?: EngineConfig): Engine;
-
-### dist/engine.chunk.d.ts#defaultLimits
-export declare const defaultLimits: Limits;
-
-### dist/engine.chunk.d.ts#layout
-export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
 
 ### dist/examples.d.ts#Example
 export interface Example {
@@ -450,17 +397,70 @@ interface FitTextOptions {
 ### dist/index.d.ts#avoid
 export declare const avoid: Router;
 
+### dist/index.d.ts#builtinRouters
+export declare const builtinRouters: readonly Router[];
+
+### dist/index.d.ts#builtinStrategies
+export declare const builtinStrategies: readonly AnyStrategy[];
+
+### dist/index.d.ts#createEngine
+export declare function createEngine(config?: EngineConfig): Engine;
+
 ### dist/index.d.ts#estimateWidth
 export declare function estimateWidth(text: string, fontSize: number): number;
 
 ### dist/index.d.ts#fitText
 export declare function fitText(options?: FitTextOptions): (node: NodeSpec) => Size;
 
+### dist/index.d.ts#layout
+export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
+
 ### dist/index.d.ts#orthogonal
 export declare const orthogonal: Router;
 
 ### dist/index.d.ts#straight
 export declare const straight: Router;
+
+### dist/index.d.ts#tree$1
+declare const tree$1: Strategy<TreeOptions>;
+
+### dist/make.chunk.d.ts#Engine
+export interface Engine {
+  layout(input: LayoutInput, options?: LayoutOptions): Layout;
+  extend(config: EngineConfig): Engine;
+  readonly strategies: ReadonlyMap<string, AnyStrategy>;
+  readonly routers: ReadonlyMap<string, Router>;
+  readonly limits: Limits;
+}
+
+### dist/make.chunk.d.ts#EngineConfig
+export interface EngineConfig {
+  readonly strategies?: readonly AnyStrategy[];
+  readonly routers?: readonly Router[];
+  readonly defaults?: LayoutOptions;
+  readonly limits?: Partial<Limits>;
+  readonly linkedShape?: LinkedShape;
+}
+
+### dist/make.chunk.d.ts#Limits
+export interface Limits {
+  readonly maxNodes: number;
+  readonly maxDepth: number;
+  readonly maxChildren: number;
+}
+
+### dist/make.chunk.d.ts#LinkedShape
+export type LinkedShape = (own: Size, parts: readonly ShapePart[]) => Shape;
+
+### dist/make.chunk.d.ts#ShapePart
+export interface ShapePart {
+  readonly shape: Shape;
+  readonly x: number;
+  readonly y: number;
+}
+
+### dist/make.chunk.d.ts#defaultLimits
+export declare const defaultLimits: Limits;
 
 ### dist/model.chunk.d.ts#AnyStrategy
 export interface AnyStrategy {

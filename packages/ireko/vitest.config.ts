@@ -13,8 +13,8 @@ export default defineConfig({
       // The default reporters, and json-summary. The code atlas reads coverage-final.json (json) from the CI artifact.
       reporter: ["text", "html", "clover", "json", "json-summary"],
       include: ["src/**/*.{ts,tsx}"],
-      // The test helpers and the example data are not the product.
-      exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.bench.ts", "src/test/**", "src/examples/**"],
+      // The test helpers and the example data are not the product. The Vex compiler prints a generated file, and Vex tests its lines.
+      exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.bench.ts", "src/**/*.generated.ts", "src/test/**", "src/examples/**"],
       // The gates of the family (docs/REVIEW.md §9.2): statements, branches, functions and lines.
       thresholds: { statements: 98, branches: 96, functions: 98, lines: 98 },
     },

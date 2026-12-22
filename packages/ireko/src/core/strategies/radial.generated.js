@@ -5,7 +5,6 @@ export class VexContractError extends Error {}
 export const VEX_ERROR = Object.freeze({ vexError: true });
 const E = {};
 function F() { throw E; }
-function C(m) { throw new VexContractError(m); }
 function G(x) { return x === E ? F() : x; }
 function L(f) { let done = false, v; return () => { if (!done) { done = true; try { v = f(); } catch { v = E; } } return v; }; }
 function PF(n, init, key, test, step, result) {
@@ -49,14 +48,8 @@ function T(f) { try { return f(); } catch { return E; } }
 const k_number = (x) => (Number.isFinite(x) ? x : F());
 const op_0_12 = a => Math.asin(a);
 export function radialOf(records, vars) {
-  if (!Array.isArray(records)) C("the records are not an array");
   const R = records;
   const n = R.length;
-  for (let i = 0; i < n; i++) {
-    const r = R[i];
-    if (typeof r !== "object" || r === null || typeof r["i"] !== "number" || typeof r["bw"] !== "number" || typeof r["bh"] !== "number" || typeof r["ex"] !== "number" || typeof r["ey"] !== "number" || typeof r["ew"] !== "number" || typeof r["eh"] !== "number") C(`the record ${i} does not keep the schema`);
-  }
-  if (typeof vars !== "object" || vars === null || typeof vars["startAngle"] !== "number" || typeof vars["sweep"] !== "number" || typeof vars["clockwise"] !== "boolean" || typeof vars["distance"] !== "number" || typeof vars["mode"] !== "string" || typeof vars["gap"] !== "number" || typeof vars["selfW"] !== "number" || typeof vars["selfH"] !== "number") C("the variables do not keep the schema");
   const v0 = vars["clockwise"];
   const v1 = vars["startAngle"];
   const v2 = vars["sweep"];
@@ -65,14 +58,8 @@ export function radialOf(records, vars) {
   const v5 = vars["selfH"];
   const v6 = vars["distance"];
   const v7 = vars["gap"];
-  const col4 = Q((k2) => {
-    return k_number(Math.max((k_number(Math.abs((k_number((R[k2]["ex"]) - (k_number((R[k2]["bw"]) / (2)))))))), (k_number(Math.abs((k_number((k_number((R[k2]["ex"]) + (R[k2]["ew"]))) - (k_number((R[k2]["bw"]) / (2))))))))));
-  });
-  const col5 = Q((k2) => {
-    return k_number(Math.max((k_number(Math.abs((k_number((R[k2]["ey"]) - (k_number((R[k2]["bh"]) / (2)))))))), (k_number(Math.abs((k_number((k_number((R[k2]["ey"]) + (R[k2]["eh"]))) - (k_number((R[k2]["bh"]) / (2))))))))));
-  });
   const col6 = Q((k2) => {
-    return k_number(Math.hypot((G(col4(k2))), (G(col5(k2)))));
+    return k_number(Math.hypot((G(k_number(Math.max((k_number(Math.abs((k_number((R[k2]["ex"]) - (k_number((R[k2]["bw"]) / (2)))))))), (k_number(Math.abs((k_number((k_number((R[k2]["ex"]) + (R[k2]["ew"]))) - (k_number((R[k2]["bw"]) / (2)))))))))))), (G(k_number(Math.max((k_number(Math.abs((k_number((R[k2]["ey"]) - (k_number((R[k2]["bh"]) / (2)))))))), (k_number(Math.abs((k_number((k_number((R[k2]["ey"]) + (R[k2]["eh"]))) - (k_number((R[k2]["bh"]) / (2))))))))))))));
   });
   const fn7 = (k2) => G(col6(k2));
   let PK12;
@@ -138,11 +125,8 @@ export function radialOf(records, vars) {
     }
     return t40;
   };
-  const col42 = Q((k23) => {
-    return k_number((fn7(k23)) + (fn41(k23)));
-  });
   const col43 = Q((k23) => {
-    return k_number((G(col42(k23))) + (v7));
+    return k_number((G(k_number((fn7(k23)) + (fn41(k23))))) + (v7));
   });
   const fn44 = (k23) => G(col43(k23));
   let PK49;
@@ -181,8 +165,7 @@ export function radialOf(records, vars) {
     for (let k66 = 0; ; k66++) {
       if ((!(((fn63(l64)) > (6.283185307179586))))) break;
       if (k66 === 2048) F();
-      const t65 = k_number((l64) * (2));
-      l64 = t65;
+      l64 = k_number((l64) * (2));
     }
     return l64;
   });
@@ -207,10 +190,9 @@ export function radialOf(records, vars) {
         } catch {
           b74 = E;
         }
-        const t75 = ((fn63(b74)) > (6.283185307179586));
+        l71 = ((fn63(b74)) > (6.283185307179586));
         l68 = t72;
         l69 = t73;
-        l71 = t75;
       }
       t77 = l69;
     }
@@ -270,8 +252,7 @@ export function radialOf(records, vars) {
             l125 = t131;
             if (!l125) {
               for (j126++; j126 < h128; j126++) {
-                const t129 = k_number((l124) + (G(pk119[j126])));
-                l124 = t129;
+                l124 = k_number((l124) + (G(pk119[j126])));
               }
               break;
             }
@@ -282,8 +263,7 @@ export function radialOf(records, vars) {
         l88 = t133;
         if (!l88) {
           for (j89++; j89 < n; j89++) {
-            const t120 = k_number((l87) + (G(pk119[j89])));
-            l87 = t120;
+            l87 = k_number((l87) + (G(pk119[j89])));
           }
           break;
         }
@@ -297,8 +277,7 @@ export function radialOf(records, vars) {
     for (let k140 = 0; ; k140++) {
       if (fn137(l138)) break;
       if (k140 === 2048) F();
-      const t139 = k_number((l138) * (2));
-      l138 = t139;
+      l138 = k_number((l138) * (2));
     }
     return l138;
   });
@@ -310,11 +289,9 @@ export function radialOf(records, vars) {
     if (c19) {
       t153 = G(c18);
     } else {
-      let t152;
       if (c20) {
-        let t151;
         if (fn137(c78())) {
-          t151 = G(c78());
+          t153 = G(c78());
         } else {
           let l142 = G(c78());
           let l143 = G(c141());
@@ -329,18 +306,15 @@ export function radialOf(records, vars) {
             } catch {
               b148 = E;
             }
-            const t149 = fn137(b148);
+            l145 = fn137(b148);
             l142 = t146;
             l143 = t147;
-            l145 = t149;
           }
-          t151 = l143;
+          t153 = l143;
         }
-        t152 = t151;
       } else {
-        t152 = k_number(Math.max((G(c18)), (k_number((k_number((k_number((2) * (G(c13)))) + (v7))) / (k_number((2) * (k_number(Math.sin((k_number((G(c21)) / (2))))))))))));
+        t153 = k_number(Math.max((G(c18)), (k_number((k_number((k_number((2) * (G(c13)))) + (v7))) / (k_number((2) * (k_number(Math.sin((k_number((G(c21)) / (2))))))))))));
       }
-      t153 = t152;
     }
     return t153;
   });
@@ -361,8 +335,7 @@ export function radialOf(records, vars) {
     (t, q) => (t) < (q),
     (s162, j159) => {
       let l158 = s162;
-      const t161 = k_number((l158) + (G(col160(j159))));
-      l158 = t161;
+      l158 = k_number((l158) + (G(col160(j159))));
       return l158;
     },
     (s162) => {
@@ -376,20 +349,16 @@ export function radialOf(records, vars) {
     try {
       let b168;
       try {
-        let t167;
         if (c19) {
-          t167 = G(c166);
+          b168 = G(c166);
         } else {
-          let t165;
           if (c20) {
             const q164 = R[o]["i"];
-            t165 = P163(q164);
+            b168 = P163(q164);
           } else {
-            t165 = k_number((G(c15)) + (k_number((k_number((c14) * ((c16 ? R[o]["i"] : k_number((R[o]["i"]) + (0.5)))))) * (G(c21)))));
+            b168 = k_number((G(c15)) + (k_number((k_number((c14) * ((c16 ? R[o]["i"] : k_number((R[o]["i"]) + (0.5)))))) * (G(c21)))));
           }
-          t167 = t165;
         }
-        b168 = t167;
       } catch {
         b168 = E;
       }

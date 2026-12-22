@@ -5,7 +5,8 @@
   "mutate": [
     "src/core/**/*.ts",
     "!src/core/**/*.test.ts",
-    "!src/core/**/*.bench.ts"
+    "!src/core/**/*.bench.ts",
+    "!src/core/**/*.generated.ts"
   ],
   "coverageAnalysis": "perTest",
   "reporters": ["clear-text", "progress", "html", "json"],
