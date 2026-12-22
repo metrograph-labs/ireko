@@ -21,7 +21,7 @@ const typeOf = (spec: OptionSpec): string => {
     const range = spec.min !== undefined && spec.max !== undefined ? ` (${spec.min} to ${spec.max})` : spec.min !== undefined ? ` (${spec.min} or more)` : "";
     return `${spec.integer === true ? "integer" : "number"}${range}`;
   }
-  return "boolean";
+  return spec.type === "text" ? "string" : "boolean";
 };
 const rows = Object.entries(s.options).map(([name, spec]) => ({ name, type: typeOf(spec), def: JSON.stringify(spec.default), description: spec.description }));
 ---

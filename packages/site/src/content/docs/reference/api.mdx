@@ -88,7 +88,8 @@ function defaultsOf<O>(schema: OptionSchema<O>): O;
 
 ```ts
 interface ArrangeInput<O> { id; mode: Mode; self: Size; children: readonly MeasuredChild[]; options: O; gap; depth; edges?: readonly ChildEdge[] } // the input of Strategy.arrange
-interface Arrangement { direction?: Direction; flow?: Direction; offsets: readonly Point[]; content?: Rect } // the output of Strategy.arrange
+interface Arrangement { direction?: Direction; flow?: Direction; offsets: readonly Point[]; content?: Rect; lanes?: readonly LaneArea[] } // the output of Strategy.arrange
+interface LaneArea extends Rect { name; header } // a lane behind some children: header is the height of its header
 interface AuditInput<O> { node: PlacedNode; children: readonly PlacedNode[]; options: O; gap } // the input of Strategy.audit, with absolute rectangles
 interface RouteInput { id; kind: "tree" | "extra"; source: Rect; target: Rect; direction?: Direction; obstacles?: readonly Rect[] } // the input of Router.route, with absolute rectangles
 interface GraphRouter { name?; route(input: GraphRouterInput): GraphRouterResult } // the option graphRouter: it routes all edges together
@@ -98,17 +99,18 @@ interface GraphBox { x; y; w; h } // an absolute box: w is the width, and h is t
 interface GraphEdge { id; source: { node }; target: { node } }
 interface GraphRouterResult { routes: readonly GraphRoute[] }
 interface GraphRoute { edge; points: readonly Point[]; through?: readonly string[] } // through: the boxes that the route goes through
-interface MeasuredChild { id; box: Size; extent: Rect; mode: Mode; shape?: Shape } // a child after the measure pass
+interface MeasuredChild { id; box: Size; extent: Rect; mode: Mode; shape?: Shape; data? } // a child after the measure pass
 interface ChildEdge { from; to } // an edge between the subtrees of two children, as their indexes
 interface Shape { rows: readonly Band[]; columns: readonly Band[] } // the shape of a subtree, relative to the top-left corner of its root box
 interface Band { from; to; min; max } // one band of a shape
 type Direction = "down" | "up" | "left" | "right"; // the direction from a node to its children
 
-type OptionSpec = NumberOption | BooleanOption | EnumOption; // the schema of one option
+type OptionSpec = NumberOption | BooleanOption | EnumOption | TextOption; // the schema of one option
 interface NumberOption { type: "number"; default: number; min?; max?; integer?; description }
 interface BooleanOption { type: "boolean"; default: boolean; description }
 interface EnumOption<V extends string = string> { type: "enum"; values: readonly V[]; default: V; description }
-type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? EnumOption<T> : never;
+interface TextOption { type: "text"; default: string; description }
+type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? (string extends T ? EnumOption<T> | TextOption : EnumOption<T>) : never;
 ```
 
 Between `from` and `to` on one axis, a subtree is between `min` and `max` on the other axis. In the rows of a shape, `from` and `to` are y values. In the columns, they are x values. A tidy strategy uses the shape to put a subtree closer to its neighbors than the extent permits.
@@ -123,6 +125,7 @@ interface EdgeSpec { source; target; id?; label?; data? }
 interface Layout {
   nodes: PlacedNode[];  // in paint order: each container before the boxes inside it
   edges: PlacedEdge[];
+  lanes?: PlacedLane[]; // only in a layout with lanes
   bounds: Rect;
   issues: Issue[];
 }
@@ -130,6 +133,8 @@ interface PlacedNode extends Rect {
   id; label; parent?; container?; depth; mode; layout; scale; clip; childCount; data?;
 }
 interface PlacedEdge { id; source; target; kind: "tree" | "extra"; points: Point[]; label?; data? }
+
+interface PlacedLane extends Rect { node; name; header; scale } // the children of node with the same value of a field
 
 type LayoutRef = string | LayoutWithOptions; // the name of a strategy, or the name with options
 interface LayoutWithOptions { type: string; [option: string]: unknown }
@@ -274,7 +279,9 @@ function easeInOut(t: number): number;
 function labelAt(points: Point[]): Point; // the middle of a route, for its label
 function widthOfCanvas(fontFamily: string): (text: string, fontSize: number) => number;
 
-interface FrameNode extends PlacedNode { opacity: number } // a box of one frame of an animation
+function boxesOf(layout: Layout): readonly PaintBox[]; // the nodes and the lanes, in paint order
+interface PaintBox extends PlacedNode { lane?: true } // a box that a renderer draws
+interface FrameNode extends PaintBox { opacity: number } // a box of one frame of an animation
 interface FrameEdge extends PlacedEdge { opacity: number } // an edge of one frame of an animation
 function morph(a: readonly Point[], b: readonly Point[], t: number): Point[]; // moves one polyline to another
 function resample(points: readonly Point[], count: number): Point[]; // count points, at equal distances along a polyline

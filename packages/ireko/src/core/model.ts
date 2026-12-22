@@ -39,7 +39,7 @@ export interface NodeSpec {
   /** The sizing policy of a nested container. The default is `grow`. */
   readonly fit?: Fit;
   readonly children?: readonly NodeSpec[];
-  /** Data of the user. The engine copies it to the output and does not read it. */
+  /** Data of the user. The engine copies it to the output. A strategy reads only a field that an option names (`lanes`). */
   readonly data?: unknown;
 }
 
@@ -165,12 +165,26 @@ export interface PlacedEdge {
   readonly data?: unknown;
 }
 
+/** One lane of the layout: an area behind the children of a node with the same value of a field. The rectangle is absolute. */
+export interface PlacedLane extends Rect {
+  /** The identifier of the node with the children. */
+  readonly node: string;
+  /** The value of the field. The lane of the children with no value has an empty name. */
+  readonly name: string;
+  /** The height of the header at the top of the lane. */
+  readonly header: number;
+  /** The scale of the coordinate space of the lane. */
+  readonly scale: number;
+}
+
 /** The output of one layout. */
 export interface Layout {
   /** The boxes, in paint order. Each container comes before the nodes inside it. */
   readonly nodes: readonly PlacedNode[];
   readonly edges: readonly PlacedEdge[];
-  /** The smallest rectangle that contains each box and each edge. */
+  /** The lanes, from the strategies that make them. A layout with no lane does not have this field. */
+  readonly lanes?: readonly PlacedLane[];
+  /** The smallest rectangle that contains each box, each edge and each lane. */
   readonly bounds: Rect;
   readonly issues: readonly Issue[];
 }

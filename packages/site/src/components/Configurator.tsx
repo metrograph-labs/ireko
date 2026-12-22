@@ -140,6 +140,14 @@ function Control({ name, spec, value, onChange }: { readonly name: string; reado
       </label>
     );
   }
+  if (spec.type === "text") {
+    return (
+      <label className="ik-config-field" title={spec.description}>
+        <span>{name}</span>
+        <input className="ik-input" type="text" value={typeof value === "string" ? value : spec.default} onChange={(e) => onChange(e.target.value)} />
+      </label>
+    );
+  }
   const current = typeof value === "number" ? value : spec.default;
   const min = spec.min ?? 0;
   const max = spec.max ?? SLIDER_MAX[name] ?? 100;

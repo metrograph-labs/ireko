@@ -28,6 +28,20 @@ export function defectsOf(layout: Layout): string[] {
       }
     }
   }
+  // A lane is an area of its node. Only the nodes below that node, and the containers around it, can touch the lane.
+  const under = (n: PlacedNode, id: string): boolean => {
+    for (let c: string | undefined = n.id; c !== undefined; c = byId.get(c)?.parent) if (c === id) return true;
+    return false;
+  };
+  for (const l of layout.lanes ?? []) {
+    for (const v of [l.x, l.y, l.width, l.height, l.header, l.scale]) if (!Number.isFinite(v)) out.push(`not finite: the lane ${l.name} of ${l.node}`);
+    const owner = byId.get(l.node);
+    for (const n of layout.nodes) {
+      if (chains.get(l.node)?.has(n.id) === true || (n.id === l.node ? n.mode === "nested" : under(n, l.node))) continue;
+      if (l.x < n.x + n.width - EPS && n.x < l.x + l.width - EPS && l.y < n.y + n.height - EPS && n.y < l.y + l.height - EPS) out.push(`overlap: the lane ${l.name} of ${l.node} ~ ${n.id}`);
+    }
+    if (owner?.mode === "nested" && !owner.clip && !(l.x >= owner.x - EPS && l.y >= owner.y - EPS && l.x + l.width <= owner.x + owner.width + EPS && l.y + l.height <= owner.y + owner.height + EPS)) out.push(`escape: the lane ${l.name} from ${l.node}`);
+  }
   const nodes = layout.nodes;
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {

@@ -4,11 +4,11 @@
  * placement of each child in the box of the node.
  */
 import { at, atKey } from "../at.ts";
-import { rectAt, type Rect, type Size } from "../geometry.ts";
+import { rectAt, unionAll, type Point, type Rect, type Size } from "../geometry.ts";
 import type { Issue, NodeSpec } from "../model.ts";
 import { resolveOptions } from "../options.ts";
 import { grid } from "../strategies/grid.ts";
-import type { AnyStrategy, ArrangeInput, Arrangement, ChildEdge, Direction, MeasuredChild, Shape } from "../strategy.ts";
+import type { AnyStrategy, ArrangeInput, Arrangement, ChildEdge, Direction, LaneArea, MeasuredChild, Shape } from "../strategy.ts";
 import { finite } from "./finite.ts";
 import { measureOf, type MeasureColumn, type MeasureRecord } from "./measure.generated.js";
 import { boxShape, moveShape } from "./shape.ts";
@@ -32,9 +32,17 @@ export interface Measurement {
   readonly direction: readonly (Direction | undefined)[];
   /** The direction of the edges between the children of each node, from its strategy. */
   readonly flow: readonly (Direction | undefined)[];
+  /** The lanes of the children of each node, from its strategy. */
+  readonly lanes: readonly (MeasuredLanes | undefined)[];
   /** For each extra edge, the node with the children that it connects, or -1. */
   readonly owner: readonly number[];
   readonly gap: readonly number[];
+}
+
+/** The lanes of one node, in the coordinates of its strategy. The offset of the first child gives the place of these coordinates. */
+export interface MeasuredLanes {
+  readonly first: Point;
+  readonly areas: readonly LaneArea[];
 }
 
 const IDENTITY: Placement = { x: 0, y: 0, scale: 1 };
@@ -52,6 +60,7 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
   const options: unknown[] = [];
   const direction: (Direction | undefined)[] = Array.from({ length: n }, () => undefined);
   const flow: (Direction | undefined)[] = Array.from({ length: n }, () => undefined);
+  const lanes: (MeasuredLanes | undefined)[] = Array.from({ length: n }, () => undefined);
   const gaps: number[] = [];
   const { spacing, nodeSize } = ctx.options;
 
@@ -90,7 +99,8 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
     // The reverse pre-order visits each child before its parent, so each child already has its measurement.
     const withShapes = wantsShapes(i);
     const children: MeasuredChild[] = node.children.map((c) => {
-      const child = { id: at(norm.nodes, c).id, box: at(box, c), extent: at(extent, c), mode: at(norm.nodes, c).mode };
+      const data = at(norm.nodes, c).spec.data;
+      const child = { id: at(norm.nodes, c).id, box: at(box, c), extent: at(extent, c), mode: at(norm.nodes, c).mode, ...(data === undefined ? {} : { data }) };
       const shape = shapes[c];
       return withShapes && shape !== undefined ? { ...child, shape } : child;
     });
@@ -102,6 +112,8 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
     direction[i] = arranged.arrangement.direction;
     flow[i] = arranged.arrangement.flow;
     const offsets = arranged.arrangement.offsets;
+    const areas = arranged.arrangement.lanes ?? [];
+    if (areas.length > 0) lanes[i] = { first: at(offsets, 0), areas };
 
     // The Vex sheet of the fit gives the bounds, the box and the placements: measure.generated.js, from the pilot of Vex.
     const records: MeasureRecord[] = [NODE_RECORD];
@@ -110,7 +122,9 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
       const e = child.extent;
       records.push({ p: 0, ox: o.x, oy: o.y, ex: e.x, ey: e.y, ew: e.width, eh: e.height });
     });
-    const area = arranged.arrangement.content;
+    const content = arranged.arrangement.content;
+    // The box of the node holds its lanes too.
+    const area = areas.length === 0 ? content : unionAll(content === undefined ? areas : [content, ...areas]);
     const fit = measureOf(
       records,
       {
@@ -145,6 +159,7 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
       box[i] = own.size;
       // The fallback of the extent is the box of the node.
       extent[i] = { x: num(fit.bx, 0, node.id, "extent.x", 0), y: num(fit.by, 0, node.id, "extent.y", 0), width: num(fit.bw, 0, node.id, "extent.width", own.size.width), height: num(fit.bh, 0, node.id, "extent.height", own.size.height) };
+      if (areas.length > 0) extent[i] = unionAll([at(extent, i), ...areas]);
       if (at(needsShape, i)) {
         const parts = node.children.map((c, k) => {
           const o = at(offsets, k);
@@ -152,6 +167,7 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
           const shape = shapes[c] ?? moveShape(boxShape(at(extent, c)), at(extent, c).x, at(extent, c).y);
           return { shape, x: o.x, y: o.y };
         });
+        for (const a of areas) parts.push({ shape: boxShape(a), x: a.x, y: a.y });
         shapes[i] = ctx.linkedShape(own.size, parts);
       }
       continue;
@@ -171,7 +187,7 @@ export function measure(norm: Normalized, ctx: Context, issues: Issue[]): Measur
     if (at(needsShape, i)) shapes[i] = boxShape(size);
   }
 
-  return { box, extent, placement, layout, options, direction, flow, owner, gap: gaps };
+  return { box, extent, placement, layout, options, direction, flow, lanes, owner, gap: gaps };
 }
 
 /** The size of the box of a node: from its spec, then from `measure`, then from the default node size. */
@@ -255,6 +271,7 @@ function check(arrangement: Arrangement, count: number): string | undefined {
   if (!arrangement.offsets.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))) return "It gave an offset that is not finite.";
   const c = arrangement.content;
   if (c !== undefined && ![c.x, c.y, c.width, c.height].every(Number.isFinite)) return "It gave a content area that is not finite.";
+  if (arrangement.lanes?.every((l) => [l.x, l.y, l.width, l.height, l.header].every(Number.isFinite)) === false) return "It gave a lane that is not finite.";
   return undefined;
 }
 
