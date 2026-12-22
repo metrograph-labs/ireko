@@ -186,6 +186,20 @@ This table gives the time of a layout with this entry, divided by the time with 
 
 This table is a fixed study of ireko 0.1.4, from the commit `1d575a6` of 2026-11-04. It tells nothing about a newer release. The entry is slower on full trees and on the examples, and 1 % faster on random trees. The values are medians of 9 processes with 31 rounds each, on Node 24 in CI. Both layouts run in one process, so one call in the measure pass receives two functions. A program that imports one entry does not have this condition, and this measure does not give its time.
 
+## ireko/strategy-catalog
+
+The strategies, the routers and their options as data, for a chooser with no code for each strategy.
+
+```ts
+const strategyCatalog: StrategyCatalogSource; // { engine: "ireko", strategies: CatalogEntry[] }
+const CONTROL_MAX: Record<string, number>;    // the end of a control, for an option with no largest value
+```
+
+- An entry has the `step` `layout` for a strategy, or `route` for a router. The strategy `force` has `optIn: true`.
+- The file `ireko/strategy-catalog.json` holds the same data with the version of the package. Its form is `strategy-catalog/1` of [`@mark1russell7/layout-contract`](https://github.com/metrograph-labs/layout-contract/blob/main/docs/STRATEGY-CATALOG.md).
+- The entry imports the engine. A page with no engine reads the file, which has no code.
+- The form has no type for a free text. Thus the options `lanes` and `laneOrder` of `layers` are not in the catalog.
+
 ## ireko/strategies/force
 
 The opt-in strategy `force`. Register it with `createEngine({ strategies: [forceStrategy] })`.

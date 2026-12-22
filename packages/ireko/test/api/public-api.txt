@@ -223,6 +223,18 @@ relaxForces: dist/strategies/force.d.ts#relaxForces
 
 layout: dist/shapes.d.ts#layout
 
+## ./strategy-catalog (dist/strategy-catalog.d.ts): names
+
+CONTROL_MAX: dist/strategy-catalog.d.ts#CONTROL_MAX
+CatalogEntry: dist/strategy-catalog.d.ts#CatalogEntry
+CatalogOption: dist/strategy-catalog.d.ts#CatalogOption
+StrategyCatalogSource: dist/strategy-catalog.d.ts#StrategyCatalogSource
+strategyCatalog: dist/strategy-catalog.d.ts#strategyCatalog
+
+## ./strategy-catalog.json: no declaration file for ./strategy-catalog.json
+
+file ./strategy-catalog.json: strategy-catalog.json
+
 ## Declarations
 
 ### dist/build.chunk.d.ts#BuildOptions
@@ -1029,6 +1041,51 @@ declare const force$1: Strategy<ForceOptions>;
 
 ### dist/strategies/force.d.ts#relaxForces
 export declare function relaxForces(nodes: readonly RelaxNode[], edges: readonly RelaxEdge[], options: Partial<RelaxOptions> & Pick<RelaxOptions, "bound">): Map<string, Point>;
+
+### dist/strategy-catalog.d.ts#CONTROL_MAX
+export declare const CONTROL_MAX: Readonly<Record<string, number>>;
+
+### dist/strategy-catalog.d.ts#CatalogEntry
+export interface CatalogEntry {
+  readonly key: string;
+  readonly id: string;
+  readonly step: "layout" | "route";
+  readonly family: string;
+  readonly kind: "single";
+  readonly describe: string;
+  readonly supports: Readonly<Record<string, readonly string[]>>;
+  readonly limits: Readonly<Record<string, never>>;
+  readonly deterministic: true;
+  readonly optIn: boolean;
+  readonly options: Readonly<Record<string, CatalogOption>>;
+}
+
+### dist/strategy-catalog.d.ts#CatalogOption
+export type CatalogOption = {
+  readonly type: "number" | "integer";
+  readonly describe: string;
+  readonly min: number;
+  readonly max: number;
+  readonly default: number;
+} | {
+  readonly type: "boolean";
+  readonly describe: string;
+  readonly default: boolean;
+} | {
+  readonly type: "enum";
+  readonly describe: string;
+  readonly values: readonly string[];
+  readonly default: string;
+};
+
+### dist/strategy-catalog.d.ts#StrategyCatalogSource
+export interface StrategyCatalogSource {
+  readonly engine: string;
+  readonly strategies: readonly CatalogEntry[];
+}
+
+### dist/strategy-catalog.d.ts#strategyCatalog
+export declare const strategyCatalog: StrategyCatalogSource;
 
 ### dist/svg.d.ts#SvgOptions
 export interface SvgOptions {

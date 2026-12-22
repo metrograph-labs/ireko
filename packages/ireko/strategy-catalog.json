@@ -1,0 +1,430 @@
+{
+  "schema": "strategy-catalog/1",
+  "engine": "ireko",
+  "version": "0.2.11",
+  "strategies": [
+    {
+      "key": "layout/columns",
+      "id": "columns",
+      "step": "layout",
+      "family": "grid",
+      "kind": "single",
+      "describe": "The columns strategy puts each child in the shortest column, and picks the column count that gives a target shape.",
+      "supports": {
+        "mode": [
+          "linked",
+          "nested"
+        ],
+        "nodePositions": [
+          "engine"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {
+        "columns": {
+          "type": "integer",
+          "describe": "The number of columns. With 0, the strategy picks the number that gives the shape nearest to the target.",
+          "min": 0,
+          "max": 12,
+          "default": 0
+        },
+        "shape": {
+          "type": "number",
+          "describe": "The target shape of the columns: the width over the height. The value 1 is a square.",
+          "min": 0.01,
+          "max": 100,
+          "default": 1
+        },
+        "justify": {
+          "type": "enum",
+          "describe": "The horizontal place of a child in its column.",
+          "values": [
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "start"
+        },
+        "side": {
+          "type": "enum",
+          "describe": "In the linked mode, the side of the node where the children go.",
+          "values": [
+            "bottom",
+            "top",
+            "left",
+            "right"
+          ],
+          "default": "bottom"
+        },
+        "distance": {
+          "type": "number",
+          "describe": "In the linked mode, the distance between the node and its children. The value 0 means 1.5 times the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        }
+      }
+    },
+    {
+      "key": "layout/force",
+      "id": "force",
+      "step": "layout",
+      "family": "force",
+      "kind": "single",
+      "describe": "The force strategy arranges the children with a force-directed relaxation. Each edge between two children is a spring.",
+      "supports": {
+        "mode": [
+          "linked",
+          "nested"
+        ],
+        "nodePositions": [
+          "engine"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": true,
+      "options": {
+        "iterations": {
+          "type": "integer",
+          "describe": "The number of force steps.",
+          "min": 0,
+          "max": 1000,
+          "default": 150
+        },
+        "springLength": {
+          "type": "number",
+          "describe": "The length at which a spring has no force. With 0, it is 2 times the mean of the larger side of each extent.",
+          "min": 0,
+          "max": 1000,
+          "default": 0
+        },
+        "repulsion": {
+          "type": "number",
+          "describe": "The strength of the repulsion between two children. With 0, it is the square of the spring length.",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        "strength": {
+          "type": "number",
+          "describe": "The stiffness of the spring of each edge, 0.5 at most. With more, one spring step moves the two ends past the spring length.",
+          "min": 0,
+          "max": 0.5,
+          "default": 0.08
+        },
+        "margin": {
+          "type": "number",
+          "describe": "The smallest distance between two extents. With 0, it is the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        },
+        "distance": {
+          "type": "number",
+          "describe": "In the linked mode, the distance between the node and its children. With 0, it is 1.5 times the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        },
+        "theta": {
+          "type": "number",
+          "describe": "The accuracy of the repulsion of far children. With 0, each pair repels exactly. With more, a far group repels as one child, and many children are faster.",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        },
+        "start": {
+          "type": "enum",
+          "describe": "The order of the children in the start grid. With id, it is the order of the identifiers. With order, it is the order of the children.",
+          "values": [
+            "id",
+            "order"
+          ],
+          "default": "id"
+        }
+      }
+    },
+    {
+      "key": "layout/grid",
+      "id": "grid",
+      "step": "layout",
+      "family": "grid",
+      "kind": "single",
+      "describe": "The grid strategy puts the children in rows and columns. Each column and each row is as large as its largest child.",
+      "supports": {
+        "mode": [
+          "linked",
+          "nested"
+        ],
+        "nodePositions": [
+          "engine"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {
+        "columns": {
+          "type": "integer",
+          "describe": "The number of columns. With 0, the nested mode makes an approximately square grid, and the linked mode makes one row.",
+          "min": 0,
+          "max": 12,
+          "default": 0
+        },
+        "justify": {
+          "type": "enum",
+          "describe": "The horizontal place of a child in its cell.",
+          "values": [
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "center"
+        },
+        "align": {
+          "type": "enum",
+          "describe": "The vertical place of a child in its cell. With auto, linked children align at the top, and nested children at the center.",
+          "values": [
+            "auto",
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "auto"
+        },
+        "uniform": {
+          "type": "boolean",
+          "describe": "If true, all cells have the size of the largest cell.",
+          "default": false
+        },
+        "side": {
+          "type": "enum",
+          "describe": "In the linked mode, the side of the node where the children go.",
+          "values": [
+            "bottom",
+            "top",
+            "left",
+            "right"
+          ],
+          "default": "bottom"
+        },
+        "distance": {
+          "type": "number",
+          "describe": "In the linked mode, the distance between the node and its children. The value 0 means 1.5 times the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        }
+      }
+    },
+    {
+      "key": "layout/layers",
+      "id": "layers",
+      "step": "layout",
+      "family": "layered",
+      "kind": "single",
+      "describe": "The layers strategy puts the children in layers in the direction of the edges between them, like a flowchart.",
+      "supports": {
+        "mode": [
+          "linked",
+          "nested"
+        ],
+        "nodePositions": [
+          "engine"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {
+        "side": {
+          "type": "enum",
+          "describe": "The side where the edges go: the first layer is on the other side.",
+          "values": [
+            "bottom",
+            "top",
+            "left",
+            "right"
+          ],
+          "default": "bottom"
+        },
+        "distance": {
+          "type": "number",
+          "describe": "The distance between two layers. The value 0 means 2 times the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        },
+        "align": {
+          "type": "enum",
+          "describe": "The place of a layer across the direction of the edges: at the start, at the middle or at the end.",
+          "values": [
+            "center",
+            "start",
+            "end"
+          ],
+          "default": "center"
+        },
+        "laneHeader": {
+          "type": "number",
+          "describe": "The height of the header at the top of each lane.",
+          "min": 0,
+          "max": 80,
+          "default": 24
+        }
+      }
+    },
+    {
+      "key": "layout/radial",
+      "id": "radial",
+      "step": "layout",
+      "family": "tree",
+      "kind": "single",
+      "describe": "The radial strategy puts the children on a ring. The ring is large enough that no two child subtrees touch.",
+      "supports": {
+        "mode": [
+          "linked",
+          "nested"
+        ],
+        "nodePositions": [
+          "engine"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {
+        "startAngle": {
+          "type": "number",
+          "describe": "The angle of the first child, in degrees. The value 0 is to the right, and -90 is at the top.",
+          "min": -360,
+          "max": 360,
+          "default": -90
+        },
+        "sweep": {
+          "type": "number",
+          "describe": "The angle of the arc that holds the children, in degrees. The value 360 is a full ring.",
+          "min": 1,
+          "max": 360,
+          "default": 360
+        },
+        "clockwise": {
+          "type": "boolean",
+          "describe": "If true, the children follow the clockwise direction on the screen.",
+          "default": true
+        },
+        "distance": {
+          "type": "number",
+          "describe": "In the linked mode, the smallest distance between the node and the circle of a child. The value 0 means the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        }
+      }
+    },
+    {
+      "key": "layout/tree",
+      "id": "tree",
+      "step": "layout",
+      "family": "tree",
+      "kind": "single",
+      "describe": "The tree strategy puts the children in one row and packs the subtrees by their shapes, so a small subtree fits under the edge of a large one.",
+      "supports": {
+        "mode": [
+          "linked",
+          "nested"
+        ],
+        "nodePositions": [
+          "engine"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {
+        "side": {
+          "type": "enum",
+          "describe": "The side of the node where the children go.",
+          "values": [
+            "bottom",
+            "top",
+            "left",
+            "right"
+          ],
+          "default": "bottom"
+        },
+        "distance": {
+          "type": "number",
+          "describe": "The distance between the node and its children. The value 0 means 1.5 times the gap.",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        },
+        "align": {
+          "type": "enum",
+          "describe": "The place of the node along the row of its children: over the middle, the first child or the last child.",
+          "values": [
+            "center",
+            "start",
+            "end"
+          ],
+          "default": "center"
+        }
+      }
+    },
+    {
+      "key": "route/avoid",
+      "id": "avoid",
+      "step": "route",
+      "family": "orthogonal",
+      "kind": "single",
+      "describe": "The avoid router draws horizontal and vertical segments that go around the other boxes.",
+      "supports": {
+        "nodePositions": [
+          "host"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {}
+    },
+    {
+      "key": "route/orthogonal",
+      "id": "orthogonal",
+      "step": "route",
+      "family": "orthogonal",
+      "kind": "single",
+      "describe": "The orthogonal router draws horizontal and vertical segments. It turns at the middle of the gap between the boxes.",
+      "supports": {
+        "nodePositions": [
+          "host"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {}
+    },
+    {
+      "key": "route/straight",
+      "id": "straight",
+      "step": "route",
+      "family": "direct",
+      "kind": "single",
+      "describe": "The straight router draws one segment between the edges of the two boxes, on the line between their centers.",
+      "supports": {
+        "nodePositions": [
+          "host"
+        ]
+      },
+      "limits": {},
+      "deterministic": true,
+      "optIn": false,
+      "options": {}
+    }
+  ]
+}
