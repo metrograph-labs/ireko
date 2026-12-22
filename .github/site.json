@@ -1,0 +1,19 @@
+{
+  "$comment": "The site config of this repository (CI.md of the template, \"The site config\"). pages.yml deploys this site from main, and the job site of ci.yml checks it on each pull request. The build measures the sizes of the package first, so no size is typed in a page. After the build come the share cards (1200 by 630, one for each page) and the browser tests of packages/site/e2e. A failed test stops the deploy.",
+  "build": "pnpm --filter ireko build\nnode packages/site/scripts/measure-size.ts\npnpm --filter @ireko/site build\npnpm --filter @ireko/site og\npnpm --filter @ireko/site test:e2e\n",
+  "out": "packages/site/dist",
+  "env": {
+    "SITE_BASE": "/{repo}",
+    "ASTRO_TELEMETRY_DISABLED": "1"
+  },
+  "node-version-file": ".nvmrc",
+  "playwright-browsers": "chromium",
+  "playwright-command": "pnpm --filter @ireko/site exec playwright",
+  "packages": "ireko",
+  "changesets": "packages/ireko/CHANGELOG.md",
+  "site-name": "ireko",
+  "roadmap": "docs/REVIEW.md",
+  "site-check": true,
+  "site-check-pages": "/,/playground/,/releases/,/status/",
+  "data-stamps": "packages/site/dist/data-stamps.json"
+}

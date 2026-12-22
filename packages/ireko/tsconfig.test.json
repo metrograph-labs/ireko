@@ -10,11 +10,13 @@
     "isolatedDeclarations": false,
     "types": [
       "node"
-    ]
+    ],
+    "rootDir": "."
   },
   "include": [
     "src/**/*",
-    "scripts/**/*.ts"
+    "scripts/**/*",
+    "*.config.ts"
   ],
   "exclude": []
 }
