@@ -53,10 +53,16 @@ const check = (condition: boolean, text: string): void => {
   else bad(text);
 };
 
-// One command line. On Windows npm, pnpm and the bin shims are .cmd files, which need a shell.
-const quote = (arg: string): string => (/^[\w./:=@\\-]+$/.test(arg) ? arg : `"${arg.replace(/"/g, '\\"')}"`);
+// On Windows npm, pnpm and the bin shims are .cmd files, which need a shell and so one command line. A path on Windows
+// cannot contain a double quote, so an argument with a quote is an error. Each other system starts the program directly.
+const quote = (arg: string): string => {
+  if (arg.includes('"')) throw new Error(`The argument ${arg} contains a double quote.`);
+  return /^[\w./:=@\\-]+$/.test(arg) ? arg : `"${arg}"`;
+};
 const run = (command: string, args: readonly string[], cwd: string): Run => {
-  const result = spawnSync([command, ...args].map(quote).join(" "), { cwd, shell: true, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const options = { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 } as const;
+  const result = process.platform === "win32" ? spawnSync([command, ...args].map(quote).join(" "), { ...options, shell: true }) : spawnSync(command, args, options);
+  if (result.error !== undefined) return { status: 1, output: result.error.message };
   return { status: result.status ?? 1, output: `${result.stdout}${result.stderr}` };
 };
 const bin = (name: string): string => join(root, "node_modules", ".bin", name);
