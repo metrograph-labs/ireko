@@ -68,6 +68,12 @@ function download(name: string, type: string, text: string): void {
   URL.revokeObjectURL(url);
 }
 
+/** This function gives the measure that fits a box to its label in the font of the site. */
+function siteMeasure(): ReturnType<typeof fitText> {
+  const family = typeof document === "undefined" ? "sans-serif" : getComputedStyle(document.documentElement).getPropertyValue("--font-sans").trim() || "sans-serif";
+  return fitText({ fontSize: 13, padding: { x: 12, y: 10 }, minWidth: 64, widthOf: widthOfCanvas(family) });
+}
+
 /** The playground. */
 export default function Playground(): ReactElement {
   // The playground also knows the opt-in strategy force, so the link of a figure of force opens.
@@ -82,16 +88,11 @@ export default function Playground(): ReactElement {
   const viewport = useMemo(() => createViewport(), []);
   const theme = useSiteTheme();
   // Each box fits its label in the font of the site. The widths change when the web fonts load, so the measure changes too.
-  const [fontsReady, setFontsReady] = useState(false);
+  const [measure, setMeasure] = useState(siteMeasure);
   useEffect(() => {
-    void document.fonts.ready.then(() => setFontsReady(true));
+    // The measure is a function, so an updater gives it to the state.
+    void document.fonts.ready.then(() => setMeasure(() => siteMeasure()));
   }, []);
-  const measure = useMemo(() => {
-    const family = typeof document === "undefined" ? "sans-serif" : getComputedStyle(document.documentElement).getPropertyValue("--font-sans").trim() || "sans-serif";
-    return fitText({ fontSize: 13, padding: { x: 12, y: 10 }, minWidth: 64, widthOf: widthOfCanvas(family) });
-    // The fonts change the widths. The memo is new after the fonts load.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [fontsReady]);
   const update = (patch: Partial<Omit<PlaygroundState, "text">>): void => setState((s) => ({ ...s, ...patch }));
 
   /** This function sets the text. A text without a syntax error also becomes the good text. */
