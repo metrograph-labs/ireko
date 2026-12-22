@@ -238,10 +238,10 @@ file ./strategy-catalog.json: strategy-catalog.json
 ## Declarations
 
 ### dist/build.chunk.d.ts#BuildOptions
-type BuildOptions<O> = Partial<O> & ContainerOptions;
+export type BuildOptions<O> = Partial<O> & ContainerOptions;
 
 ### dist/build.chunk.d.ts#Builder
-interface Builder<O> {
+export interface Builder<O> {
   (id: string, ...children: readonly Child[]): NodeSpec;
   (id: string, options: BuildOptions<O>, ...children: readonly Child[]): NodeSpec;
   nested: {
@@ -251,10 +251,10 @@ interface Builder<O> {
 }
 
 ### dist/build.chunk.d.ts#Child
-type Child = NodeSpec | string;
+export type Child = NodeSpec | string;
 
 ### dist/build.chunk.d.ts#ColumnsOptions
-interface ColumnsOptions {
+export interface ColumnsOptions {
   readonly columns: number;
   readonly shape: number;
   readonly justify: "start" | "center" | "end";
@@ -263,7 +263,7 @@ interface ColumnsOptions {
 }
 
 ### dist/build.chunk.d.ts#ContainerOptions
-interface ContainerOptions {
+export interface ContainerOptions {
   readonly label?: string;
   readonly size?: Partial<Size>;
   readonly fit?: Fit;
@@ -274,7 +274,7 @@ interface ContainerOptions {
 }
 
 ### dist/build.chunk.d.ts#GridOptions
-interface GridOptions {
+export interface GridOptions {
   readonly columns: number;
   readonly justify: "start" | "center" | "end";
   readonly align: "auto" | "start" | "center" | "end";
@@ -284,7 +284,7 @@ interface GridOptions {
 }
 
 ### dist/build.chunk.d.ts#LayersOptions
-interface LayersOptions {
+export interface LayersOptions {
   readonly side: Side;
   readonly distance: number;
   readonly align: "center" | "start" | "end";
@@ -294,7 +294,7 @@ interface LayersOptions {
 }
 
 ### dist/build.chunk.d.ts#RadialOptions
-interface RadialOptions {
+export interface RadialOptions {
   readonly startAngle: number;
   readonly sweep: number;
   readonly clockwise: boolean;
@@ -302,44 +302,44 @@ interface RadialOptions {
 }
 
 ### dist/build.chunk.d.ts#TreeOptions
-interface TreeOptions {
+export interface TreeOptions {
   readonly side: "bottom" | "top" | "left" | "right";
   readonly distance: number;
   readonly align: "center" | "start" | "end";
 }
 
 ### dist/build.chunk.d.ts#builder
-declare function builder<O>(type: string): Builder<O>;
+export declare function builder<O>(type: string): Builder<O>;
 
 ### dist/build.chunk.d.ts#columns
-declare const columns: Builder<ColumnsOptions>;
+export declare const columns: Builder<ColumnsOptions>;
 
 ### dist/build.chunk.d.ts#columns$1
 declare const columns$1: Strategy<ColumnsOptions>;
 
 ### dist/build.chunk.d.ts#grid
-declare const grid: Builder<GridOptions>;
+export declare const grid: Builder<GridOptions>;
 
 ### dist/build.chunk.d.ts#grid$1
 declare const grid$1: Strategy<GridOptions>;
 
 ### dist/build.chunk.d.ts#layers
-declare const layers: Builder<LayersOptions>;
+export declare const layers: Builder<LayersOptions>;
 
 ### dist/build.chunk.d.ts#layers$1
 declare const layers$1: Strategy<LayersOptions>;
 
 ### dist/build.chunk.d.ts#node
-declare function node(id: string, options?: Omit<ContainerOptions, "gap" | "padding" | "header">): NodeSpec;
+export declare function node(id: string, options?: Omit<ContainerOptions, "gap" | "padding" | "header">): NodeSpec;
 
 ### dist/build.chunk.d.ts#radial
-declare const radial: Builder<RadialOptions>;
+export declare const radial: Builder<RadialOptions>;
 
 ### dist/build.chunk.d.ts#radial$1
 declare const radial$1: Strategy<RadialOptions>;
 
 ### dist/build.chunk.d.ts#tree
-declare const tree: Builder<TreeOptions>;
+export declare const tree: Builder<TreeOptions>;
 
 ### dist/build.chunk.d.ts#tree$1
 declare const tree$1: Strategy<TreeOptions>;
@@ -371,7 +371,7 @@ export declare function domSurface(host: HTMLElement, theme: Theme): Surface;
 export declare function mountDom(container: HTMLElement, options?: RendererOptions): Renderer;
 
 ### dist/engine.chunk.d.ts#Engine
-interface Engine {
+export interface Engine {
   layout(input: LayoutInput, options?: LayoutOptions): Layout;
   extend(config: EngineConfig): Engine;
   readonly strategies: ReadonlyMap<string, AnyStrategy>;
@@ -380,7 +380,7 @@ interface Engine {
 }
 
 ### dist/engine.chunk.d.ts#EngineConfig
-interface EngineConfig {
+export interface EngineConfig {
   readonly strategies?: readonly AnyStrategy[];
   readonly routers?: readonly Router[];
   readonly defaults?: LayoutOptions;
@@ -389,36 +389,36 @@ interface EngineConfig {
 }
 
 ### dist/engine.chunk.d.ts#Limits
-interface Limits {
+export interface Limits {
   readonly maxNodes: number;
   readonly maxDepth: number;
   readonly maxChildren: number;
 }
 
 ### dist/engine.chunk.d.ts#LinkedShape
-type LinkedShape = (own: Size, parts: readonly ShapePart[]) => Shape;
+export type LinkedShape = (own: Size, parts: readonly ShapePart[]) => Shape;
 
 ### dist/engine.chunk.d.ts#ShapePart
-interface ShapePart {
+export interface ShapePart {
   readonly shape: Shape;
   readonly x: number;
   readonly y: number;
 }
 
 ### dist/engine.chunk.d.ts#builtinRouters
-declare const builtinRouters: readonly Router[];
+export declare const builtinRouters: readonly Router[];
 
 ### dist/engine.chunk.d.ts#builtinStrategies
-declare const builtinStrategies: readonly AnyStrategy[];
+export declare const builtinStrategies: readonly AnyStrategy[];
 
 ### dist/engine.chunk.d.ts#createEngine
-declare function createEngine(config?: EngineConfig): Engine;
+export declare function createEngine(config?: EngineConfig): Engine;
 
 ### dist/engine.chunk.d.ts#defaultLimits
-declare const defaultLimits: Limits;
+export declare const defaultLimits: Limits;
 
 ### dist/engine.chunk.d.ts#layout
-declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
+export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
 
 ### dist/examples.d.ts#Example
 export interface Example {
@@ -463,7 +463,7 @@ export declare const orthogonal: Router;
 export declare const straight: Router;
 
 ### dist/model.chunk.d.ts#AnyStrategy
-interface AnyStrategy {
+export interface AnyStrategy {
   readonly type: string;
   readonly description: string;
   readonly options: Readonly<Record<string, OptionSpec>>;
@@ -473,7 +473,7 @@ interface AnyStrategy {
 }
 
 ### dist/model.chunk.d.ts#ArrangeInput
-interface ArrangeInput<O> {
+export interface ArrangeInput<O> {
   readonly id: string;
   readonly mode: Mode;
   readonly self: Size;
@@ -485,7 +485,7 @@ interface ArrangeInput<O> {
 }
 
 ### dist/model.chunk.d.ts#Arrangement
-interface Arrangement {
+export interface Arrangement {
   readonly direction?: Direction;
   readonly flow?: Direction;
   readonly offsets: readonly Point[];
@@ -494,7 +494,7 @@ interface Arrangement {
 }
 
 ### dist/model.chunk.d.ts#AuditInput
-interface AuditInput<O> {
+export interface AuditInput<O> {
   readonly node: PlacedNode;
   readonly children: readonly PlacedNode[];
   readonly options: O;
@@ -502,7 +502,7 @@ interface AuditInput<O> {
 }
 
 ### dist/model.chunk.d.ts#Band
-interface Band {
+export interface Band {
   readonly from: number;
   readonly to: number;
   readonly min: number;
@@ -510,23 +510,23 @@ interface Band {
 }
 
 ### dist/model.chunk.d.ts#BooleanOption
-interface BooleanOption {
+export interface BooleanOption {
   readonly type: "boolean";
   readonly default: boolean;
   readonly description: string;
 }
 
 ### dist/model.chunk.d.ts#ChildEdge
-interface ChildEdge {
+export interface ChildEdge {
   readonly from: number;
   readonly to: number;
 }
 
 ### dist/model.chunk.d.ts#Direction
-type Direction = "down" | "up" | "left" | "right";
+export type Direction = "down" | "up" | "left" | "right";
 
 ### dist/model.chunk.d.ts#EdgeSpec
-interface EdgeSpec {
+export interface EdgeSpec {
   readonly id?: string;
   readonly source: string;
   readonly target: string;
@@ -535,7 +535,7 @@ interface EdgeSpec {
 }
 
 ### dist/model.chunk.d.ts#EnumOption
-interface EnumOption<V extends string = string> {
+export interface EnumOption<V extends string = string> {
   readonly type: "enum";
   readonly values: readonly V[];
   readonly default: V;
@@ -543,10 +543,10 @@ interface EnumOption<V extends string = string> {
 }
 
 ### dist/model.chunk.d.ts#Fit
-type Fit = "grow" | "scale" | "clip";
+export type Fit = "grow" | "scale" | "clip";
 
 ### dist/model.chunk.d.ts#GraphBox
-interface GraphBox {
+export interface GraphBox {
   readonly x: number;
   readonly y: number;
   readonly w: number;
@@ -554,7 +554,7 @@ interface GraphBox {
 }
 
 ### dist/model.chunk.d.ts#GraphEdge
-interface GraphEdge {
+export interface GraphEdge {
   readonly id: string;
   readonly source: {
     readonly node: string;
@@ -565,44 +565,44 @@ interface GraphEdge {
 }
 
 ### dist/model.chunk.d.ts#GraphNode
-interface GraphNode {
+export interface GraphNode {
   readonly id: string;
   readonly box: GraphBox;
   readonly parent?: string;
 }
 
 ### dist/model.chunk.d.ts#GraphRoute
-interface GraphRoute {
+export interface GraphRoute {
   readonly edge: string;
   readonly points: readonly Point[];
   readonly through?: readonly string[];
 }
 
 ### dist/model.chunk.d.ts#GraphRouter
-interface GraphRouter {
+export interface GraphRouter {
   readonly name?: string;
   route(input: GraphRouterInput): GraphRouterResult;
 }
 
 ### dist/model.chunk.d.ts#GraphRouterInput
-interface GraphRouterInput {
+export interface GraphRouterInput {
   readonly nodes: readonly GraphNode[];
   readonly edges: readonly GraphEdge[];
 }
 
 ### dist/model.chunk.d.ts#GraphRouterResult
-interface GraphRouterResult {
+export interface GraphRouterResult {
   readonly routes: readonly GraphRoute[];
 }
 
 ### dist/model.chunk.d.ts#IrekoError
-declare class IrekoError extends Error {
+export declare class IrekoError extends Error {
   readonly issues: readonly Issue[];
   constructor(issues: readonly Issue[]);
 }
 
 ### dist/model.chunk.d.ts#Issue
-interface Issue {
+export interface Issue {
   readonly code: IssueCode;
   readonly severity: Severity;
   readonly message: string;
@@ -612,16 +612,16 @@ interface Issue {
 }
 
 ### dist/model.chunk.d.ts#IssueCode
-type IssueCode = "DUPLICATE_ID" | "EMPTY_ID" | "UNKNOWN_LAYOUT" | "UNKNOWN_ROUTER" | "INVALID_OPTION" | "INVALID_SIZE" | "UNKNOWN_EDGE_END" | "SELF_LOOP" | "LIMIT_NODES" | "LIMIT_DEPTH" | "LIMIT_CHILDREN" | "STRATEGY_FAILED" | "ROUTER_FAILED" | "EDGE_THROUGH_BOX" | "NON_FINITE" | "OVERLAP" | "ESCAPE" | (string & {});
+export type IssueCode = "DUPLICATE_ID" | "EMPTY_ID" | "UNKNOWN_LAYOUT" | "UNKNOWN_ROUTER" | "INVALID_OPTION" | "INVALID_SIZE" | "UNKNOWN_EDGE_END" | "SELF_LOOP" | "LIMIT_NODES" | "LIMIT_DEPTH" | "LIMIT_CHILDREN" | "STRATEGY_FAILED" | "ROUTER_FAILED" | "EDGE_THROUGH_BOX" | "NON_FINITE" | "OVERLAP" | "ESCAPE" | (string & {});
 
 ### dist/model.chunk.d.ts#LaneArea
-interface LaneArea extends Rect {
+export interface LaneArea extends Rect {
   readonly name: string;
   readonly header: number;
 }
 
 ### dist/model.chunk.d.ts#Layout
-interface Layout {
+export interface Layout {
   readonly nodes: readonly PlacedNode[];
   readonly edges: readonly PlacedEdge[];
   readonly lanes?: readonly PlacedLane[];
@@ -630,13 +630,13 @@ interface Layout {
 }
 
 ### dist/model.chunk.d.ts#LayoutInput
-interface LayoutInput {
+export interface LayoutInput {
   readonly root: NodeSpec;
   readonly edges?: readonly EdgeSpec[];
 }
 
 ### dist/model.chunk.d.ts#LayoutOptions
-interface LayoutOptions {
+export interface LayoutOptions {
   readonly spacing?: number;
   readonly nodeSize?: Size;
   readonly header?: number;
@@ -651,16 +651,16 @@ interface LayoutOptions {
 }
 
 ### dist/model.chunk.d.ts#LayoutRef
-type LayoutRef = string | LayoutWithOptions;
+export type LayoutRef = string | LayoutWithOptions;
 
 ### dist/model.chunk.d.ts#LayoutWithOptions
-interface LayoutWithOptions {
+export interface LayoutWithOptions {
   readonly type: string;
   readonly [option: string]: unknown;
 }
 
 ### dist/model.chunk.d.ts#MeasuredChild
-interface MeasuredChild {
+export interface MeasuredChild {
   readonly id: string;
   readonly box: Size;
   readonly extent: Rect;
@@ -670,10 +670,10 @@ interface MeasuredChild {
 }
 
 ### dist/model.chunk.d.ts#Mode
-type Mode = "nested" | "linked";
+export type Mode = "nested" | "linked";
 
 ### dist/model.chunk.d.ts#NodeSpec
-interface NodeSpec {
+export interface NodeSpec {
   readonly id: string;
   readonly label?: string;
   readonly size?: Partial<Size>;
@@ -685,7 +685,7 @@ interface NodeSpec {
 }
 
 ### dist/model.chunk.d.ts#NumberOption
-interface NumberOption {
+export interface NumberOption {
   readonly type: "number";
   readonly default: number;
   readonly min?: number;
@@ -695,16 +695,16 @@ interface NumberOption {
 }
 
 ### dist/model.chunk.d.ts#OptionSchema
-type OptionSchema<O> = { readonly [K in keyof O]-?: OptionSpecFor<O[K]>; };
+export type OptionSchema<O> = { readonly [K in keyof O]-?: OptionSpecFor<O[K]>; };
 
 ### dist/model.chunk.d.ts#OptionSpec
-type OptionSpec = NumberOption | BooleanOption | EnumOption | TextOption;
+export type OptionSpec = NumberOption | BooleanOption | EnumOption | TextOption;
 
 ### dist/model.chunk.d.ts#OptionSpecFor
-type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? (string extends T ? EnumOption<T> | TextOption : EnumOption<T>) : never;
+export type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? (string extends T ? EnumOption<T> | TextOption : EnumOption<T>) : never;
 
 ### dist/model.chunk.d.ts#PlacedEdge
-interface PlacedEdge {
+export interface PlacedEdge {
   readonly id: string;
   readonly source: string;
   readonly target: string;
@@ -715,7 +715,7 @@ interface PlacedEdge {
 }
 
 ### dist/model.chunk.d.ts#PlacedLane
-interface PlacedLane extends Rect {
+export interface PlacedLane extends Rect {
   readonly node: string;
   readonly name: string;
   readonly header: number;
@@ -723,7 +723,7 @@ interface PlacedLane extends Rect {
 }
 
 ### dist/model.chunk.d.ts#PlacedNode
-interface PlacedNode extends Rect {
+export interface PlacedNode extends Rect {
   readonly id: string;
   readonly label: string;
   readonly parent?: string;
@@ -738,16 +738,16 @@ interface PlacedNode extends Rect {
 }
 
 ### dist/model.chunk.d.ts#Point
-interface Point {
+export interface Point {
   readonly x: number;
   readonly y: number;
 }
 
 ### dist/model.chunk.d.ts#Rect
-interface Rect extends Point, Size {}
+export interface Rect extends Point, Size {}
 
 ### dist/model.chunk.d.ts#RouteInput
-interface RouteInput {
+export interface RouteInput {
   readonly id: string;
   readonly kind: "tree" | "extra";
   readonly source: Rect;
@@ -757,7 +757,7 @@ interface RouteInput {
 }
 
 ### dist/model.chunk.d.ts#Router
-interface Router {
+export interface Router {
   readonly type: string;
   readonly description: string;
   readonly obstacles?: boolean;
@@ -765,22 +765,22 @@ interface Router {
 }
 
 ### dist/model.chunk.d.ts#Severity
-type Severity = "error" | "warning";
+export type Severity = "error" | "warning";
 
 ### dist/model.chunk.d.ts#Shape
-interface Shape {
+export interface Shape {
   readonly rows: readonly Band[];
   readonly columns: readonly Band[];
 }
 
 ### dist/model.chunk.d.ts#Size
-interface Size {
+export interface Size {
   readonly width: number;
   readonly height: number;
 }
 
 ### dist/model.chunk.d.ts#Strategy
-interface Strategy<O = Record<string, never>> {
+export interface Strategy<O = Record<string, never>> {
   readonly type: string;
   readonly description: string;
   readonly options: OptionSchema<O>;
@@ -790,56 +790,56 @@ interface Strategy<O = Record<string, never>> {
 }
 
 ### dist/model.chunk.d.ts#TextOption
-interface TextOption {
+export interface TextOption {
   readonly type: "text";
   readonly default: string;
   readonly description: string;
 }
 
 ### dist/model.chunk.d.ts#TraceEvent
-interface TraceEvent {
+export interface TraceEvent {
   readonly phase: "normalize" | "measure" | "place" | "route" | "audit";
   readonly data: unknown;
 }
 
 ### dist/model.chunk.d.ts#TreeEdges
-type TreeEdges = "linked" | "all" | "none";
+export type TreeEdges = "linked" | "all" | "none";
 
 ### dist/model.chunk.d.ts#borderPoint
-declare function borderPoint(box: Rect, toward: Point): Point;
+export declare function borderPoint(box: Rect, toward: Point): Point;
 
 ### dist/model.chunk.d.ts#centerOf
-declare function centerOf(r: Rect): Point;
+export declare function centerOf(r: Rect): Point;
 
 ### dist/model.chunk.d.ts#contains
-declare function contains(outer: Rect, inner: Rect, tolerance?: number): boolean;
+export declare function contains(outer: Rect, inner: Rect, tolerance?: number): boolean;
 
 ### dist/model.chunk.d.ts#defaultsOf
-declare function defaultsOf<O>(schema: OptionSchema<O>): O;
+export declare function defaultsOf<O>(schema: OptionSchema<O>): O;
 
 ### dist/model.chunk.d.ts#defineRouter
-declare function defineRouter(router: Router): Router;
+export declare function defineRouter(router: Router): Router;
 
 ### dist/model.chunk.d.ts#defineStrategy
-declare function defineStrategy<O>(strategy: Strategy<O>): Strategy<O>;
+export declare function defineStrategy<O>(strategy: Strategy<O>): Strategy<O>;
 
 ### dist/model.chunk.d.ts#inflate
-declare function inflate(r: Rect, pad: number): Rect;
+export declare function inflate(r: Rect, pad: number): Rect;
 
 ### dist/model.chunk.d.ts#overlaps
-declare function overlaps(a: Rect, b: Rect, tolerance?: number): boolean;
+export declare function overlaps(a: Rect, b: Rect, tolerance?: number): boolean;
 
 ### dist/model.chunk.d.ts#rectAt
-declare function rectAt(at: Point, size: Size): Rect;
+export declare function rectAt(at: Point, size: Size): Rect;
 
 ### dist/model.chunk.d.ts#translate
-declare function translate(r: Rect, dx: number, dy: number): Rect;
+export declare function translate(r: Rect, dx: number, dy: number): Rect;
 
 ### dist/model.chunk.d.ts#union
-declare function union(a: Rect, b: Rect): Rect;
+export declare function union(a: Rect, b: Rect): Rect;
 
 ### dist/model.chunk.d.ts#unionAll
-declare function unionAll(rects: Iterable<Rect>): Rect;
+export declare function unionAll(rects: Iterable<Rect>): Rect;
 
 ### dist/react.d.ts#LayoutSvg
 export declare function LayoutSvg({ layout, theme: partial, padding, title, className, style }: LayoutSvgProps): ReactElement;
@@ -890,29 +890,29 @@ export declare function labelAt(points: readonly Point[]): Point;
 export declare function widthOfCanvas(fontFamily: string): (text: string, fontSize: number) => number;
 
 ### dist/renderer.chunk.d.ts#Frame
-interface Frame {
+export interface Frame {
   readonly nodes: readonly FrameNode[];
   readonly edges: readonly FrameEdge[];
   readonly bounds: Rect;
 }
 
 ### dist/renderer.chunk.d.ts#FrameEdge
-interface FrameEdge extends PlacedEdge {
+export interface FrameEdge extends PlacedEdge {
   readonly opacity: number;
 }
 
 ### dist/renderer.chunk.d.ts#FrameNode
-interface FrameNode extends PaintBox {
+export interface FrameNode extends PaintBox {
   readonly opacity: number;
 }
 
 ### dist/renderer.chunk.d.ts#PaintBox
-interface PaintBox extends PlacedNode {
+export interface PaintBox extends PlacedNode {
   readonly lane?: true;
 }
 
 ### dist/renderer.chunk.d.ts#Renderer
-interface Renderer {
+export interface Renderer {
   readonly element: HTMLElement;
   readonly viewport: Viewport;
   update(layout: Layout): void;
@@ -923,7 +923,7 @@ interface Renderer {
 }
 
 ### dist/renderer.chunk.d.ts#RendererOptions
-interface RendererOptions {
+export interface RendererOptions {
   readonly theme?: Partial<Theme>;
   readonly viewport?: Viewport;
   readonly interactive?: boolean;
@@ -932,50 +932,50 @@ interface RendererOptions {
 }
 
 ### dist/renderer.chunk.d.ts#Surface
-interface Surface {
+export interface Surface {
   draw(frame: Frame, view: View, selected: ReadonlySet<string>): void;
   resize?(width: number, height: number): void;
   destroy(): void;
 }
 
 ### dist/renderer.chunk.d.ts#boxesOf
-declare function boxesOf(layout: Layout): readonly PaintBox[];
+export declare function boxesOf(layout: Layout): readonly PaintBox[];
 
 ### dist/renderer.chunk.d.ts#clipRoots
-declare function clipRoots(nodes: readonly FrameNode[]): Map<string, FrameNode>;
+export declare function clipRoots(nodes: readonly FrameNode[]): Map<string, FrameNode>;
 
 ### dist/renderer.chunk.d.ts#easeInOut
-declare function easeInOut(t: number): number;
+export declare function easeInOut(t: number): number;
 
 ### dist/renderer.chunk.d.ts#frameOf
-declare function frameOf(layout: Layout): Frame;
+export declare function frameOf(layout: Layout): Frame;
 
 ### dist/renderer.chunk.d.ts#interpolate
-declare function interpolate(from: Frame, to: Layout, t: number): Frame;
+export declare function interpolate(from: Frame, to: Layout, t: number): Frame;
 
 ### dist/renderer.chunk.d.ts#isContainer
-declare function isContainer(n: {
+export declare function isContainer(n: {
   readonly mode: string;
   readonly childCount: number;
 }): boolean;
 
 ### dist/renderer.chunk.d.ts#morph
-declare function morph(a: readonly Point[], b: readonly Point[], t: number): Point[];
+export declare function morph(a: readonly Point[], b: readonly Point[], t: number): Point[];
 
 ### dist/renderer.chunk.d.ts#mount
-declare function mount(container: HTMLElement, create: (host: HTMLElement, theme: Theme) => Surface, options?: RendererOptions): Renderer;
+export declare function mount(container: HTMLElement, create: (host: HTMLElement, theme: Theme) => Surface, options?: RendererOptions): Renderer;
 
 ### dist/renderer.chunk.d.ts#paintOrder
-declare function paintOrder(nodes: readonly FrameNode[]): {
+export declare function paintOrder(nodes: readonly FrameNode[]): {
   containers: FrameNode[];
   leaves: FrameNode[];
 };
 
 ### dist/renderer.chunk.d.ts#pickIn
-declare function pickIn(frame: Frame, p: Point): string | undefined;
+export declare function pickIn(frame: Frame, p: Point): string | undefined;
 
 ### dist/renderer.chunk.d.ts#resample
-declare function resample(points: readonly Point[], count: number): Point[];
+export declare function resample(points: readonly Point[], count: number): Point[];
 
 ### dist/shapes.d.ts#layout
 export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
@@ -1148,7 +1148,7 @@ export declare function parse(text: string, options?: ParseOptions): ParseResult
 export declare function print(input: LayoutInput, options?: PrintOptions): string;
 
 ### dist/viewport.chunk.d.ts#Theme
-interface Theme {
+export interface Theme {
   readonly background: string;
   readonly nodeFill: string;
   readonly nodeStroke: string;
@@ -1165,14 +1165,14 @@ interface Theme {
 }
 
 ### dist/viewport.chunk.d.ts#View
-interface View {
+export interface View {
   readonly x: number;
   readonly y: number;
   readonly k: number;
 }
 
 ### dist/viewport.chunk.d.ts#Viewport
-interface Viewport {
+export interface Viewport {
   get(): View;
   set(view: Partial<View>): void;
   zoom(factor: number, at: Point): void;
@@ -1184,22 +1184,22 @@ interface Viewport {
 }
 
 ### dist/viewport.chunk.d.ts#ViewportOptions
-interface ViewportOptions {
+export interface ViewportOptions {
   readonly minZoom?: number;
   readonly maxZoom?: number;
 }
 
 ### dist/viewport.chunk.d.ts#createViewport
-declare function createViewport(options?: ViewportOptions): Viewport;
+export declare function createViewport(options?: ViewportOptions): Viewport;
 
 ### dist/viewport.chunk.d.ts#darkTheme
-declare const darkTheme: Theme;
+export declare const darkTheme: Theme;
 
 ### dist/viewport.chunk.d.ts#lightTheme
-declare const lightTheme: Theme;
+export declare const lightTheme: Theme;
 
 ### dist/viewport.chunk.d.ts#themeOf
-declare function themeOf(partial: Partial<Theme> | undefined, base?: Theme): Theme;
+export declare function themeOf(partial: Partial<Theme> | undefined, base?: Theme): Theme;
 
 ### dist/xyflow.d.ts#FlowNodeSpec
 export interface FlowNodeSpec {
