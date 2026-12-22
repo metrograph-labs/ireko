@@ -51,10 +51,13 @@
     "./examples": "./src/examples/index.ts",
     "./strategies/force": "./src/strategies/force.ts",
     "./shapes": "./src/shapes/index.ts",
+    "./strategy-catalog": "./src/catalog/index.ts",
+    "./strategy-catalog.json": "./strategy-catalog.json",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "strategy-catalog.json",
     "CHANGELOG.md"
   ],
   "sideEffects": false,
@@ -110,19 +113,25 @@
         "types": "./dist/shapes.d.ts",
         "default": "./dist/shapes.js"
       },
+      "./strategy-catalog": {
+        "types": "./dist/strategy-catalog.d.ts",
+        "default": "./dist/strategy-catalog.js"
+      },
+      "./strategy-catalog.json": "./strategy-catalog.json",
       "./package.json": "./package.json"
     }
   },
   "scripts": {
     "build": "tsdown",
     "size": "size-limit",
-    "smoke": "node scripts/smoke.mjs",
+    "smoke": "tsx scripts/smoke.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.core.json && tsc -p tsconfig.test.json",
     "test:coverage": "vitest run --coverage",
     "bench": "vitest bench --run --reporter=verbose",
-    "mutation": "stryker run"
+    "mutation": "stryker run",
+    "version": "node --no-warnings scripts/write-catalog.ts"
   },
   "peerDependencies": {
     "@xyflow/react": "^12.0.0",
@@ -139,7 +148,8 @@
   "devDependencies": {
     "@mark1russell7/cue": "^2.1.5",
     "@mark1russell7/highways": "^0.20.0",
-    "@mark1russell7/text": "^0.0.39",
+    "@mark1russell7/layout-contract": "^0.12.1",
+    "@mark1russell7/text": "^0.0.40",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "^26.6.4",

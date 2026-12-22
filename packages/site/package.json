@@ -8,16 +8,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "og": "node scripts/og-image.mjs",
+    "og": "node scripts/og-image.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "typecheck": "astro sync && tsc -p tsconfig.json"
+    "typecheck": "astro sync && tsc -p tsconfig.json && tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@mark1russell7/cue": "^2.1.5",
-    "@mark1russell7/text": "^0.0.39",
+    "@mark1russell7/text": "^0.0.40",
     "@playwright/test": "^1.64.0",
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",

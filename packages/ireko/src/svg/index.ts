@@ -7,6 +7,7 @@ import { round3 } from "../core/geometry.ts";
 import { LINE_HEIGHT } from "../core/text.ts";
 import type { Layout, PlacedEdge, PlacedNode } from "../core/model.ts";
 import { clipRoots, isContainer, mount, paintOrder, type Renderer, type RendererOptions, type Surface } from "../render/renderer.ts";
+import { boxesOf } from "../render/lanes.ts";
 import { haloOf, labelAt, LABEL_SCALE } from "../render/label.ts";
 import { esc } from "./escape.ts";
 import { lightTheme, themeOf, type Theme } from "../render/theme.ts";
@@ -58,7 +59,7 @@ export function toSVG(layout: Layout, options: SvgOptions = {}): string {
     return holder === undefined ? "" : ` clip-path="url(#${clipId(holder.id)})"`;
   };
 
-  const containers = layout.nodes.filter(isContainer);
+  const containers = boxesOf(layout).filter(isContainer);
   const others = layout.nodes.filter((n) => !isContainer(n));
   const out: string[] = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${num(vx)} ${num(vy)} ${num(vw)} ${num(vh)}" width="${num(vw)}" height="${num(vh)}" role="img" font-family="${esc(theme.fontFamily)}" font-size="${num(theme.fontSize)}">`);

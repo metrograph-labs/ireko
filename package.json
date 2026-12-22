@@ -28,7 +28,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@changesets/cli": "^3.1.0",
     "@mark1russell7/api-report": "^0.5.3",
-    "@mark1russell7/conventions": "^0.69.1",
+    "@mark1russell7/conventions": "^0.70.1",
     "@mark1russell7/cue": "^2.1.5",
     "@mark1russell7/ste-lint": "^0.12.0",
     "@mark1russell7/template-cli": "^0.1.2",
@@ -51,45 +51,14 @@
       },
       "typed-scripts": {
         "ignore": [
-          "packages/ireko/scripts/changelog.mjs",
-          "packages/ireko/scripts/mutation-score.mjs",
-          "packages/ireko/scripts/mutation-shards.mjs",
-          "packages/ireko/scripts/mutation-shards.test.mjs",
           "packages/ireko/scripts/smoke.mjs",
           "packages/ireko/src/core/engine/measure.generated.js",
           "packages/ireko/src/core/engine/place.generated.js",
           "packages/ireko/src/core/engine/shape.generated.js",
           "packages/ireko/src/core/strategies/grid.generated.js",
-          "packages/ireko/src/core/strategies/radial.generated.js",
-          "packages/site/astro.config.mjs",
-          "packages/site/scripts/og-image.mjs",
-          "packages/site/scripts/rehype-base.mjs"
+          "packages/ireko/src/core/strategies/radial.generated.js"
         ],
-        "reason": "The 13 JavaScript files of 2026-11-25: 8 scripts and configs, and 5 modules that @mark1russell7/vex-compiler writes as JavaScript with a .d.ts file. The list only gets shorter, and a new JavaScript file fails. The end: each script and config is TypeScript, and the compiler writes TypeScript or the files leave the rule as generated output."
-      },
-      "typed-files": {
-        "ignore": [
-          "packages/ireko/tsdown.config.ts",
-          "packages/ireko/vitest.config.ts",
-          "packages/site/scripts/measure-size.ts",
-          "packages/site/vitest.config.ts"
-        ],
-        "reason": "The two configs of packages/ireko and two files of packages/site of 2026-11-26 are in no tsconfig that the typecheck script examines. The list only gets shorter, and a new file fails. The end: a tsconfig.test.json in each package, with its typecheck."
-      },
-      "tsconfig-test": {
-        "ignore": [
-          "packages/site/tsconfig.test.json"
-        ],
-        "reason": "The site has no tsconfig.test.json on 2026-11-25. The end: the same change as typed-files adds it, with its typecheck."
-      },
-      "playwright-install": {
-        "ignore": [
-          ".github/workflows/pages.yml"
-        ],
-        "reason": "pages.yml installs Chromium with its own command. The end: pages.yml calls reusable-pages.yml (rule pages-site), and the shared workflow uses setup-playwright."
-      },
-      "pages-site": {
-        "off": "pages.yml builds and deploys the site with its own jobs (share cards, e2e tests). The end: a pull request that moves pages.yml to reusable-pages.yml of the template, with .github/site.json."
+        "reason": "Two kinds of JavaScript stay. The release workflow starts smoke.mjs, which only loads smoke.ts: the file goes when that workflow starts smoke.ts. @mark1russell7/vex-compiler writes the 5 generated modules as JavaScript with a .d.ts file: they go when the compiler writes TypeScript or the rule skips generated output. The list only gets shorter, and a new JavaScript file fails."
       }
     }
   },

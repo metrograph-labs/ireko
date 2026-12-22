@@ -140,6 +140,34 @@ The strategy has three steps:
 
 Each layer is as deep as its deepest subtree, and the subtrees in a layer keep the gap. The strategy gives the direction of the flow to the router. Thus the forward edges leave the bottom of a box and enter the top of the next box.
 
+### Lanes
+
+A lane is a band across the flow for the children with the same value of a field, for example the team of a task. The option `lanes` names the field of the `data` of each child.
+
+```ts
+import { layout, type NodeSpec } from "ireko";
+
+const task = (id: string, team: string): NodeSpec => ({ id, data: { team } });
+
+const out = layout({
+  root: {
+    id: "plan",
+    mode: "nested",
+    layout: { type: "layers", side: "right", lanes: "team", laneOrder: "design, build" },
+    children: [task("draw", "design"), task("code", "build"), task("check", "design")],
+  },
+  edges: [{ source: "draw", target: "code" }, { source: "code", target: "check" }],
+});
+```
+
+- The layers are the layers of all children, so an edge between two lanes also goes forward.
+- `laneOrder` gives the first lanes. The other lanes come after them, in the order of the children. The children with no value are in the last lane.
+- Each lane has a header at its top for its name. `laneHeader` sets its height.
+- One lane gives the layout with no lanes.
+- `out.lanes` has the rectangle, the name and the header of each lane. `toSVG` and the live renderers draw them.
+
+The text language has no data, so a text cannot give the lane of a node.
+
 For a large directed graph with many crossings, use dagre or ELK: they have better crossing reduction. The layers strategy is for the flow inside one container.
 
 <OptionsTable strategy="layers" />

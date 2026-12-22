@@ -5,10 +5,11 @@
  */
 import { at } from "../core/at.ts";
 import { unionAll, type Point, type Rect } from "../core/geometry.ts";
-import type { Layout, PlacedEdge, PlacedNode } from "../core/model.ts";
+import type { Layout, PlacedEdge } from "../core/model.ts";
+import { boxesOf, type PaintBox } from "./lanes.ts";
 
-/** A box of one frame of an animation. */
-export interface FrameNode extends PlacedNode {
+/** A box of one frame of an animation: a node or a lane. */
+export interface FrameNode extends PaintBox {
   /** The opacity: 1 for a box that stays, from 0 to 1 for a new box, from 1 to 0 for a removed box. */
   readonly opacity: number;
 }
@@ -28,7 +29,7 @@ export interface Frame {
 /** This function gives the frame of a layout without an animation. */
 export function frameOf(layout: Layout): Frame {
   return {
-    nodes: layout.nodes.map((n) => ({ ...n, opacity: 1 })),
+    nodes: boxesOf(layout).map((n) => ({ ...n, opacity: 1 })),
     edges: layout.edges.map((e) => ({ ...e, opacity: 1 })),
     bounds: layout.bounds,
   };
@@ -48,8 +49,9 @@ const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
 export function interpolate(from: Frame, to: Layout, t: number): Frame {
   if (t >= 1) return frameOf(to);
   const old = new Map(from.nodes.map((n) => [n.id, n]));
-  const next = new Map(to.nodes.map((n) => [n.id, n]));
-  const nodes: FrameNode[] = to.nodes.map((n) => {
+  const boxes = boxesOf(to);
+  const next = new Map(boxes.map((n) => [n.id, n]));
+  const nodes: FrameNode[] = boxes.map((n) => {
     const a = old.get(n.id) ?? seedOf(n, old, next);
     return {
       ...n,
@@ -75,7 +77,7 @@ export function interpolate(from: Frame, to: Layout, t: number): Frame {
 }
 
 /** A new box starts as a point at the center of the old box of its parent, or of its new parent. */
-function seedOf(n: PlacedNode, old: ReadonlyMap<string, FrameNode>, next: ReadonlyMap<string, PlacedNode>): FrameNode {
+function seedOf(n: PaintBox, old: ReadonlyMap<string, FrameNode>, next: ReadonlyMap<string, PaintBox>): FrameNode {
   const parent = n.parent === undefined ? undefined : (old.get(n.parent) ?? next.get(n.parent));
   const center = parent === undefined ? { x: n.x + n.width / 2, y: n.y + n.height / 2 } : { x: parent.x + parent.width / 2, y: parent.y + parent.height / 2 };
   return { ...n, x: center.x, y: center.y, width: 0, height: 0, opacity: 0 };
