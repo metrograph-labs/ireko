@@ -1,6 +1,6 @@
 import type { PairedTime } from "@mark1russell7/rigor-bench";
 import { describe, expect, it } from "vitest";
-import { MODULE_LIMIT, moduleMarkdown, moduleReport } from "./modules-report.ts";
+import { MODULE_LIMIT, type ModuleRecord, moduleMarkdown, moduleReport } from "./modules-report.ts";
 import type { HashLine } from "./report.ts";
 
 const ROUNDS = 10;
@@ -44,6 +44,14 @@ describe("the report of the bench of the Vex modules", () => {
     expect(missing.badResults).toEqual(["tree-200"]);
   });
 
+  it("counts the processes of a case that were not warm, in both pairs", () => {
+    const withWarm = (id: string, a: number, b: number): ModuleRecord[] => records(id, 1).map((record, round) => (round === 0 ? { ...record, fields: { a: { warm: a }, b: { warm: b } } } : record));
+    const { rows, gate } = moduleReport([...withWarm("tree-12", 0.67, 1.2), ...records("tree-200", 1)], [...withWarm("tree-12", 1.02, 0.85), ...records("tree-200", 1)], [...hashes("tree-12"), ...hashes("tree-200")], ["tree-12", "tree-200"]);
+    expect(rows.map((row) => row.unsteady)).toEqual([3, 0]);
+    // The count shows the cause of a noisy case. The verdict comes from the times only.
+    expect(gate.outcome).toBe("pass");
+  });
+
   it("names each case whose arms differ, and each case with a hash of one arm only", () => {
     const vex = [...records("tree-12", 1), ...records("tree-200", 1)];
     const lines = [...hashes("tree-12", "other"), { arm: "hand", case: "tree-200", hash: "same" }];
@@ -54,10 +62,10 @@ describe("the report of the bench of the Vex modules", () => {
 
   it("gives the rows and the gates as Markdown", () => {
     const pass = moduleMarkdown(moduleReport(records("tree-12", 1), records("tree-12", 1), hashes("tree-12"), ["tree-12"]));
-    expect(pass).toMatch(/\| tree-12 \| 10 \| 1\.000 \| .* \| yes \| within \| yes \|/);
+    expect(pass).toMatch(/\| tree-12 \| 10 \| 1\.000 \| .* \| yes \| 0 \| within \| yes \|/);
     expect(pass).toContain("- The gate of the results: **pass**.\n");
     const block = moduleMarkdown(moduleReport(records("tree-12", 1.5), records("tree-12", 1), hashes("tree-12", "other"), ["tree-12"]));
-    expect(block).toMatch(/\| NO \| beyond \| NO \|/);
+    expect(block).toMatch(/\| NO \| 0 \| beyond \| NO \|/);
     expect(block).toContain("on: tree-12.");
     expect(moduleMarkdown(moduleReport(records("tree-12", 1), records("tree-12", 1), [], ["tree-12"]))).toContain("| within | no read |");
   });

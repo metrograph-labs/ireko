@@ -17,7 +17,6 @@
  * @packageDocumentation
  */
 
-import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,12 +44,6 @@ if (out === undefined || !Number.isSafeInteger(rounds) || rounds < 1) {
 }
 const cases = listed === "" ? MODULE_CASES.map((entry) => entry.id) : listed.split(",").map((id) => moduleCaseOf(id).id);
 fs.mkdirSync(out, { recursive: true });
-// For this commit only: the probe takes the place of the full bench, so this run has no verdict and it is red.
-if (listed === "") {
-  spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), "modules-probe.ts"), "--out", out], { stdio: "inherit" });
-  console.error("This commit has a probe in the place of the bench. It gives no verdict.");
-  process.exit(1);
-}
 const hashFile = path.resolve(out, "hashes.jsonl");
 fs.writeFileSync(hashFile, "");
 process.env["BENCH_HASHES"] = hashFile;
