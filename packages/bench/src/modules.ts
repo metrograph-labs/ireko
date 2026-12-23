@@ -16,6 +16,9 @@
  * distance of approximately 14 percent. It changes between them at any time, also in one process. More samples of one
  * process do not remove this noise, but more processes do.
  *
+ * The case `tree-200-shapes` has the many timing: a longer warm-up and also more rounds. On some computers, one of 5
+ * processes of its hand code is slow from the first sample to the last sample.
+ *
  * @packageDocumentation
  */
 
@@ -46,6 +49,8 @@ export interface ModuleTiming {
 
 /** The timing of a case with a short call. */
 export const SHORT_TIMING: ModuleTiming = { warmMs: 300, samples: 25, repeats: 3 };
+/** The timing of a case with a long call whose time is different from process to process. */
+export const MANY_TIMING: ModuleTiming = { warmMs: 1500, samples: 25, repeats: 3 };
 /** The timing of a case with a call of approximately 0.2 ms or more. */
 export const LONG_TIMING: ModuleTiming = { warmMs: 3000, samples: 75, repeats: 1 };
 
@@ -129,7 +134,7 @@ export const MODULE_CASES: readonly ModuleCase[] = [
   treeCase(12, false),
   treeCase(12, true),
   treeCase(200, false, LONG_TIMING),
-  treeCase(200, true, LONG_TIMING),
+  treeCase(200, true, MANY_TIMING),
   treeCase(1000, false, LONG_TIMING),
   shapeCase(3),
   shapeCase(12),

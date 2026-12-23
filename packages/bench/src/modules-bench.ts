@@ -5,8 +5,8 @@
  * pairs are (hand, vex) and the A/A pair (hand, hand). The arm `hand` is the code of the entry `ireko`, and the arm
  * `vex` is the code of the entry `ireko/shapes`. The two arms are the source of this commit.
  *
- * The value of `--rounds` is for a case with a long call. A case with a short call has more rounds: `repeats` of its timing
- * is the factor. Its processes are short, and its noise comes from the computer.
+ * The value of `--rounds` is for a case with the long timing. The other cases have more rounds: `repeats` of their timing is
+ * the factor. Their processes are short, and their noise is different from process to process.
  *
  * It writes the records of each pair, the skips, the hashes, the facts of the computer and the report. The workflow
  * `bench-modules.yml` starts it in CI. Do not start a full bench on a shared computer.
