@@ -183,7 +183,7 @@ settings:
 
 overrides:
   typed-rest-client>qs: ^6.16.1
-  '@stryker-mutator/core>minimatch': ^11.0.1
+  '@stryker-mutator/core>minimatch': ^11.0.12
 
 importers:
 
@@ -229,7 +229,7 @@ importers:
         specifier: ^14.3.0
         version: 14.3.0
       tsdown:
-        specifier: ^0.23.8
+        specifier: ^0.23.9
         version: 0.23.11(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)(unrun@0.3.1)
       tsx:
         specifier: ^4.23.15
@@ -514,7 +514,7 @@ packages:
     peerDependencies:
       '@astrojs/markdown-remark': ^7.3.0
       '@astrojs/markdown-satteri': ^0.4.0
-      astro: 7.3.8
+      astro: ^7.2.10
     peerDependenciesMeta:
       '@astrojs/markdown-remark':
         optional: true
@@ -558,7 +558,7 @@ packages:
     resolution: {integrity: sha512-Cfs7GdgzgNRCauDxQVsFUVL1thrGHK/rQdbv/SURv/xhGBXx+j5ypOHW9ENPraQxbIzUC8KAnJV7L9mvEVRuyQ==}
     peerDependencies:
       '@astrojs/markdown-remark': ^7.3.0
-      astro: 7.3.8
+      astro: ^7.2.10
     peerDependenciesMeta:
       '@astrojs/markdown-remark':
         optional: true
@@ -2395,7 +2395,7 @@ packages:
   astro-expressive-code@0.44.4:
     resolution: {integrity: sha512-TxdQ/E1xP7P6gq9Z5XHuLNpWzgOP2xz7aKyW3w2FDkIOkXbcyXh/C7of7E+NYIX3Ws2Oq+Aaliuwy/ewavH+UQ==}
     peerDependencies:
-      astro: 7.3.8
+      astro: ^4.0.0-beta || ^5.0.0-beta || ^3.3.0 || ^6.0.0-beta || ^7.0.0
 
   astro@7.3.8:
     resolution: {integrity: sha512-LHzDHSaV+YzZiR3EFndDYTLLeNeuMtP1qX1FLcCNUUHOCqTTIWPczy2UV3zpA5VqvJe5cWZolqM9Z8JFqR2i9w==}
