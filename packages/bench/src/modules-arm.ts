@@ -30,10 +30,10 @@ if (!isArm(arm) || id === undefined) {
   console.error("Usage: node src/modules-arm.ts --arm <hand | vex> --case <id>");
   process.exit(2);
 }
-const { run: runOf, timing } = moduleCaseOf(id);
+const { run: runOf, timing: { warmMs, samples: count } } = moduleCaseOf(id);
 const run = runOf(await codeOf(arm));
 const hash = canonicalHash(run());
-const { ms, warm, samples } = timeArm(run, { ...timing, targetMs: SAMPLE_MS });
+const { ms, warm, samples } = timeArm(run, { warmMs, samples: count, targetMs: SAMPLE_MS });
 const file = process.env["BENCH_HASHES"];
 if (file !== undefined && file !== "") fs.appendFileSync(file, `${JSON.stringify({ arm, case: id, hash })}\n`);
 console.log(JSON.stringify({ ms, hash, warm, samples, peakRss: peakRss() }));

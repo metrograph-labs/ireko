@@ -8,9 +8,13 @@
  *
  * The inputs have no random values, so each arm reads the same input.
  *
- * A case with a call of approximately 0.5 ms or more has the long timing. V8 compiles by the count of calls, and a long call gives few
- * calls in a short warm-up. The case `layout-1111` had 110 calls in 700 ms. Then V8 compiled its code again in the counted
- * samples, and each process gave another time.
+ * A case with a call of approximately 0.2 ms or more has the long timing. V8 compiles by the count of calls, and a long call
+ * gives few calls in a short warm-up. The case `layout-1111` had 110 calls in 700 ms. Then V8 compiled its code again in the
+ * counted samples, and each process gave another time.
+ *
+ * A case with a short call has the short timing and more rounds. On some computers of CI, a core has two speeds with a
+ * distance of approximately 14 percent. It changes between them at any time, also in one process. More samples of one
+ * process do not remove this noise, but more processes do.
  *
  * @packageDocumentation
  */
@@ -30,18 +34,20 @@ export interface ModuleCode {
   readonly layout: (input: LayoutInput) => Layout;
 }
 
-/** The warm-up and the counted samples of one process. */
+/** The warm-up and the counted samples of one process, and the rounds of the case. */
 export interface ModuleTiming {
   /** The warm-up of a process, in milliseconds. V8 compiles the hot code in this time. */
   readonly warmMs: number;
   /** The counted samples of one process. */
   readonly samples: number;
+  /** The factor of the rounds: the case has this number of rounds for each round of the bench. */
+  readonly repeats: number;
 }
 
 /** The timing of a case with a short call. */
-export const SHORT_TIMING: ModuleTiming = { warmMs: 700, samples: 25 };
-/** The timing of a case with a call of approximately 0.5 ms or more. */
-export const LONG_TIMING: ModuleTiming = { warmMs: 3000, samples: 75 };
+export const SHORT_TIMING: ModuleTiming = { warmMs: 300, samples: 25, repeats: 3 };
+/** The timing of a case with a call of approximately 0.2 ms or more. */
+export const LONG_TIMING: ModuleTiming = { warmMs: 3000, samples: 75, repeats: 1 };
 
 /** One case of the bench. */
 export interface ModuleCase {
@@ -122,7 +128,7 @@ export const MODULE_CASES: readonly ModuleCase[] = [
   treeCase(3, true),
   treeCase(12, false),
   treeCase(12, true),
-  treeCase(200, false),
+  treeCase(200, false, LONG_TIMING),
   treeCase(200, true, LONG_TIMING),
   treeCase(1000, false, LONG_TIMING),
   shapeCase(3),
@@ -137,4 +143,16 @@ export function moduleCaseOf(id: string): ModuleCase {
   const found = MODULE_CASES.find((entry) => entry.id === id);
   if (found === undefined) throw new RangeError(`There is no case ${id}. The cases are: ${MODULE_CASES.map((entry) => entry.id).join(", ")}.`);
   return found;
+}
+
+/** The cases of one count of rounds. */
+export interface RoundGroup {
+  readonly cases: readonly string[];
+  readonly rounds: number;
+}
+
+/** This function puts the cases `ids` in groups with the same count of rounds: `rounds` times the factor of each case. */
+export function roundGroups(ids: readonly string[], rounds: number): readonly RoundGroup[] {
+  const factors = [...new Set(ids.map((id) => moduleCaseOf(id).timing.repeats))];
+  return factors.map((factor) => ({ cases: ids.filter((id) => moduleCaseOf(id).timing.repeats === factor), rounds: rounds * factor }));
 }
