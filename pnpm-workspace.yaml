@@ -27,4 +27,4 @@ overrides:
   # typed-rest-client 2.3.1 pins qs 6.15.1 (alerts 1, 2, 3, 9); 6.16.1 is the fixed MINOR.
   "typed-rest-client>qs": "^6.16.1"
   # @stryker-mutator/core 10.1.1 pins minimatch ~10.2.4 (alert 11); 11.0.1 is the fix. The nightly mutation job checks it.
-  "@stryker-mutator/core>minimatch": "^11.0.1"
+  "@stryker-mutator/core>minimatch": "^11.0.12"
