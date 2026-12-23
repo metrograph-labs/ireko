@@ -6,6 +6,12 @@
   "rangeStrategy": "bump",
   "packageRules": [
     {
+      "description": "The base of the bench of relaxForces is ireko 0.2.4, the version before the faster code. The limits of the size classes are ratios to that version. A newer base makes each ratio near 1, so the bench fails.",
+      "matchFileNames": ["packages/bench/package.json"],
+      "matchDepNames": ["ireko-base"],
+      "enabled": false
+    },
+    {
       "description": "The engines range is the minimum Node.js of the published package. A higher minimum is a MAJOR change (SemVer), so it changes only by hand: bump does not apply to it.",
       "matchDepTypes": ["engines"],
       "rangeStrategy": "update-lockfile"

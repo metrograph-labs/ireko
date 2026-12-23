@@ -17,7 +17,7 @@
     "@mark1russell7/rigor-generators": "^0.2.0",
     "@mark1russell7/rigor-statistics": "^0.2.12",
     "ireko": "workspace:*",
-    "ireko-base": "npm:ireko@0.2.11"
+    "ireko-base": "npm:ireko@0.2.4"
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.1.5",

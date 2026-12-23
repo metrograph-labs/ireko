@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import type { PairedTime } from "@mark1russell7/rigor-bench";
 import { describe, expect, it } from "vitest";
 import { classGate } from "./classes.ts";
@@ -20,6 +21,13 @@ function pair(cases: number, ratio: number, base = 100): PairedTime[] {
 }
 
 const line = (arm: string, id: string, hash: string): HashLine => ({ arm, case: id, hash });
+
+describe("the base of the bench", () => {
+  it("is the version that the report and the limits name, so an update of the dependencies does not move it", () => {
+    const manifest = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { readonly dependencies: Readonly<Record<string, string>> };
+    expect(manifest.dependencies["ireko-base"]).toBe("npm:ireko@0.2.4");
+  });
+});
 
 describe("report", () => {
   it("gives the medians of each case: the times of the arms and the ratios to the base", () => {
