@@ -253,8 +253,8 @@ importers:
         specifier: workspace:*
         version: link:../ireko
       ireko-base:
-        specifier: npm:ireko@0.2.11
-        version: ireko@0.2.11(@xyflow/react@12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: npm:ireko@0.2.4
+        version: ireko@0.2.4(@xyflow/react@12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^2.1.5
@@ -352,6 +352,9 @@ importers:
       '@fontsource-variable/atkinson-hyperlegible-next':
         specifier: ^5.3.1
         version: 5.3.1
+      '@mark1russell7/rigor-generators':
+        specifier: ^0.2.10
+        version: 0.2.10
       '@xyflow/react':
         specifier: ^12.12.1
         version: 12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3039,8 +3042,8 @@ packages:
   inline-style-parser@0.2.9:
     resolution: {integrity: sha512-IttN8BqKLxzUrnTqHI+/hwAJQItBAUjdoHERCDv+oOuX48VP6bzW8+QjOXSfoevzq3YrYAwX1uLHp8TqO9yIeg==}
 
-  ireko@0.2.11:
-    resolution: {integrity: sha512-hNk8zUB0myS5UKXi9Pdg7TcPfpflBnKjde6BhOxdScF/f388cmBFWzwJ6g1IJnVTZ0s5rlHuy27eQeWI4r/V2g==}
+  ireko@0.2.4:
+    resolution: {integrity: sha512-QAhkXLlBz1bwil6Ou2b2BL6cNYoysmiggqrsScU7poMST9fdEYMHQLFu9FNTt0UquEUYycDD7h6Cdv8WHuwLfw==}
     engines: {node: '>=22.12'}
     peerDependencies:
       '@xyflow/react': ^12.0.0
@@ -7090,7 +7093,7 @@ snapshots:
 
   inline-style-parser@0.2.9: {}
 
-  ireko@0.2.11(@xyflow/react@12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  ireko@0.2.4(@xyflow/react@12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     optionalDependencies:
       '@xyflow/react': 12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
