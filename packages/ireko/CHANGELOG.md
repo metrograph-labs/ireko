@@ -12,6 +12,19 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.3.2
+
+### Patch Changes
+
+- a585e41: The entry `ireko/shapes` uses a Vex module for the strategy `tree`, and its layouts have the same bits as before.
+  
+  - The entry does not carry the hand code of the strategy `tree` or of the shapes. Its size limit does not change.
+  - The modules of the shapes and of the strategies are smaller. The shapes module now reads and gives plain arrays of bands.
+  - The shape of a node with more than 32 children takes less time, because the module sorts its bands with a merge.
+  - An error of the tree module is an offset that is not finite, so the engine uses the grid, as for the hand code.
+  
+  PATCH: the public API does not change.
+
 ## 0.3.1
 
 ### Patch Changes
