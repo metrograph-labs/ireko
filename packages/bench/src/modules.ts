@@ -16,8 +16,9 @@
  * distance of approximately 14 percent. It changes between them at any time, also in one process. More samples of one
  * process do not remove this noise, but more processes do.
  *
- * The case `tree-200-shapes` has the many timing: a longer warm-up and also more rounds. On some computers, one of 5
- * processes of its hand code is slow from the first sample to the last sample.
+ * The case `tree-200-shapes` has the many timing: a longer warm-up and also more rounds. On an AMD EPYC 9V45, approximately
+ * one of 3 processes of its hand code is slow from the first sample to the last sample. The cause is not known. With 30
+ * rounds, the noise of this case is still above the cap on that processor.
  *
  * @packageDocumentation
  */
