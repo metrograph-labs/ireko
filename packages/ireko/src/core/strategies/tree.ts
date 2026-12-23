@@ -11,27 +11,13 @@ import { at } from "../at.ts";
 import { mergeBands } from "../engine/shape.ts";
 import { defineStrategy, type Band, type MeasuredChild, type Strategy } from "../strategy.ts";
 import { DIRECTION } from "./side.ts";
+import { treeDeclaration, type TreeOptions } from "./tree-options.ts";
 
-/** The options of the strategy `tree`. */
-export interface TreeOptions {
-  /** The side of the node where the children go. */
-  readonly side: "bottom" | "top" | "left" | "right";
-  /** The distance between the node and its children. The value 0 means 1.5 times the gap. */
-  readonly distance: number;
-  /** The place of the node along the row of its children: over the middle, the first child or the last child. */
-  readonly align: "center" | "start" | "end";
-}
+export type { TreeOptions } from "./tree-options.ts";
 
 /** The strategy `tree`. */
 export const tree: Strategy<TreeOptions> = defineStrategy<TreeOptions>({
-  type: "tree",
-  description: "The tree strategy puts the children in one row and packs the subtrees by their shapes, so a small subtree fits under the edge of a large one.",
-  shapes: true,
-  options: {
-    side: { type: "enum", values: ["bottom", "top", "left", "right"], default: "bottom", description: "The side of the node where the children go." },
-    distance: { type: "number", default: 0, min: 0, description: "The distance between the node and its children. The value 0 means 1.5 times the gap." },
-    align: { type: "enum", values: ["center", "start", "end"], default: "center", description: "The place of the node along the row of its children: over the middle, the first child or the last child." },
-  },
+  ...treeDeclaration,
   arrange({ mode, self, children, options, gap }) {
     // The row goes along x for the sides bottom and top, and along y for the sides left and right.
     const across = options.side === "bottom" || options.side === "top";

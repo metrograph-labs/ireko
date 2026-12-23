@@ -7,7 +7,6 @@ const E = {};
 const Z = {};
 const N = {}, W = {};
 function F() { throw E; }
-function C(m) { throw new VexContractError(m); }
 function G(x) { return x === E ? F() : x; }
 function M1(f) {
   const m = new Map();
@@ -105,14 +104,8 @@ const s_max = (a, c, x) => (c === 0 ? x : Math.max(a, x));
 const r_one = (a, c) => (c === 0 ? F() : a);
 const s_add = (a, c, x) => a + x;
 export function gridOf(records, vars) {
-  if (!Array.isArray(records)) C("the records are not an array");
   const R = records;
   const n = R.length;
-  for (let i = 0; i < n; i++) {
-    const r = R[i];
-    if (typeof r !== "object" || r === null || typeof r["i"] !== "number" || typeof r["x"] !== "number" || typeof r["y"] !== "number" || typeof r["w"] !== "number" || typeof r["h"] !== "number") C(`the record ${i} does not keep the schema`);
-  }
-  if (typeof vars !== "object" || vars === null || typeof vars["columns"] !== "number" || typeof vars["justify"] !== "string" || typeof vars["align"] !== "string" || typeof vars["uniform"] !== "boolean" || typeof vars["side"] !== "string" || typeof vars["distance"] !== "number" || typeof vars["mode"] !== "string" || typeof vars["gap"] !== "number" || typeof vars["selfW"] !== "number" || typeof vars["selfH"] !== "number") C("the variables do not keep the schema");
   const v0 = vars["mode"];
   const v1 = vars["columns"];
   const v2 = vars["side"];

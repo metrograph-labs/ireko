@@ -93,12 +93,10 @@ export function measureOf(records, vars, parents) {
       const A5 = H[o];
       for (let q6 = 0; q6 < A5.length; q6++) {
         const j3 = A5[q6];
-        const t7 = true;
         const t8 = (l0 ? k_number(Math.min((l1), (k_number((R[j3]["ox"]) + (R[j3]["ex"]))))) : k_number((R[j3]["ox"]) + (R[j3]["ex"])));
-        const t9 = (l0 ? k_number((k_number(Math.max((k_number((l1) + (l2))), (k_number((k_number((R[j3]["ox"]) + (R[j3]["ex"]))) + (R[j3]["ew"])))))) - (k_number(Math.min((l1), (k_number((R[j3]["ox"]) + (R[j3]["ex"]))))))) : R[j3]["ew"]);
-        l0 = t7;
+        l2 = (l0 ? k_number((k_number(Math.max((k_number((l1) + (l2))), (k_number((k_number((R[j3]["ox"]) + (R[j3]["ex"]))) + (R[j3]["ew"])))))) - (k_number(Math.min((l1), (k_number((R[j3]["ox"]) + (R[j3]["ex"]))))))) : R[j3]["ew"]);
+        l0 = true;
         l1 = t8;
-        l2 = t9;
       }
       D[0][o] = l1;
     } catch {
@@ -111,12 +109,10 @@ export function measureOf(records, vars, parents) {
       const A15 = H[o];
       for (let q16 = 0; q16 < A15.length; q16++) {
         const j13 = A15[q16];
-        const t17 = true;
         const t18 = (l10 ? k_number(Math.min((l11), (k_number((R[j13]["oy"]) + (R[j13]["ey"]))))) : k_number((R[j13]["oy"]) + (R[j13]["ey"])));
-        const t19 = (l10 ? k_number((k_number(Math.max((k_number((l11) + (l12))), (k_number((k_number((R[j13]["oy"]) + (R[j13]["ey"]))) + (R[j13]["eh"])))))) - (k_number(Math.min((l11), (k_number((R[j13]["oy"]) + (R[j13]["ey"]))))))) : R[j13]["eh"]);
-        l10 = t17;
+        l12 = (l10 ? k_number((k_number(Math.max((k_number((l11) + (l12))), (k_number((k_number((R[j13]["oy"]) + (R[j13]["ey"]))) + (R[j13]["eh"])))))) - (k_number(Math.min((l11), (k_number((R[j13]["oy"]) + (R[j13]["ey"]))))))) : R[j13]["eh"]);
+        l10 = true;
         l11 = t18;
-        l12 = t19;
       }
       D[1][o] = l11;
     } catch {
@@ -129,12 +125,10 @@ export function measureOf(records, vars, parents) {
       const A25 = H[o];
       for (let q26 = 0; q26 < A25.length; q26++) {
         const j23 = A25[q26];
-        const t27 = true;
         const t28 = (l20 ? k_number(Math.min((l21), (k_number((R[j23]["ox"]) + (R[j23]["ex"]))))) : k_number((R[j23]["ox"]) + (R[j23]["ex"])));
-        const t29 = (l20 ? k_number((k_number(Math.max((k_number((l21) + (l22))), (k_number((k_number((R[j23]["ox"]) + (R[j23]["ex"]))) + (R[j23]["ew"])))))) - (k_number(Math.min((l21), (k_number((R[j23]["ox"]) + (R[j23]["ex"]))))))) : R[j23]["ew"]);
-        l20 = t27;
+        l22 = (l20 ? k_number((k_number(Math.max((k_number((l21) + (l22))), (k_number((k_number((R[j23]["ox"]) + (R[j23]["ex"]))) + (R[j23]["ew"])))))) - (k_number(Math.min((l21), (k_number((R[j23]["ox"]) + (R[j23]["ex"]))))))) : R[j23]["ew"]);
+        l20 = true;
         l21 = t28;
-        l22 = t29;
       }
       D[2][o] = l22;
     } catch {
@@ -147,12 +141,10 @@ export function measureOf(records, vars, parents) {
       const A35 = H[o];
       for (let q36 = 0; q36 < A35.length; q36++) {
         const j33 = A35[q36];
-        const t37 = true;
         const t38 = (l30 ? k_number(Math.min((l31), (k_number((R[j33]["oy"]) + (R[j33]["ey"]))))) : k_number((R[j33]["oy"]) + (R[j33]["ey"])));
-        const t39 = (l30 ? k_number((k_number(Math.max((k_number((l31) + (l32))), (k_number((k_number((R[j33]["oy"]) + (R[j33]["ey"]))) + (R[j33]["eh"])))))) - (k_number(Math.min((l31), (k_number((R[j33]["oy"]) + (R[j33]["ey"]))))))) : R[j33]["eh"]);
-        l30 = t37;
+        l32 = (l30 ? k_number((k_number(Math.max((k_number((l31) + (l32))), (k_number((k_number((R[j33]["oy"]) + (R[j33]["ey"]))) + (R[j33]["eh"])))))) - (k_number(Math.min((l31), (k_number((R[j33]["oy"]) + (R[j33]["ey"]))))))) : R[j33]["eh"]);
+        l30 = true;
         l31 = t38;
-        l32 = t39;
       }
       D[3][o] = l32;
     } catch {

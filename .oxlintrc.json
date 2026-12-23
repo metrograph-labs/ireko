@@ -38,6 +38,7 @@
   },
   "ignorePatterns": [
     "**/*.generated.js",
+    "**/*.generated.ts",
     "packages/cli/**",
     "scripts/release/**",
     "external/**",
