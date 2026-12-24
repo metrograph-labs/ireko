@@ -14,14 +14,14 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
   },
   "dependencies": {
-    "@mark1russell7/rigor-bench": "^0.3.1",
+    "@mark1russell7/rigor-bench": "^0.5.3",
     "@mark1russell7/rigor-generators": "^0.2.0",
     "@mark1russell7/rigor-statistics": "^0.2.12",
     "ireko": "workspace:*",
     "ireko-base": "npm:ireko@0.2.4"
   },
   "devDependencies": {
-    "@mark1russell7/cue": "^2.1.5",
+    "@mark1russell7/cue": "^6.0.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^7.0.2",
