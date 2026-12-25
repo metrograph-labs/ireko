@@ -148,7 +148,7 @@
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.1.5",
-    "@mark1russell7/highways": "^0.20.0",
+    "@mark1russell7/highways": "^0.23.4",
     "@mark1russell7/layout-contract": "^0.12.1",
     "@mark1russell7/text": "^0.0.51",
     "@stryker-mutator/core": "10.1.1",
