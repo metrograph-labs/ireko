@@ -284,8 +284,8 @@ importers:
         specifier: ^0.12.1
         version: 0.12.1(zod@4.6.7)
       '@mark1russell7/text':
-        specifier: ^0.0.45
-        version: 0.0.45
+        specifier: ^0.0.51
+        version: 0.0.51
       '@stryker-mutator/core':
         specifier: 10.1.1
         version: 10.1.1(@types/node@26.6.12)
@@ -378,8 +378,8 @@ importers:
         specifier: ^2.1.5
         version: 2.1.7
       '@mark1russell7/text':
-        specifier: ^0.0.45
-        version: 0.0.45
+        specifier: ^0.0.51
+        version: 0.0.51
       '@playwright/test':
         specifier: ^1.64.0
         version: 1.66.1
@@ -1604,8 +1604,8 @@ packages:
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.45':
-    resolution: {integrity: sha512-eZy54Y0bd4k9AhQtsj5qqL34Sshvbs0xR8H6enJg8/lqcIiEGQiMhdYBUSfnyB/kJ2GqdOeCN8T4fDB4586NAw==}
+  '@mark1russell7/text@0.0.51':
+    resolution: {integrity: sha512-++D+iVZhR4wkU7HT3na1UTWOXu67ClrngOQMOq1WIt914ZMqdYHb9JRye0W6bgKvM/qKCtT/fngf2+QdX8tq7A==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/typeset@0.8.2':
@@ -5624,7 +5624,7 @@ snapshots:
 
   '@mark1russell7/text@0.0.40': {}
 
-  '@mark1russell7/text@0.0.45': {}
+  '@mark1russell7/text@0.0.51': {}
 
   '@mark1russell7/typeset@0.8.2(zod@4.6.7)':
     dependencies:
