@@ -21,10 +21,17 @@ trustPolicyExclude:
   - "@mark1russell7/*"
   - "@procedures/*"
 
-# Security fixes for dependencies of Stryker (dev only) that its own ranges do not let in.
-# Remove each line when a Stryker release takes the fixed version by itself.
+# Security fixes for dependencies of Stryker (dev only) and svgo that their own ranges do not let in.
+# Remove each line when a release of its parent takes the fixed version by itself.
 overrides:
   # typed-rest-client 2.3.1 pins qs 6.15.1 (alerts 1, 2, 3, 9); 6.16.1 is the fixed MINOR.
   "typed-rest-client>qs": "^6.16.1"
   # @stryker-mutator/core 10.1.1 pins minimatch ~10.2.4 (alert 11); 11.0.1 is the fix. The nightly mutation job checks it.
   "@stryker-mutator/core>minimatch": "^11.0.12"
+  # svgo 4.1.0 is the last svgo, and astro uses it. It asks for css-select ^6 and css-what ^7. css-select 6 asks for
+  # domutils ^3. That domutils has GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
+  # GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp. That css-what has GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and
+  # GHSA-9j36-46c5-8qff. End: an svgo that accepts css-select 7 and css-what 8.1.
+  # Look again on 2027-01-24, or earlier when the end comes.
+  "svgo>css-select": "^7.0.0"
+  "svgo>css-what": "^8.1.0"
