@@ -5,6 +5,9 @@
  * pairs are (hand, vex) and the A/A pair (hand, hand). The arm `hand` is the code of the entry `ireko`, and the arm
  * `vex` is the code of the entry `ireko/shapes`. The two arms are the source of this commit.
  *
+ * The value of `--rounds` is for a case with the long timing. The other cases have more rounds: `repeats` of their timing is
+ * the factor. Their processes are short, and their noise is different from process to process.
+ *
  * It writes the records of each pair, the skips, the hashes, the facts of the computer and the report. The workflow
  * `bench-modules.yml` starts it in CI. Do not start a full bench on a shared computer.
  *
@@ -20,9 +23,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { freshRun } from "@mark1russell7/rigor-bench/fresh";
+import { type FreshRecord, type FreshRun, freshRun } from "@mark1russell7/rigor-bench/fresh";
 import { moduleMarkdown, moduleReport } from "./modules-report.ts";
-import { MODULE_CASES, type ModuleArm, moduleCaseOf } from "./modules.ts";
+import { MODULE_CASES, type ModuleArm, moduleCaseOf, roundGroups } from "./modules.ts";
 import { hashLines } from "./report.ts";
 
 /** The fewest rounds of a verdict: the interval of a median at the level 0.95 needs them. */
@@ -50,11 +53,17 @@ process.env["BENCH_HASHES"] = hashFile;
 
 const arm = path.join(path.dirname(fileURLToPath(import.meta.url)), "modules-arm.ts");
 const side = (id: ModuleArm): { id: ModuleArm; command: string[] } => ({ id, command: [process.execPath, arm, "--arm", id] });
-const { env, pairs, skipped } = await freshRun({ base: side("hand"), candidates: [side("vex")], cases, rounds, timeoutMs: TIMEOUT_MS, overLimit: "skip" });
+const runs: FreshRun[] = [];
+for (const group of roundGroups(cases, rounds)) runs.push(await freshRun({ base: side("hand"), candidates: [side("vex")], ...group, timeoutMs: TIMEOUT_MS, overLimit: "skip" }));
+const env = runs[0]?.env;
+/** This function gives the records of a pair in the order of the cases. */
+const recordsOf = (pair: string): FreshRecord[] => cases.flatMap((id) => runs.flatMap(({ pairs }) => pairs[pair] ?? []).filter((record) => record.case === id));
+const [vex, aa] = [recordsOf("vex"), recordsOf("hand~aa")];
+const skipped = runs.flatMap((run) => run.skipped);
 
-for (const [pair, records] of Object.entries(pairs)) fs.writeFileSync(path.join(out, `records-${pair}.jsonl`), records.map((record) => `${JSON.stringify(record)}\n`).join(""));
+for (const [pair, records] of [["vex", vex], ["hand~aa", aa]] as const) fs.writeFileSync(path.join(out, `records-${pair}.jsonl`), records.map((record) => `${JSON.stringify(record)}\n`).join(""));
 fs.writeFileSync(path.join(out, "env.json"), `${JSON.stringify(env, null, 2)}\n`);
-const result = moduleReport(pairs["vex"] ?? [], pairs["hand~aa"] ?? [], hashLines(fs.readFileSync(hashFile, "utf8")), cases);
+const result = moduleReport(vex, aa, hashLines(fs.readFileSync(hashFile, "utf8")), cases);
 fs.writeFileSync(path.join(out, "report.json"), `${JSON.stringify({ env, skipped, ...result }, null, 2)}\n`);
 const text = moduleMarkdown(result);
 fs.writeFileSync(path.join(out, "report.md"), text);

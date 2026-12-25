@@ -8,6 +8,18 @@
  *
  * The inputs have no random values, so each arm reads the same input.
  *
+ * A case with a call of approximately 0.2 ms or more has the long timing. V8 compiles by the count of calls, and a long call
+ * gives few calls in a short warm-up. The case `layout-1111` had 110 calls in 700 ms. Then V8 compiled its code again in the
+ * counted samples, and each process gave another time.
+ *
+ * A case with a short call has the short timing and more rounds. On some computers of CI, a core has two speeds with a
+ * distance of approximately 14 percent. It changes between them at any time, also in one process. More samples of one
+ * process do not remove this noise, but more processes do.
+ *
+ * The case `tree-200-shapes` has the many timing: a longer warm-up and also more rounds. On an AMD EPYC 9V45, approximately
+ * one of 3 processes of its hand code is slow from the first sample to the last sample. The cause is not known. With 30
+ * rounds, the noise of this case is still above the cap on that processor.
+ *
  * @packageDocumentation
  */
 
@@ -26,9 +38,27 @@ export interface ModuleCode {
   readonly layout: (input: LayoutInput) => Layout;
 }
 
+/** The warm-up and the counted samples of one process, and the rounds of the case. */
+export interface ModuleTiming {
+  /** The warm-up of a process, in milliseconds. V8 compiles the hot code in this time. */
+  readonly warmMs: number;
+  /** The counted samples of one process. */
+  readonly samples: number;
+  /** The factor of the rounds: the case has this number of rounds for each round of the bench. */
+  readonly repeats: number;
+}
+
+/** The timing of a case with a short call. */
+export const SHORT_TIMING: ModuleTiming = { warmMs: 300, samples: 25, repeats: 3 };
+/** The timing of a case with a long call whose time is different from process to process. */
+export const MANY_TIMING: ModuleTiming = { warmMs: 1500, samples: 25, repeats: 3 };
+/** The timing of a case with a call of approximately 0.2 ms or more. */
+export const LONG_TIMING: ModuleTiming = { warmMs: 3000, samples: 75, repeats: 1 };
+
 /** One case of the bench. */
 export interface ModuleCase {
   readonly id: string;
+  readonly timing: ModuleTiming;
   /** This function makes the input of the case and gives the function that the bench times. */
   readonly run: (code: ModuleCode) => () => unknown;
 }
@@ -59,8 +89,9 @@ function childOf(i: number, shaped: boolean): MeasuredChild {
   return shaped ? { ...child, extent: { x: -35 * ((i % 3) + 1), y: 0, width: box.width + 100, height: 170 }, shape: shapeOf(i) } : child;
 }
 
-const treeCase = (count: number, shaped: boolean): ModuleCase => ({
+const treeCase = (count: number, shaped: boolean, timing = SHORT_TIMING): ModuleCase => ({
   id: `tree-${String(count)}${shaped ? "-shapes" : ""}`,
+  timing,
   run: ({ tree }) => {
     const input: ArrangeInput<TreeOptions> = {
       id: "p",
@@ -75,8 +106,9 @@ const treeCase = (count: number, shaped: boolean): ModuleCase => ({
   },
 });
 
-const shapeCase = (count: number): ModuleCase => ({
+const shapeCase = (count: number, timing = SHORT_TIMING): ModuleCase => ({
   id: `shape-${String(count)}`,
+  timing,
   run: ({ shape }) => {
     const parts = range(count, (i): ShapePart => ({ shape: shapeOf(i), x: i * 90, y: 60 }));
     return () => shape({ width: 100, height: 40 }, parts);
@@ -90,6 +122,7 @@ function fullTree(depth: number, id = "n"): NodeSpec {
 
 const layoutCase = (depth: number): ModuleCase => ({
   id: `layout-${String((10 ** (depth + 1) - 1) / 9)}`,
+  timing: LONG_TIMING,
   run: ({ layout }) => {
     const input: LayoutInput = { root: fullTree(depth) };
     return () => layout(input);
@@ -101,12 +134,12 @@ export const MODULE_CASES: readonly ModuleCase[] = [
   treeCase(3, true),
   treeCase(12, false),
   treeCase(12, true),
-  treeCase(200, false),
-  treeCase(200, true),
-  treeCase(1000, false),
+  treeCase(200, false, LONG_TIMING),
+  treeCase(200, true, MANY_TIMING),
+  treeCase(1000, false, LONG_TIMING),
   shapeCase(3),
   shapeCase(12),
-  shapeCase(200),
+  shapeCase(200, LONG_TIMING),
   layoutCase(2),
   layoutCase(3),
 ];
@@ -116,4 +149,16 @@ export function moduleCaseOf(id: string): ModuleCase {
   const found = MODULE_CASES.find((entry) => entry.id === id);
   if (found === undefined) throw new RangeError(`There is no case ${id}. The cases are: ${MODULE_CASES.map((entry) => entry.id).join(", ")}.`);
   return found;
+}
+
+/** The cases of one count of rounds. */
+export interface RoundGroup {
+  readonly cases: readonly string[];
+  readonly rounds: number;
+}
+
+/** This function puts the cases `ids` in groups with the same count of rounds: `rounds` times the factor of each case. */
+export function roundGroups(ids: readonly string[], rounds: number): readonly RoundGroup[] {
+  const factors = [...new Set(ids.map((id) => moduleCaseOf(id).timing.repeats))];
+  return factors.map((factor) => ({ cases: ids.filter((id) => moduleCaseOf(id).timing.repeats === factor), rounds: rounds * factor }));
 }

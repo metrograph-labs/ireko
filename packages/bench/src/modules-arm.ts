@@ -1,7 +1,7 @@
 /**
  * One arm of the bench of the Vex modules in its own process: `node src/modules-arm.ts --arm <hand | vex> --case <id>`.
  * It makes the input of the case and times many calls with `timeArm` of `@mark1russell7/rigor-bench`. Then it prints one
- * JSON line. The line has the median time `ms` of a call, the hash of the result, the warm check and the memory peak.
+ * JSON line. The line has the median time `ms` of a call, the hash of the result, the samples, the warm check and the memory peak.
  *
  * With the variable `BENCH_HASHES`, the arm also adds a line `{ arm, case, hash }` to that file.
  *
@@ -15,12 +15,8 @@ import { canonicalHash } from "@mark1russell7/rigor-generators";
 import { codeOf } from "./modules-code.ts";
 import { MODULE_ARMS, type ModuleArm, moduleCaseOf } from "./modules.ts";
 
-/** The counted samples of one process. */
-const SAMPLES = 25;
 /** The least time of one sample, in milliseconds. */
 const SAMPLE_MS = 10;
-/** The warm-up of a process, in milliseconds. V8 compiles the hot code in this time. */
-const WARM_MS = 700;
 
 const args = process.argv.slice(2);
 const option = (key: string): string | undefined => {
@@ -34,9 +30,10 @@ if (!isArm(arm) || id === undefined) {
   console.error("Usage: node src/modules-arm.ts --arm <hand | vex> --case <id>");
   process.exit(2);
 }
-const run = moduleCaseOf(id).run(await codeOf(arm));
+const { run: runOf, timing: { warmMs, samples: count } } = moduleCaseOf(id);
+const run = runOf(await codeOf(arm));
 const hash = canonicalHash(run());
-const { ms, warm } = timeArm(run, { samples: SAMPLES, targetMs: SAMPLE_MS, warmMs: WARM_MS });
+const { ms, warm, samples } = timeArm(run, { warmMs, samples: count, targetMs: SAMPLE_MS });
 const file = process.env["BENCH_HASHES"];
 if (file !== undefined && file !== "") fs.appendFileSync(file, `${JSON.stringify({ arm, case: id, hash })}\n`);
-console.log(JSON.stringify({ ms, hash, warm, peakRss: peakRss() }));
+console.log(JSON.stringify({ ms, hash, warm, samples, peakRss: peakRss() }));
