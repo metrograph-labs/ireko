@@ -383,7 +383,7 @@ importers:
         specifier: ^0.0.51
         version: 0.0.51
       '@playwright/test':
-        specifier: ^1.64.0
+        specifier: 1.66.1
         version: 1.66.1
       '@types/node':
         specifier: ^26.6.11
