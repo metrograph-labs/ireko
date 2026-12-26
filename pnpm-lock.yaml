@@ -204,8 +204,8 @@ importers:
         specifier: ^0.70.1
         version: 0.70.1
       '@mark1russell7/cue':
-        specifier: ^2.1.5
-        version: 2.1.7
+        specifier: ^7.0.0
+        version: 7.0.0
       '@mark1russell7/ste-lint':
         specifier: ^0.12.0
         version: 0.12.1
@@ -259,8 +259,8 @@ importers:
         version: ireko@0.2.4(@xyflow/react@12.12.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@mark1russell7/cue':
-        specifier: ^2.1.5
-        version: 2.1.7
+        specifier: ^7.0.0
+        version: 7.0.0
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.12
@@ -277,8 +277,8 @@ importers:
   packages/ireko:
     devDependencies:
       '@mark1russell7/cue':
-        specifier: ^2.1.5
-        version: 2.1.7
+        specifier: ^7.0.0
+        version: 7.0.0
       '@mark1russell7/highways':
         specifier: ^0.23.4
         version: 0.23.4(zod@4.6.7)
@@ -377,8 +377,8 @@ importers:
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.66.1)
       '@mark1russell7/cue':
-        specifier: ^2.1.5
-        version: 2.1.7
+        specifier: ^7.0.0
+        version: 7.0.0
       '@mark1russell7/text':
         specifier: ^0.0.51
         version: 0.0.51
@@ -1529,8 +1529,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@2.1.7':
-    resolution: {integrity: sha512-DkiJOy9psB9Hw0q29zBk3tiyVG6ctBPl628+DCb6emBs0BUzBQ80Cg5rGQHNWV0D/wyswHCBQetF4ZAuiTJRLw==}
+  '@mark1russell7/cue@7.0.0':
+    resolution: {integrity: sha512-p2FkMMj4ca/SYSn3Hlu+o+G9U4JAbDdm2gxtktqXiqqky0xAzpvjw22Pqc3KGE/lNait5KkRBCmSbyf9kMUhxw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -5563,7 +5563,9 @@ snapshots:
       acorn: 8.19.2
       yaml: 2.9.1
 
-  '@mark1russell7/cue@2.1.7': {}
+  '@mark1russell7/cue@7.0.0':
+    dependencies:
+      '@mark1russell7/text': 0.0.51
 
   '@mark1russell7/files@0.0.13': {}
 
