@@ -46,7 +46,7 @@ jobs:
     needs: node
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@de98e2dd929b496b1feee16b4b6af58faf970670 # main
     with:
       # 22.12 is the floor of "engines". The job coverage uses the first version, and its action needs Node.js 22.18 or
       # later, so 24 comes first.
@@ -73,7 +73,7 @@ jobs:
     name: Site
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@de98e2dd929b496b1feee16b4b6af58faf970670 # main
 
   # To move the pin, change both lines and print the files again in one pull request. Then the size budgets read the change.
   bytes:
@@ -94,6 +94,6 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@de98e2dd929b496b1feee16b4b6af58faf970670 # main
         with:
           needs: ${{ toJSON(needs) }}
