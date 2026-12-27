@@ -46,11 +46,10 @@ jobs:
     needs: node
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@a55d71a690c38429fdaee0ec15e8863f1df45970 # main
     with:
-      # 22.12 is the floor of "engines". The job coverage uses the first version, and its action needs Node.js 22.18 or
-      # later, so 24 comes first.
-      node-versions: '["24", "22.12", "26"]'
+      # 22.12 is the floor of "engines"
+      node-versions: '["22.12", "24", "26"]'
       # The type check, Oxlint, the conventions, the tests, the build, the API report and the writing rules (ASD-STE100).
       # The build comes before check:api, because the API report reads the built declarations.
       scripts: typecheck lint check:conventions test build check:api lint:ste
@@ -62,6 +61,8 @@ jobs:
       # The tests with coverage, with the thresholds of vitest.config.ts, on each pull request. A failure fails the CI,
       # as pnpm test:coverage did in the old job check. The artifact coverage has the reports.
       coverage: true
+      # The action of the job coverage needs Node.js 22.18 or later, so the job uses the version of the release build
+      coverage-node-version: ${{ needs.node.outputs.version }}
       # The release check runs the build of release.yml. That file gives no input build, so the default build runs.
       release-build: ""
       release-node-version: ${{ needs.node.outputs.version }}
