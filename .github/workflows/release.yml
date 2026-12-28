@@ -70,7 +70,7 @@ jobs:
       after-pack: |
         pnpm size
         version="$(node -p 'require("./packages/ireko/package.json").version')"
-        node packages/ireko/scripts/smoke.mjs --tarball "$RELEASE_DIR/ireko-$version.tgz"
+        node packages/ireko/scripts/smoke.ts --tarball "$RELEASE_DIR/ireko-$version.tgz"
 
   # Changesets wait: open or update the pull request "Version the packages", and publish nothing. The
   # merge of that pull request removes the changesets, so the run of the merge publishes.

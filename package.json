@@ -51,14 +51,13 @@
       },
       "typed-scripts": {
         "ignore": [
-          "packages/ireko/scripts/smoke.mjs",
           "packages/ireko/src/core/engine/measure.generated.js",
           "packages/ireko/src/core/engine/place.generated.js",
           "packages/ireko/src/core/engine/shape.generated.js",
           "packages/ireko/src/core/strategies/grid.generated.js",
           "packages/ireko/src/core/strategies/radial.generated.js"
         ],
-        "reason": "Two kinds of JavaScript stay. The release workflow starts smoke.mjs, which only loads smoke.ts: the file goes when that workflow starts smoke.ts. `emitModule` of @mark1russell7/vex-compiler writes the 5 generated modules as JavaScript with a .d.ts file: they go when the compiler writes TypeScript or the rule skips generated output. The list only gets shorter, and a new JavaScript file fails."
+        "reason": "`emitModule` of @mark1russell7/vex-compiler writes the 5 generated modules as JavaScript with a .d.ts file: they go when the compiler writes TypeScript or the rule skips generated output. The list only gets shorter, and a new JavaScript file fails."
       }
     }
   },
