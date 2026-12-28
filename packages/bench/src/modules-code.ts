@@ -1,11 +1,12 @@
 /**
  * The code of each arm of the bench of the Vex modules. The strategy and the shape code of an arm are internal files of
- * `packages/ireko`, because the package has no entry for them. Each arm loads only its own files.
+ * `packages/ireko`, because the package has no entry for them. Each arm loads the files of its own cases.
+ * The two arms also load the engine of `ireko` for the cases of the shapes pass alone.
  *
  * @packageDocumentation
  */
 
-import type { LinkedShape, Strategy, TreeOptions } from "ireko";
+import { createEngine, type LinkedShape, type Strategy, type TreeOptions } from "ireko";
 import type { ModuleArm, ModuleCode } from "./modules.ts";
 
 const CORE = new URL("../../ireko/src/core/", import.meta.url);
@@ -18,13 +19,20 @@ async function exportOf(file: string, name: string): Promise<unknown> {
   return value;
 }
 
+/** This function makes the engine of `ireko` with the shapes pass `shape`. So only the shapes pass differs between two arms. */
+export function passCode(shape: LinkedShape): Pick<ModuleCode, "passLayout"> {
+  const engine = createEngine({ linkedShape: shape });
+  return { passLayout: (input) => engine.layout(input) };
+}
+
 /** This function loads the code of an arm. */
 export async function codeOf(arm: ModuleArm): Promise<ModuleCode> {
   const hand = arm === "hand";
-  const [tree, shape, entry] = await Promise.all([
+  const [tree, linkedShape, entry] = await Promise.all([
     hand ? exportOf("strategies/tree.ts", "tree") : exportOf("strategies/tree-vex.ts", "vexTree"),
     hand ? exportOf("engine/shape.ts", "handLinkedShape") : exportOf("engine/shape-vex.ts", "vexLinkedShape"),
     hand ? import("ireko") : import("ireko/shapes"),
   ]);
-  return { tree: tree as Strategy<TreeOptions>, shape: shape as LinkedShape, layout: entry.layout };
+  const shape = linkedShape as LinkedShape;
+  return { tree: tree as Strategy<TreeOptions>, shape, layout: entry.layout, ...passCode(shape) };
 }

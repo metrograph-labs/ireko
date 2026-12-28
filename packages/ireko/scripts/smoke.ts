@@ -5,8 +5,8 @@
 //   pnpm smoke --tarball <file>   test a tarball that `pnpm pack` made
 //   pnpm smoke --keep             keep the temporary folder, and print its path
 //
-// The script pnpm smoke uses tsx, because Node.js 22.12 cannot read TypeScript. The release workflow starts smoke.mjs,
-// which loads this file.
+// The script pnpm smoke uses tsx, because Node.js 22.12 cannot read TypeScript. The release workflow starts this file
+// directly, with the Node.js version of .nvmrc.
 //
 // The steps:
 //   1. The packed manifest: each entry point is in the tarball, with the README, the LICENSE and the CHANGELOG.
