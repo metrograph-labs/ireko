@@ -5,6 +5,8 @@
  * - `tree` cases: one arrangement of a row of children by the strategy `tree`.
  * - `shape` cases: the shape of one linked node from the shapes of its children.
  * - `layout` cases: the layout of a full tree with 10 children at each node, by the public functions of the two entries.
+ * - `pass` cases: the same layout, and only the shapes pass differs. The two arms have the strategy `tree` of ireko. The
+ *   decision on the shapes pass in `docs/REVIEW.md` reads these cases.
  *
  * The inputs have no random values, so each arm reads the same input.
  *
@@ -24,11 +26,28 @@ export interface ModuleCode {
   readonly tree: Strategy<TreeOptions>;
   readonly shape: LinkedShape;
   readonly layout: (input: LayoutInput) => Layout;
+  /** The layout of the engine of `ireko` with the shapes pass of the arm. The other passes are the same in the two arms. */
+  readonly passLayout: (input: LayoutInput) => Layout;
 }
+
+/** The warm-up and the counted samples of one process. */
+export interface ModuleTiming {
+  /** The warm-up of a process, in milliseconds. V8 compiles the hot code in this time. */
+  readonly warmMs: number;
+  /** The counted samples of one process. */
+  readonly samples: number;
+}
+
+/** The timing of a case with a short call. */
+export const SHORT_TIMING: ModuleTiming = { warmMs: 700, samples: 25 };
+/** The timing of a full layout. A long call gives few calls in a short warm-up, so V8 compiles its code again later. */
+export const LONG_TIMING: ModuleTiming = { warmMs: 2000, samples: 25 };
 
 /** One case of the bench. */
 export interface ModuleCase {
   readonly id: string;
+  /** The timing of the case. The default is `SHORT_TIMING`. */
+  readonly timing?: ModuleTiming;
   /** This function makes the input of the case and gives the function that the bench times. */
   readonly run: (code: ModuleCode) => () => unknown;
 }
@@ -96,7 +115,26 @@ const layoutCase = (depth: number): ModuleCase => ({
   },
 });
 
-/** The cases of the bench: small rows, long rows with and without shapes, shapes of a node, and full layouts. */
+/**
+ * This function gives a tree with a different count of children and a different box at each node. A node has 1 to 7
+ * children. The factors 13 and 5 give the counts, with no random value.
+ */
+function mixedTree(depth: number, index: number, id = "m"): NodeSpec {
+  const node = { id, size: boxOf(index) };
+  if (depth === 0) return node;
+  return { ...node, layout: "tree", children: range(1 + ((index * 13 + depth * 5) % 7), (i) => mixedTree(depth - 1, index * 3 + i, `${id}.${String(i)}`)) };
+}
+
+const passCase = (name: string, make: () => NodeSpec): ModuleCase => ({
+  id: `pass-${name}`,
+  timing: LONG_TIMING,
+  run: ({ passLayout }) => {
+    const input: LayoutInput = { root: make() };
+    return () => passLayout(input);
+  },
+});
+
+/** The cases of the bench: small rows, long rows with and without shapes, shapes of a node, full layouts, and the shapes pass alone. */
 export const MODULE_CASES: readonly ModuleCase[] = [
   treeCase(3, true),
   treeCase(12, false),
@@ -109,6 +147,10 @@ export const MODULE_CASES: readonly ModuleCase[] = [
   shapeCase(200),
   layoutCase(2),
   layoutCase(3),
+  passCase("111", () => fullTree(2)),
+  passCase("1111", () => fullTree(3)),
+  passCase("11111", () => fullTree(4)),
+  passCase("mixed", () => mixedTree(5, 1)),
 ];
 
 /** This function gives the case with the id `id`. An id that is not in `MODULE_CASES` is an error. */

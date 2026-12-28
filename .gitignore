@@ -18,6 +18,9 @@ _db/
 .ste/
 *.ste-dictionary.json
 
+# The temporary sources and builds of packages/ireko/scripts/shapes-size.ts
+.shapes-size-*/
+
 # Tokens / API keys
 *.token
 *sensitive*

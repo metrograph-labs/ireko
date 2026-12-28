@@ -1,7 +1,7 @@
 import { canonicalHash } from "@mark1russell7/rigor-generators";
 import { describe, expect, it } from "vitest";
-import { codeOf } from "./modules-code.ts";
-import { MODULE_CASES, moduleCaseOf } from "./modules.ts";
+import { codeOf, passCode } from "./modules-code.ts";
+import { LONG_TIMING, MODULE_CASES, moduleCaseOf } from "./modules.ts";
 
 describe("the cases of the bench of the Vex modules", () => {
   it("have one name each, and an unknown name is an error", () => {
@@ -19,6 +19,30 @@ describe("the cases of the bench of the Vex modules", () => {
     expect(hand.layout).not.toBe(vex.layout);
     const hashes = (code: typeof hand): string[] => MODULE_CASES.map((entry) => `${entry.id} ${canonicalHash(entry.run(code)())}`);
     expect(hashes(vex)).toEqual(hashes(hand));
+  });
+
+  it("have the shapes pass alone: the arms share the other passes, and the result is the result of the full entry", async () => {
+    const pass = MODULE_CASES.filter((entry) => entry.id.startsWith("pass-"));
+    expect(pass.map((entry) => entry.id)).toEqual(["pass-111", "pass-1111", "pass-11111", "pass-mixed"]);
+    // A full layout has a long warm-up: V8 compiles its code again after the short one.
+    for (const entry of pass) expect(entry.timing).toBe(LONG_TIMING);
+    const vex = await codeOf("vex");
+    const hash = (id: string): string => canonicalHash(moduleCaseOf(id).run(vex)());
+    expect(hash("pass-1111")).toBe(hash("layout-1111"));
+    expect(hash("pass-mixed")).not.toBe(hash("pass-1111"));
+  });
+
+  it("time the shapes pass of the arm, not one code in the two arms", async () => {
+    let calls = 0;
+    const { shape } = await codeOf("vex");
+    const spy: typeof shape = (own, parts) => {
+      calls += 1;
+      return shape(own, parts);
+    };
+    const { passLayout } = passCode(spy);
+    moduleCaseOf("pass-111").run({ ...(await codeOf("vex")), passLayout })();
+    // The strategy of the root reads the shapes of its 10 children. A box with no children needs no pass.
+    expect(calls).toBe(10);
   });
 
   it("give the same result at each call, so one hash stands for the timed calls", async () => {
