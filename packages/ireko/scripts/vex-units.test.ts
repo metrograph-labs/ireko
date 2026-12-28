@@ -9,7 +9,10 @@ const at = (code: UnitCode): string[] => {
   return UNIT_NAMES.filter((unit) => codes[unit] === code);
 };
 
-describe("the units of the engine on modules", () => {
+// A mutation run (IREKO_FAST=1) copies only this package, so the notes of the repository are not there.
+const MUTATION = process.env["IREKO_FAST"] === "1";
+
+describe.skipIf(MUTATION)("the units of the engine on modules", () => {
   it("keeps the 4 units of the entry ireko and the 2 units of the entry ireko/shapes on their modules", () => {
     expect(UNIT_NAMES).toHaveLength(17);
     expect(at("ireko")).toEqual(["measure", "place", "grid", "radial"]);

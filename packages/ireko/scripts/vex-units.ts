@@ -8,7 +8,6 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 
 /** The units of the engine, with the file of each one. */
 export const UNITS = {
@@ -68,7 +67,7 @@ export function readUnits(): Readonly<Record<Unit, UnitCode>> {
   return unitCodes(importsOf(resolve(SOURCE, "index.ts")), importsOf(resolve(SOURCE, "shapes/index.ts")));
 }
 
-if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.main) {
   const codes = readUnits();
   for (const unit of UNIT_NAMES) console.log(`${unit.padEnd(11)} ${codes[unit].padEnd(13)} ${UNITS[unit]}`);
   console.log(`${String(UNIT_NAMES.filter((unit) => codes[unit] === "ireko").length)} of ${String(UNIT_NAMES.length)} units of the entry ireko are on a module.`);

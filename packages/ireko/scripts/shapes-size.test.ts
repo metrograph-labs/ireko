@@ -4,6 +4,7 @@
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { afterAll, describe, expect, it } from "vitest";
 import { layout } from "../src/index.ts";
 import { exampleTrees, fullTrees, randomTrees } from "../src/test/shape-trees.ts";
@@ -12,7 +13,10 @@ import { changed, limitOf, shapesSize, SWITCH, writeSource } from "./shapes-size
 const folder = mkdtempSync(resolve(import.meta.dirname, "../.shapes-size-"));
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
-describe("the shapes module in the entry ireko", () => {
+// A mutation run (IREKO_FAST=1) puts all mutants of a file in its source, so the size and the bits are not those of the package.
+const MUTATION = process.env["IREKO_FAST"] === "1";
+
+describe.skipIf(MUTATION)("the shapes module in the entry ireko", () => {
   it("does not fit in the size budget, so the entry keeps the hand code", async () => {
     const { hand, module, growth, limit, room } = await shapesSize();
     expect(hand).toBeLessThanOrEqual(limit);
@@ -25,7 +29,9 @@ describe("the shapes module in the entry ireko", () => {
     writeSource(folder, SWITCH);
     const other = (await import(join(folder, "index.ts"))) as { readonly layout: typeof layout };
     expect(other.layout).not.toBe(layout);
-    for (const { name, input, options } of [...exampleTrees(), ...fullTrees(false), ...randomTrees(300)]) expect(other.layout(input, options), name).toStrictEqual(layout(input, options));
+    const trees = [...exampleTrees(), ...fullTrees(false), ...randomTrees(300)];
+    // The names of the trees with a difference. `isDeepStrictEqual` compares numbers with `Object.is`.
+    expect(trees.filter(({ input, options }) => !isDeepStrictEqual(other.layout(input, options), layout(input, options))).map(({ name }) => name)).toEqual([]);
   });
 
   it("stops when a file does not have the text of a change one time", () => {

@@ -10,7 +10,6 @@
  */
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { build } from "tsdown";
 import config from "../tsdown.config.ts";
 
@@ -118,4 +117,4 @@ export async function shapesSize(limits: string = readFileSync(resolve(import.me
   }
 }
 
-if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) console.log(JSON.stringify(await shapesSize()));
+if (import.meta.main) console.log(JSON.stringify(await shapesSize()));
