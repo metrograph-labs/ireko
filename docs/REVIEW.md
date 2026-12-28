@@ -730,7 +730,7 @@ The research ranks these actions by effect:
 | D7 | The text language | Yes, in P2. It is the surface that makes the "builder language" visible. |
 | D8 | The old code | Remove it after parity. Git keeps it. No compatibility layer, because there are no users. |
 | D9 | The first publish | The owner publishes 0.1.0 by hand with two-factor authentication. CI publishes 0.1.1 within 48 hours (§10.2). |
-| D10 | The shapes pass of the entry `ireko`: the hand code, or the module that the Vex compiler prints | Keep the hand code. The module gives the same bits, but it does not fit in the size budget: it adds 1,059 B, and the room is 201 B. The entry `ireko/shapes` keeps the module. The numbers are in §16.3. The test `packages/ireko/scripts/shapes-size.test.ts` fails when the module fits. Then read this decision again. |
+| D10 | The shapes pass of the entry `ireko`: the hand code, or the module that the Vex compiler prints | Keep the hand code. The module gives the same bits, and a full layout is not slower. But the module does not fit in the size budget: it adds 1,059 B, and the room is 201 B. The entry `ireko/shapes` keeps the module. The numbers are in §16.3. The test `packages/ireko/scripts/shapes-size.test.ts` fails when the module fits. Then read this decision again. |
 
 ---
 
@@ -806,7 +806,16 @@ The research ranks these actions by effect:
 |---|---|---|
 | Are the bits equal? | `shape-vex.test.ts` compares more than 1000 linked nodes with `Object.is`. `shapes-size.test.ts` compares more than 300 full layouts. | Yes |
 | Does the module fit in the size budget? | `{ layout }` has 20,099 B with the hand code, and 21,158 B with the module. The growth is 1,059 B, and the limit of 20.3 kB leaves 201 B. The newer print in `notes/` has a growth of 879 B. | No |
-| Is a layout at most 1.1 times the hand code? | The cases `pass-*` of `bench-modules.yml`. | Not read at this time |
+| Is a layout at most 1.1 times the hand code? | The four cases `pass-*` in the table below. Each bound is less than 1.1. Two cases have an outcome, and two have too much noise for one. | Yes in two cases, no outcome in two |
+
+The time of a full layout where only the shapes pass differs, module / hand code. Each case has 10 rounds of fresh processes on GitHub Actions (AMD EPYC 7763, `actions/runs/52325745482`). The bound is the high end of the interval with the noise of the A/A pair:
+
+| Case | Nodes | Ratio | Interval | Bound | Outcome |
+|---|---|---|---|---|---|
+| `pass-111` | 111 | 0.943 | 0.937 to 0.956 | 0.969 | In the limit |
+| `pass-1111` | 1111 | 0.921 | 0.861 to 0.933 | 1.054 | Too much noise |
+| `pass-11111` | 11111 | 0.914 | 0.897 to 0.944 | 0.969 | In the limit |
+| `pass-mixed` | 923 | 0.818 | 0.743 to 0.922 | 1.054 | Too much noise |
 
 - Coverage of `src/core` and `src/svg`: 99.7 % of the statements, 99.1 % of the branches, 100 % of the functions and lines.
 - The property tests found three defects of the new core before the first commit. The test of the audit found one defect of the test itself.
