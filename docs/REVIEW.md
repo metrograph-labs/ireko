@@ -594,7 +594,7 @@ The properties run at the end of the pipeline and also between its phases, the s
 | `release.yml` | a change of the version on `main`, or by hand | The standard release of the template: CI again, build and pack, smoke test of the tarball, publish with provenance from a job with no checkout, then the tag and the GitHub release. |
 | `nightly.yml` | each night | Mutation tests and benchmarks |
 | `bench-relax.yml` | a change of the relaxation or of `packages/bench`, or by hand | The bench of `relaxForces` against ireko 0.2.4: each arm in a fresh process, with the raw records as an artifact. It fails when the default gives a different position. |
-| `bench-modules.yml` | a change of the Vex modules of `ireko/shapes` or of their bench, or by hand | The bench of the Vex modules against the hand code: each arm in a fresh process, with an A/A pair. It fails when a result differs, or when a case takes more than 1.1 times the time of the hand code. |
+| `bench-modules.yml` | a change of the Vex modules of `ireko/shapes` or of their bench, or by hand | The bench of the Vex modules against the hand code, for one step, a full layout, and the shapes pass alone in a full layout. It starts each arm in a fresh process, with an A/A pair. It fails when a result differs, or when a case takes more than 1.1 times the time of the hand code. |
 
 Each workflow starts with `permissions: {}` and gives each job only what it needs. Each action is pinned to a commit SHA, with the version in a comment. Renovate keeps the pins current.
 
@@ -730,6 +730,7 @@ The research ranks these actions by effect:
 | D7 | The text language | Yes, in P2. It is the surface that makes the "builder language" visible. |
 | D8 | The old code | Remove it after parity. Git keeps it. No compatibility layer, because there are no users. |
 | D9 | The first publish | The owner publishes 0.1.0 by hand with two-factor authentication. CI publishes 0.1.1 within 48 hours (§10.2). |
+| D10 | The shapes pass of the entry `ireko`: the hand code, or the module that the Vex compiler prints | Keep the hand code. The module gives the same bits, but it does not fit in the size budget: it adds 1,059 B, and the room is 201 B. The entry `ireko/shapes` keeps the module. The numbers are in §16.3. The test `packages/ireko/scripts/shapes-size.test.ts` fails when the module fits. Then read this decision again. |
 
 ---
 
@@ -798,6 +799,14 @@ The research ranks these actions by effect:
 | 1111 nodes, mixed | 896 ms | 8.6 ms |
 | 11111 nodes, grid | 8.1 s | 58 ms |
 | 11111 nodes, mixed | 9.1 s | 48 ms |
+
+- The shapes pass on the Vex module, against the hand code (2026-12-28, decision D10). The switch needs a yes in each row:
+
+| Question | Read | Answer |
+|---|---|---|
+| Are the bits equal? | `shape-vex.test.ts` compares more than 1000 linked nodes with `Object.is`. `shapes-size.test.ts` compares more than 300 full layouts. | Yes |
+| Does the module fit in the size budget? | `{ layout }` has 20,099 B with the hand code, and 21,158 B with the module. The growth is 1,059 B, and the limit of 20.3 kB leaves 201 B. The newer print in `notes/` has a growth of 879 B. | No |
+| Is a layout at most 1.1 times the hand code? | The cases `pass-*` of `bench-modules.yml`. | Not read at this time |
 
 - Coverage of `src/core` and `src/svg`: 99.7 % of the statements, 99.1 % of the branches, 100 % of the functions and lines.
 - The property tests found three defects of the new core before the first commit. The test of the audit found one defect of the test itself.
