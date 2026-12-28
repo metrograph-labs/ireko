@@ -12,8 +12,16 @@ const text = (file: string): string => readFileSync(join(root, file), "utf8");
 /** The launcher of `smoke.ts`. It stays in git only while the release workflow starts it. */
 const LAUNCHER = "packages/ireko/scripts/smoke.mjs";
 
-/** The script files that the commands of the release workflow start with Node.js. */
-const started = [...text(".github/workflows/release.yml").matchAll(/^ +node (?:--[\w-]+ )*([\w./-]+\.[cm]?[jt]s)\b/gmu)].map(([, file = ""]) => file);
+/** The change that removes the launcher. A workflow file has its own review, so the change waits here. */
+const PATCH = "notes/typed-smoke-check.workflow.patch";
+
+/** This function gives the script files that a workflow text starts with Node.js, at any place of a command. A comment starts nothing. */
+const startedIn = (workflow: string): string[] =>
+  workflow
+    .split("\n")
+    .filter((line) => !/^\s*#/u.test(line))
+    .flatMap((line) => [...line.matchAll(/\bnode (?:--[\w=./-]+ )*([\w./-]+\.[cm]?[jt]s)\b/gu)].map(([, file = ""]) => file));
+const started = startedIn(text(".github/workflows/release.yml"));
 
 const manifest = JSON.parse(text("package.json")) as {
   readonly conventions: { readonly rules: { readonly "typed-scripts": { readonly ignore: readonly string[]; readonly reason: string } } };
@@ -24,6 +32,16 @@ describe("the release workflow", () => {
   it("starts the smoke test of the tarball, and each script that it starts is in the repository", () => {
     expect(started.some((file) => /^packages\/ireko\/scripts\/smoke\.(?:ts|mjs)$/u.test(file))).toBe(true);
     expect(started.filter((file) => !existsSync(join(root, file)))).toEqual([]);
+  });
+
+  it("is read at each place of a command, and not in a comment", () => {
+    expect(startedIn("  - run: node a.mjs\n    pnpm size && node --test b/c.ts --x\n  x=\"$(node ./d.js)\"\n  # node e.mjs\n  node -p 'require(\"./f.json\").version'")).toEqual(["a.mjs", "b/c.ts", "./d.js"]);
+  });
+
+  it("has a waiting change that starts the TypeScript file, while it starts the launcher", () => {
+    if (!started.includes(LAUNCHER)) return;
+    const added = text(PATCH).split("\n").filter((line) => line.startsWith("+")).map((line) => line.slice(1)).join("\n");
+    expect(startedIn(added)).toEqual(["packages/ireko/scripts/smoke.ts"]);
   });
 });
 
