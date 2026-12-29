@@ -1,0 +1,58 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 883cea4..c4f299d 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -2,6 +2,7 @@
+ #   node    the Node.js version of .nvmrc, for the release check of the job ci
+ #   ci      the shared CI of the template (reusable-ci.yml, its CI.md): the scripts on each supported Node.js version,
+ #           the size budgets and the smoke test of the package, and the release check on a pull request
++#   floor   the type check, the build, the tests and the smoke test on the oldest Node.js version of "engines", with no site
+ #   site    the shared site check of the template: the build of the site, the share cards, the browser tests and the pages
+ #   bytes   each committed module of Vex equals the print of the pinned commit of vex
+ #   ci-ok   the one check that a pull request must pass
+@@ -48,8 +49,8 @@ jobs:
+       contents: read
+     uses: mark1russell7/template/.github/workflows/reusable-ci.yml@d36f86a31d405049591addf92d7fdc0384cfbaaf # main
+     with:
+-      # 22.12 is the floor of "engines"
+-      node-versions: '["22.12", "24", "26"]'
++      # 22.23.4 is the oldest Node.js version that Astro starts on. The job floor tests 22.12, the floor of "engines".
++      node-versions: '["22.23.4", "24", "26"]'
+       # The type check, Oxlint, the conventions, the tests, the build, the API report and the writing rules (ASD-STE100).
+       # The build comes before check:api, because the API report reads the built declarations.
+       scripts: typecheck lint check:conventions test build check:api lint:ste
+@@ -67,6 +68,25 @@ jobs:
+       release-build: ""
+       release-node-version: ${{ needs.node.outputs.version }}
+ 
++  # The package ireko supports Node.js 22.12, the floor of its "engines". The site is a private package, and its Astro
++  # starts on 22.23.4 or later. So this job tests each package but the site.
++  floor:
++    name: Node.js floor
++    permissions:
++      contents: read
++    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@d36f86a31d405049591addf92d7fdc0384cfbaaf # main
++    with:
++      node-versions: '["22.12"]'
++      scripts: build
++      run: |
++        pnpm -r --filter '!@ireko/site' run typecheck
++        pnpm -r --filter '!@ireko/site' run test
++        pnpm --filter ireko smoke
++      # The job ci has these checks
++      changesets: false
++      release-check: false
++      coverage-on-main: false
++
+   # The same build as the deploy of pages.yml, from .github/site.json: the site, one share card for each page, the smoke
+   # tests, the head of each page, axe in both themes and the budgets (packages/site/e2e). Then the site check opens the
+   # pages at phone and desktop widths. The type check of the site is in the job ci. The job deploys nothing.
+@@ -90,7 +110,7 @@ jobs:
+   ci-ok:
+     name: CI OK
+     if: ${{ !cancelled() }}
+-    needs: [ci, site, bytes]
++    needs: [ci, floor, site, bytes]
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
+     permissions: {}
