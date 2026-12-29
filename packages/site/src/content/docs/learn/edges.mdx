@@ -82,14 +82,14 @@ An edge to a node that is not in the tree gives the finding [`UNKNOWN_EDGE_END`]
 
 ## Routers
 
-The router draws each edge after the engine places all boxes. The option `router` selects the router for the layout.
+The router draws each edge after the engine places all boxes. The option `router` selects the router for the layout. The code of the three routers is in [`@mark1russell7/highways`](https://www.npmjs.com/package/@mark1russell7/highways), and ireko has no routing code of its own.
 
 <Morph client:visible title="The router" height="18rem" states={routers} />
 
 | Router | Route |
 | --- | --- |
 | `straight` (default) | One segment between the borders of the boxes, on the line between their centers. |
-| `avoid` | Horizontal and vertical segments that go around the other boxes, with few bends. It searches a grid for each edge, so it is slower. When no route exists, it gives the orthogonal route. |
+| `avoid` | Horizontal and vertical segments that go around the other boxes, with few bends. It searches a grid for each edge, so it is slower. When no route exists, it gives the orthogonal route. When two routes have the same length and the same bends, it always takes the same one. |
 | `orthogonal` | Horizontal and vertical segments. The edge leaves the side of the source that faces the target, and turns at the middle of the gap. When the boxes overlap on that axis, the router draws a straight edge. A tree edge goes in the direction of the strategy of its parent: down for children below the parent. |
 
 An edge between a container and a node inside it goes from center to center, because the two boxes have no clear border between them.
@@ -137,7 +137,7 @@ const through = result.issues.filter((issue) => issue.code === "EDGE_THROUGH_BOX
 
 For routes with horizontal and vertical lines in the containers, give `cornersRouter` the options `inner: "gutter"` and `outside: "clamp"`. These routes go around the boxes, as the routes of `avoid` do. In a layout with no edge between two containers, the routes outside the containers can have diagonal lines.
 
-ireko has no dependency on highways. A graph router is an object with a `route` function and an optional `name`:
+The entry `ireko` contains only the three small routers of highways. For `cornersRouter`, add highways to your own project. A graph router is an object with a `route` function and an optional `name`:
 
 ```ts
 interface GraphRouter {

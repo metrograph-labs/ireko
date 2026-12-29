@@ -13,9 +13,9 @@ for each unit, and the module of that program in the entry `ireko`. Four units a
 | `shape` | `ireko/shapes` | A smaller module. The decision D10 of `docs/REVIEW.md` keeps the hand code in `ireko`. |
 | `tree` | `ireko/shapes` | A smaller module, after `shape`. The two modules together are larger than `shape` alone. |
 | `layers` | `hand` | A smaller module. The program is in Vex. |
-| `straight` | `hand` | A smaller module. The program is in Vex. |
-| `orthogonal` | `hand` | A smaller module. The program is in Vex. |
-| `avoid` | `hand` | A smaller module. The program is in Vex. |
+| `straight` | `hand` | A smaller module. The program is in Vex. The hand code is in `@mark1russell7/highways` since 2026-12-29, so the module goes there. |
+| `orthogonal` | `hand` | A smaller module. The program is in Vex. The hand code is in `@mark1russell7/highways` since 2026-12-29, so the module goes there. |
+| `avoid` | `hand` | A smaller module. The program is in Vex. The hand code is in `@mark1russell7/highways` since 2026-12-29, so the module goes there. |
 | `audit` | `hand` | One program for the pass. Vex has three parts: `overlap`, `bounds` and `between`. |
 | `route` | `hand` | One program for the pass. Vex has three parts: `direction`, `label` and `obstacles`. |
 | `text` | `hand` | A program in Vex. Need 1 below. |
