@@ -47,7 +47,9 @@ jobs:
     needs: node
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@d36f86a31d405049591addf92d7fdc0384cfbaaf # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+    secrets:
+      CONVENTIONS_PRIVATE_NAMES: ${{ secrets.CONVENTIONS_PRIVATE_NAMES }}
     with:
       # 22.23.4 is the oldest Node.js version that Astro starts on. The job floor tests 22.12, the floor of "engines".
       node-versions: '["22.23.4", "24", "26"]'
@@ -74,7 +76,9 @@ jobs:
     name: Node.js floor
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@d36f86a31d405049591addf92d7fdc0384cfbaaf # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+    secrets:
+      CONVENTIONS_PRIVATE_NAMES: ${{ secrets.CONVENTIONS_PRIVATE_NAMES }}
     with:
       node-versions: '["22.12"]'
       scripts: build
@@ -94,7 +98,7 @@ jobs:
     name: Site
     permissions:
       contents: read
-    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@d36f86a31d405049591addf92d7fdc0384cfbaaf # main
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@39524e6593c93fe07035ed2f18caebf990a02a5d # main
 
   # To move the pin, change both lines and print the files again in one pull request. Then the size budgets read the change.
   bytes:
@@ -115,6 +119,6 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@d36f86a31d405049591addf92d7fdc0384cfbaaf # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@39524e6593c93fe07035ed2f18caebf990a02a5d # main
         with:
           needs: ${{ toJSON(needs) }}
