@@ -1,6 +1,6 @@
 import type { PairedTime } from "@mark1russell7/rigor-bench";
 import { describe, expect, it } from "vitest";
-import { MODULE_LIMIT, MODULE_NOISE_CAP, moduleLine, moduleMarkdown, moduleOutcome, type ModuleReport, moduleReport } from "./modules-report.ts";
+import { CASE_LIMITS, limitOf, MODULE_LIMIT, MODULE_NOISE_CAP, moduleLine, moduleMarkdown, moduleOutcome, type ModuleReport, moduleReport } from "./modules-report.ts";
 import type { HashLine } from "./report.ts";
 
 const ROUNDS = 10;
@@ -36,7 +36,7 @@ describe("the report of the bench of the Vex modules", () => {
   });
 
   it("blocks when one case is slower than the limit", () => {
-    const vex = [...records("tree-12", 1), ...records("shape-200", MODULE_LIMIT + 0.6)];
+    const vex = [...records("tree-12", 1), ...records("shape-200", limitOf("shape-200") + 0.6)];
     const aa = [...records("tree-12", 1), ...records("shape-200", 1)];
     const { gate } = moduleReport(vex, aa, [...hashes("tree-12"), ...hashes("shape-200")], ["tree-12", "shape-200"]);
     expect(gate.outcome).toBe("block");
@@ -57,13 +57,25 @@ describe("the report of the bench of the Vex modules", () => {
     expect(moduleMarkdown(noisy)).toMatch(/\| no verdict: the A\/A spread is 0\.\d{3} \|/);
     expect(moduleMarkdown(noisy)).toContain("- The gate of the time: **no verdict**.");
     // The A/A rounds are quiet, but the interval of the case holds the limit.
-    const near = moduleReport(records("shape-200", MODULE_LIMIT - 0.01, 0.01), records("shape-200", 1), hashes("shape-200"), ["shape-200"]);
+    const near = moduleReport(records("shape-200", limitOf("shape-200") - 0.01, 0.01), records("shape-200", 1), hashes("shape-200"), ["shape-200"]);
     expect(moduleOutcome(near)).toBe("no verdict");
     expect(moduleMarkdown(near)).toContain("| no verdict: the limit is in the interval |");
   });
 
+  it("gives a case with a known loss its own limit, and no other case takes it", () => {
+    for (const [id, limit] of Object.entries(CASE_LIMITS)) {
+      const at = (name: string, ratio: number): string => moduleOutcome(moduleReport(records(name, ratio), records(name, 1), hashes(name), [name]));
+      expect(limit).toBeGreaterThan(MODULE_LIMIT);
+      expect(at(id, limit - 0.03)).toBe("pass");
+      expect(at(id, limit + 0.03)).toBe("fail");
+      expect(at("tree-12", limit)).toBe("fail");
+    }
+    // A name of the prototype of an object has no limit of its own.
+    expect(limitOf("constructor")).toBe(MODULE_LIMIT);
+  });
+
   it("fails for a slow case, also when another case has too much noise", () => {
-    const vex = [...records("pass-1111", 0.95), ...records("shape-200", MODULE_LIMIT + 0.1)];
+    const vex = [...records("pass-1111", 0.95), ...records("shape-200", limitOf("shape-200") + 0.1)];
     const aa = [...records("pass-1111", 1, 0.2), ...records("shape-200", 1)];
     const slow = moduleReport(vex, aa, [...hashes("pass-1111"), ...hashes("shape-200")], ["pass-1111", "shape-200"]);
     expect(moduleOutcome(slow)).toBe("fail");
@@ -71,14 +83,14 @@ describe("the report of the bench of the Vex modules", () => {
   });
 
   it("fails for a median above the limit when the A/A rounds are quiet, also when the interval holds the limit", () => {
-    const over = moduleReport(records("shape-200", MODULE_LIMIT + 0.01, 0.01), records("shape-200", 1), hashes("shape-200"), ["shape-200"]);
+    const over = moduleReport(records("shape-200", limitOf("shape-200") + 0.01, 0.01), records("shape-200", 1), hashes("shape-200"), ["shape-200"]);
     expect(over.rows[0]?.outcome).toBe("cannot decide");
     expect(moduleOutcome(over)).toBe("fail");
     expect(moduleLine(over)).toMatchObject({ level: "error" });
     expect(moduleMarkdown(over)).toContain("| too slow: the median is above the limit |");
     expect(moduleMarkdown(over)).toContain("- The gate of the time: **fail**.");
     // With noisy A/A rounds, the same median tells nothing.
-    const noisy = moduleReport(records("shape-200", MODULE_LIMIT + 0.01, 0.01), records("shape-200", 1, 0.2), hashes("shape-200"), ["shape-200"]);
+    const noisy = moduleReport(records("shape-200", limitOf("shape-200") + 0.01, 0.01), records("shape-200", 1, 0.2), hashes("shape-200"), ["shape-200"]);
     expect(moduleOutcome(noisy)).toBe("no verdict");
   });
 
