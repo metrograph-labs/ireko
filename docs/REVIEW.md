@@ -333,7 +333,7 @@ A layout with errors still gives all the nodes that it can place. The option `st
 
 | Subpath | Content | Dependency |
 |---|---|---|
-| `ireko` | The engine, the built-in strategies and routers, the builder | none |
+| `ireko` | The engine, the built-in strategies and routers, the builder | `@mark1russell7/highways`, for the routers (since 2026-12-29) |
 | `ireko/svg` | `toSVG(layout, theme)`: an SVG string. It escapes the text. It operates in Node. | none |
 | `ireko/dom` | `mountDom(element)`: draws a layout with elements, and animates from one layout to the next | none |
 | `ireko/canvas` | `mountCanvas(element)`: the same interface, on a canvas, with hit tests | none |

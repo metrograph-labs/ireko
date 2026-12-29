@@ -89,7 +89,7 @@ The router draws each edge after the engine places all boxes. The option `router
 | Router | Route |
 | --- | --- |
 | `straight` (default) | One segment between the borders of the boxes, on the line between their centers. |
-| `avoid` | Horizontal and vertical segments that go around the other boxes, with few bends. It searches a grid for each edge, so it is slower. When no route exists, it gives the orthogonal route. When two routes have the same length and the same bends, it always takes the same one. |
+| `avoid` | Horizontal and vertical segments that go around the other boxes, with few bends. It searches a grid for each edge, so it is slower. When no route exists, it gives the orthogonal route. |
 | `orthogonal` | Horizontal and vertical segments. The edge leaves the side of the source that faces the target, and turns at the middle of the gap. When the boxes overlap on that axis, the router draws a straight edge. A tree edge goes in the direction of the strategy of its parent: down for children below the parent. |
 
 An edge between a container and a node inside it goes from center to center, because the two boxes have no clear border between them.
