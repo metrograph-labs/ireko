@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -36,7 +39,7 @@
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@mark1russell7/rigor-generators": "^0.2.10",
     "@xyflow/react": "^12.12.1",
-    "astro": "^7.3.8",
+    "astro": "^7.4.7",
     "ireko": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
