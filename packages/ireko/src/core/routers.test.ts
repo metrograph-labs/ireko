@@ -26,6 +26,7 @@ const INPUTS: readonly RouteInput[] = [-130, -61, -24, -3, 8, 33, 75.5, 140].fla
 const digest = (values: readonly unknown[]): string => createHash("sha256").update(JSON.stringify(values)).digest("hex").slice(0, 16);
 const round = (n: number): number => Math.round(n * 1e6) / 1e6 + 0;
 const routesOf = (router: Router): (readonly Point[])[] => INPUTS.map((input) => router.route(input));
+const form = (router: Router): string => digest(routesOf(router).map((points) => points.map((p) => [round(p.x), round(p.y)])));
 
 /** This function gives the cost of a route of `avoid`: its length, and 40 for each bend. */
 const costOf = (points: readonly Point[]): number =>
@@ -33,7 +34,6 @@ const costOf = (points: readonly Point[]): number =>
 
 describe("the built-in routers", () => {
   it("draw the routes of ireko 0.3.5, for straight and orthogonal", () => {
-    const form = (router: Router): string => digest(routesOf(router).map((points) => points.map((p) => [round(p.x), round(p.y)])));
     expect({ straight: form(straight), orthogonal: form(orthogonal) }).toEqual({ straight: "31e764446c13f321", orthogonal: "646066aa00a520bc" });
   });
 
