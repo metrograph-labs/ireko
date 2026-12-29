@@ -19,7 +19,12 @@ import type { FreshRun } from "@mark1russell7/rigor-bench/fresh";
 import type { NoiseRun } from "./modules-noise.ts";
 import { MODULE_LIMIT } from "./modules-report.ts";
 
-/** The cases that get the computed rounds: the two layouts of 1,111 nodes. */
+/**
+ * The cases that get the computed rounds: the two layouts of 1,111 nodes. Two other cases are wide in `modules-noise.ts`:
+ *
+ * - `tree-1000` takes approximately 0.7 times the time of the hand code, so a wide bound is still in the limit.
+ * - `pass-mixed` has so much noise that 40 rounds are not enough. More minutes give no verdict.
+ */
 export const COMPUTED_CASES: readonly string[] = ["layout-1111", "pass-1111"];
 /** The wanted width of a case on a log scale: the distance from the time of the hand code to the limit. */
 export const MODULE_WIDTH = Math.log(MODULE_LIMIT);

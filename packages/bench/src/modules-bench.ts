@@ -25,7 +25,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { writeGateLine, writeGateVerdict } from "@mark1russell7/rigor-bench";
+import { writeGateLine } from "@mark1russell7/rigor-bench";
 import { freshRun } from "@mark1russell7/rigor-bench/fresh";
 import { NOISE_RUNS } from "./modules-noise.ts";
 import { moduleLine, moduleMarkdown, moduleOutcome, moduleReport } from "./modules-report.ts";
@@ -64,7 +64,9 @@ const { run, stopped } = await timedRounds({
   rounds,
   budgetMs: BUDGET_MS,
   now: () => performance.now(),
-  run: (ids, count, roundOffset) => freshRun({ base: side("hand"), candidates: [side("vex")], cases: ids, rounds: count, roundOffset, timeoutMs: TIMEOUT_MS, overLimit: "skip" }),
+  // As in one run of the harness, a process that is too slow skips its case only in the first read. Later it is an error.
+  run: (ids, count, roundOffset) =>
+    freshRun({ base: side("hand"), candidates: [side("vex")], cases: ids, rounds: count, roundOffset, timeoutMs: TIMEOUT_MS, overLimit: roundOffset === 0 ? "skip" : "error" }),
   wanted: (cpu) => {
     if (!timed) return new Map();
     const plan = roundPlan(widthModel(NOISE_RUNS), cpu, cases, rounds);
@@ -85,7 +87,5 @@ console.log(text);
 if (stopped.length > 0) console.log(`The limit of ${String(BUDGET_MS / 60_000)} minutes stopped the rounds of: ${stopped.join(", ")}.`);
 const outcome = moduleOutcome(result, timed);
 if (outcome === "fail") process.exitCode = 1;
-if (timed) {
-  writeGateLine(moduleLine(result));
-  writeGateVerdict(outcome === "fail" ? "block" : outcome === "pass" ? "pass" : "no read");
-} else console.log(`No gate on the time: it needs ${String(GATE_ROUNDS)} rounds or more.`);
+if (timed) writeGateLine(moduleLine(result));
+else console.log(`No gate on the time: it needs ${String(GATE_ROUNDS)} rounds or more.`);

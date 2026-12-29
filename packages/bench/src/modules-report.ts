@@ -7,6 +7,7 @@
  *   comes from its own A/A rounds, the pair (hand, hand).
  * - A case with more A/A noise than `MODULE_NOISE_CAP` cannot decide. A case with the limit inside its interval cannot
  *   decide too. The report calls this "no verdict". It is not a pass and not a failure.
+ * - A case with quiet A/A rounds and a median above the limit fails, also when the limit is inside its interval.
  * - The column "no loss" tells if the interval of a case holds 1.0 or is below it.
  *
  * @packageDocumentation
@@ -82,26 +83,39 @@ export function moduleReport(vex: readonly PairedTime[], aa: readonly PairedTime
 }
 
 /**
+ * This function tells if a case is too slow. A case that is `beyond` is too slow. A case with quiet A/A rounds and a median
+ * above the limit is too slow too. Noise is not the cause of its open outcome.
+ */
+function tooSlow({ outcome, ratio, spread }: ModuleRow): boolean {
+  return outcome === "beyond" || (outcome === "cannot decide" && ratio > MODULE_LIMIT && spread <= MODULE_NOISE_CAP);
+}
+
+/**
  * This function gives the outcome of the check. A slow case, a bad result and a case with no record are a failure. When
  * the only fault is the noise, the outcome is `no verdict`. With `timed` false, the run has too few rounds for a verdict,
  * and only the results decide.
  */
-export function moduleOutcome({ gate, badResults, missing }: ModuleReport, timed = true): ModuleOutcome {
+export function moduleOutcome({ rows, gate, badResults, missing }: ModuleReport, timed = true): ModuleOutcome {
   if (badResults.length > 0 || missing.length > 0) return "fail";
   if (!timed || gate.outcome === "pass") return "pass";
-  return gate.outcome === "block" ? "fail" : "no verdict";
+  return rows.some((row) => tooSlow(row)) ? "fail" : "no verdict";
 }
 
-/** This function gives the line for the check of the run: an error for a slow case, a warning for no verdict, or no line. */
-export function moduleLine({ rows, gate }: ModuleReport): GateLine | undefined {
-  const block = gate.outcome === "block";
-  return gateLine(rows, { title: block ? "the Vex modules are slower than the limit" : "no verdict on the time of the Vex modules", enforced: block, reason: gate.reason });
+/** This function gives the line for the check of the run: an error for a failure, a warning for no verdict, or no line. */
+export function moduleLine(report: ModuleReport): GateLine | undefined {
+  const { rows, gate, badResults, missing } = report;
+  const failed = moduleOutcome(report) === "fail";
+  const bad = new Set([...badResults, ...missing]);
+  const cases = [...rows.map((row) => ({ case: row.case, outcome: bad.has(row.case) || tooSlow(row) ? "beyond" : row.outcome })), ...missing.map((id) => ({ case: id, outcome: "beyond" }))];
+  const reason = bad.size > 0 ? `The arms differ, or an arm has no result, on: ${[...bad].join(", ")}.` : gate.reason;
+  return gateLine(cases, { title: failed ? "the Vex modules fail the bench" : "no verdict on the time of the Vex modules", enforced: failed, reason });
 }
 
 /** This function gives the word of a case in the table. For no verdict, it tells the cause. */
-function outcomeText({ outcome, spread }: ModuleRow): string {
-  if (outcome !== "cannot decide") return outcome;
-  return spread > MODULE_NOISE_CAP ? `no verdict: the A/A spread is ${spread.toFixed(3)}` : "no verdict: the limit is in the interval";
+function outcomeText(row: ModuleRow): string {
+  if (row.outcome !== "cannot decide") return row.outcome;
+  if (tooSlow(row)) return "too slow: the median is above the limit";
+  return row.spread > MODULE_NOISE_CAP ? `no verdict: the A/A spread is ${row.spread.toFixed(3)}` : "no verdict: the limit is in the interval";
 }
 
 /** This function gives the report as Markdown for the summary of the job. */
@@ -118,7 +132,7 @@ export function moduleMarkdown({ rows, gate, badResults, missing }: ModuleReport
         `| ${row.case} | ${String(row.rounds)} | ${row.ratio.toFixed(3)} | ${row.low.toFixed(3)} to ${row.high.toFixed(3)} | ${row.bound.toFixed(3)} | ${row.noLoss ? "yes" : "NO"} | ${outcomeText(row)} | ${row.sameResult === undefined ? "no read" : row.sameResult ? "yes" : "NO"} |`,
     ),
     "",
-    `- The gate of the time: **${gate.outcome === "no read" ? "no verdict" : gate.outcome}**. ${gate.reason}`,
+    `- The gate of the time: **${gate.outcome !== "no read" ? gate.outcome : rows.some((row) => tooSlow(row)) ? "fail" : "no verdict"}**. ${gate.reason}`,
     ...(missing.length === 0 ? [] : [`- **No record** of: ${missing.join(", ")}.`]),
     `- The gate of the results: **${badResults.length === 0 ? "pass" : "block"}**.${badResults.length === 0 ? "" : ` The arms differ, or an arm has no result, on: ${badResults.join(", ")}.`}`,
     "",
