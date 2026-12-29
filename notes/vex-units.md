@@ -110,10 +110,3 @@ code writes into its array. The need is a write in place when no other expressio
 
 The module of `tree` is a file `tree.generated.ts`, and the other modules are files `.generated.js`. A tool that looks for
 `.generated.js` does not find it. The need is one form of the name for all modules, in the table `IREKO_FILES` of Vex.
-
-## The files of this folder
-
-- `vex-modules-pin.workflow.patch` moves the pin of Vex in `ci.yml` from `5a2b53a4` to `0bc7cd0c`. It also has the two
-  prints that change (`shape` and `tree`) and the change note. The entry `ireko/shapes` gets 281 B smaller. A person who
-  can change a workflow applies it with `git apply notes/vex-modules-pin.workflow.patch`. Apply it as one commit, because
-  the job `Module bytes` compares the prints with the pin.
