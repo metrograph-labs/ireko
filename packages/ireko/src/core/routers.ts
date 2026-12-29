@@ -1,82 +1,48 @@
 /**
- * The built-in routers: `straight` and `orthogonal`.
+ * The built-in routers: `straight`, `orthogonal` and `avoid`. ireko has no routing code of its own.
+ * Each router gives the boxes of one edge to a function of `@mark1russell7/highways`, as a graph with one edge.
  */
-import { centerOf, type Point, type Rect } from "./geometry.ts";
-import { borderPoint, defineRouter, nestedPair, type Router } from "./router.ts";
+import { aroundRoutes, elbowRoutes, straightRoutes, type Graph, type Node, type Result, type Side } from "@mark1russell7/highways/simple";
+import { at } from "./at.ts";
+import { centerOf, type Rect } from "./geometry.ts";
+import { defineRouter, nestedPair, type RouteInput, type Router } from "./router.ts";
 import type { Direction } from "./strategy.ts";
 
+/** The side of the parent where a tree edge starts, and the side of the child where it ends. */
+const SIDES: Readonly<Record<Direction, readonly Side[]>> = { down: ["south", "north"], up: ["north", "south"], left: ["west", "east"], right: ["east", "west"] };
+
+/** This function gives a node of the graph. A tree edge with a direction gives the node a plug on a side. */
+const nodeOf = (id: string, { x, y, width: w, height: h }: Rect, side?: Side): Node => ({ id, box: { x, y, w, h }, ...(side && { ports: [{ id, side }] }) });
+
+/** This function gives the graph of one edge: its two boxes and its obstacles. */
+function graphOf({ source, target, direction, obstacles = [] }: RouteInput): Graph {
+  const [from, to] = direction ? SIDES[direction] : [];
+  return {
+    nodes: [nodeOf("s", source, from), nodeOf("t", target, to), ...obstacles.map((r, i) => nodeOf(String(i), r))],
+    edges: [{ id: "e", source: { node: "s", port: "s" }, target: { node: "t", port: "t" } }],
+  };
+}
+
+/** This function makes a router from a function of highways. The edge of a nested pair joins the two centers, because it has no border to start from. */
+function routerOf(type: string, description: string, routes: (graph: Graph) => Result): Router {
+  return defineRouter({
+    type,
+    description,
+    route: (input) => (nestedPair(input.source, input.target) ? [centerOf(input.source), centerOf(input.target)] : at(routes(graphOf(input)).routes, 0).points),
+  });
+}
+
 /** The router `straight` draws one segment between the edges of the two boxes. */
-export const straight: Router = defineRouter({
-  type: "straight",
-  description: "The straight router draws one segment between the edges of the two boxes, on the line between their centers.",
-  route({ source, target }) {
-    const a = centerOf(source);
-    const b = centerOf(target);
-    if (nestedPair(source, target)) return [a, b];
-    return [borderPoint(source, b), borderPoint(target, a)];
-  },
-});
+export const straight: Router = routerOf("straight", "The straight router draws one segment between the edges of the two boxes, on the line between their centers.", straightRoutes);
 
 /**
  * The router `orthogonal` draws horizontal and vertical segments. The edge leaves the side of the source that faces
- * the target, and it turns at the middle of the gap between the boxes.
+ * the target, and it turns at the middle of the gap between the boxes. The children of a row share the turn, as in an organization chart.
  */
-export const orthogonal: Router = defineRouter({
-  type: "orthogonal",
-  description: "The orthogonal router draws horizontal and vertical segments. It turns at the middle of the gap between the boxes.",
-  route({ source, target, direction }) {
-    const a = centerOf(source);
-    const b = centerOf(target);
-    if (nestedPair(source, target)) return [a, b];
-    const tree = direction === undefined ? undefined : elbow(source, target, direction);
-    if (tree !== undefined) return tree;
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-
-    if (Math.abs(dy) >= Math.abs(dx)) {
-      const down = dy > 0;
-      const start: Point = { x: a.x, y: down ? source.y + source.height : source.y };
-      const end: Point = { x: b.x, y: down ? target.y : target.y + target.height };
-      // The boxes overlap on the vertical axis: there is no gap for the turn.
-      if (down ? end.y < start.y : end.y > start.y) return straight.route({ id: "", kind: "tree", source, target });
-      if (start.x === end.x) return [start, end];
-      const mid = (start.y + end.y) / 2;
-      return [start, { x: start.x, y: mid }, { x: end.x, y: mid }, end];
-    }
-
-    const right = dx > 0;
-    const start: Point = { x: right ? source.x + source.width : source.x, y: a.y };
-    const end: Point = { x: right ? target.x : target.x + target.width, y: b.y };
-    if (right ? end.x < start.x : end.x > start.x) return straight.route({ id: "", kind: "tree", source, target });
-    if (start.y === end.y) return [start, end];
-    const mid = (start.x + end.x) / 2;
-    return [start, { x: mid, y: start.y }, { x: mid, y: end.y }, end];
-  },
-});
+export const orthogonal: Router = routerOf("orthogonal", "The orthogonal router draws horizontal and vertical segments. It turns at the middle of the gap between the boxes.", elbowRoutes);
 
 /**
- * This function gives the edge of an organization chart from a parent to a child in the direction `direction`.
- * The edge leaves the side of the parent that faces its children. It turns at the middle of the gap, and it enters the
- * child from the opposite side. All children of a row share the turn, so their edges make one bus.
- * It gives undefined when the boxes have no gap in that direction.
+ * The router `avoid` draws horizontal and vertical segments that go around the other boxes, with few bends.
+ * The engine picks the obstacles, so the search reads each one.
  */
-function elbow(source: Rect, target: Rect, direction: Direction): Point[] | undefined {
-  const a = centerOf(source);
-  const b = centerOf(target);
-  if (direction === "down" || direction === "up") {
-    const down = direction === "down";
-    const start: Point = { x: a.x, y: down ? source.y + source.height : source.y };
-    const end: Point = { x: b.x, y: down ? target.y : target.y + target.height };
-    if (down ? end.y <= start.y : end.y >= start.y) return undefined;
-    if (start.x === end.x) return [start, end];
-    const mid = (start.y + end.y) / 2;
-    return [start, { x: start.x, y: mid }, { x: end.x, y: mid }, end];
-  }
-  const right = direction === "right";
-  const start: Point = { x: right ? source.x + source.width : source.x, y: a.y };
-  const end: Point = { x: right ? target.x : target.x + target.width, y: b.y };
-  if (right ? end.x <= start.x : end.x >= start.x) return undefined;
-  if (start.y === end.y) return [start, end];
-  const mid = (start.x + end.x) / 2;
-  return [start, { x: mid, y: start.y }, { x: mid, y: end.y }, end];
-}
+export const avoid: Router = { ...routerOf("avoid", "The avoid router draws horizontal and vertical segments that go around the other boxes.", aroundRoutes), obstacles: true };

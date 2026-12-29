@@ -22,7 +22,7 @@ export const UNITS = {
   side: "core/strategies/side.ts",
   straight: "core/routers.ts",
   orthogonal: "core/routers.ts",
-  avoid: "core/avoid.ts",
+  avoid: "core/routers.ts",
   route: "core/engine/route.ts",
   audit: "core/engine/audit.ts",
   normalize: "core/engine/normalize.ts",

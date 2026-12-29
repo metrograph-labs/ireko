@@ -33,7 +33,7 @@ export default defineConfig({
     sourcemapPathTransform: (source) => source.replaceAll("\\", "/").replace(/node_modules\/\.pnpm\/[^/]+\/node_modules\//g, "node_modules/"),
   },
   // React and React Flow are optional peers: the build imports them, and does not include them.
-  // The escape of @mark1russell7/text goes into the build, so the package keeps no runtime dependencies.
+  // The escape of @mark1russell7/text goes into the build, so the only runtime dependency is `@mark1russell7/highways`.
   deps: {
     neverBundle: [/^react($|\/)/, /^react-dom($|\/)/, /^@xyflow\/react($|\/)/],
     alwaysBundle: [/^@mark1russell7\/text$/],

@@ -13,11 +13,10 @@
  *
  * @packageDocumentation
  */
-import { avoid } from "../core/avoid.ts";
 import { makeEngine } from "../core/engine/make.ts";
 import { vexLinkedShape } from "../core/engine/shape-vex.ts";
 import type { Layout, LayoutInput, LayoutOptions } from "../core/model.ts";
-import { orthogonal, straight } from "../core/routers.ts";
+import { avoid, orthogonal, straight } from "../core/routers.ts";
 import { columns } from "../core/strategies/columns.ts";
 import { grid } from "../core/strategies/grid.ts";
 import { layers } from "../core/strategies/layers.ts";

@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { crossingsOf } from "../test/invariants.ts";
-import { avoid } from "./avoid.ts";
 import { createEngine, layout } from "./engine.ts";
 import { examples } from "../examples/index.ts";
 import type { Point, Rect } from "./geometry.ts";
 import { defineRouter } from "./router.ts";
-import { orthogonal } from "./routers.ts";
+import { avoid, orthogonal } from "./routers.ts";
 
 const r = (x: number, y: number, width: number, height: number): Rect => ({ x, y, width, height });
 

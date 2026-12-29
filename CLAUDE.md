@@ -21,7 +21,7 @@ The project was named Jqy. The new name is ireko. The code of Jqy is in the git 
 
 - Make a new package with `pnpm package add <name> --preset=<preset>`. Do not write `package.json` or `tsconfig.json` by hand.
 - Each package has a `tsconfig.test.json`. `pnpm typecheck` checks the source and the tests.
-- `packages/ireko` is the published package `ireko`. It has no runtime dependencies. `react` and `@xyflow/react` are optional peers.
+- `packages/ireko` is the published package `ireko`. Its only runtime dependency is `@mark1russell7/highways`, for the routers. `react` and `@xyflow/react` are optional peers.
 - The core (`packages/ireko/src/core`) does not import the DOM, React or a renderer. A separate type check proves it.
 - The other packages are private.
 

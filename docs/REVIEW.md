@@ -300,7 +300,7 @@ interface Router {
 
 The anchors (center, or the point where the line crosses the box edge) move into the core, next to the routers. The built-in routers are `straight`, `orthogonal` and `curved`. Later versions add these routers (§13, P3):
 
-- `avoid`: an orthogonal router that goes around boxes. It uses A* on a sparse grid, with a cost for each bend. The obstacles of an edge are the siblings along its path through the tree, not its own ancestors.
+- `avoid`: an orthogonal router that goes around boxes. It uses A* on a sparse grid, with a cost for each bend. The obstacles of an edge are the siblings along its path through the tree, not its own ancestors. Since 2026-12-29, the code of the three routers is in `@mark1russell7/highways`.
 - `bundle`: hierarchical edge bundling. The control points of an edge follow the tree path through the lowest common ancestor.
 
 By default, the engine draws an edge from a parent to each linked child. A nested child has no edge, because its container already shows the relation. The option `edges: "linked" | "all" | "none"` changes this.
@@ -333,7 +333,7 @@ A layout with errors still gives all the nodes that it can place. The option `st
 
 | Subpath | Content | Dependency |
 |---|---|---|
-| `ireko` | The engine, the built-in strategies and routers, the builder | none |
+| `ireko` | The engine, the built-in strategies and routers, the builder | `@mark1russell7/highways`, for the routers (since 2026-12-29) |
 | `ireko/svg` | `toSVG(layout, theme)`: an SVG string. It escapes the text. It operates in Node. | none |
 | `ireko/dom` | `mountDom(element)`: draws a layout with elements, and animates from one layout to the next | none |
 | `ireko/canvas` | `mountCanvas(element)`: the same interface, on a canvas, with hit tests | none |
@@ -829,5 +829,5 @@ The time of a full layout where only the shapes pass differs, module / hand code
 - P3 (2026-10-13): the example tidy-tree is 712 px wide with the strategy `tree`, and 1128 px with linked grids. 20000 random inputs with grid, radial and tree give no defect.
 - P3: the audit of a linked chain of 10000 nodes takes 11 ms (658 ms before). A nested chain is still quadratic: each box overlaps all its containers. The core with `tree` is 9.8 kB after gzip. The router `avoid`: 1164 random extra edges on 300 random trees cross boxes 36 times, against 662 times with `orthogonal`. It took approximately 2.6 ms for each edge. With the blocked points and steps in arrays, it takes 0.7 ms, with the same routes.
 - P3 benchmarks (GitHub Actions, ubuntu-latest): 11111 nodes take 70 to 80 ms with each strategy, linked or nested. The router `avoid` takes 194 ms for 100 extra edges on 1111 nodes, and `straight` takes 5 ms.
-- P5: the core is 8.1 kB after gzip for `layout`, and 8.7 kB for all of the core. The budget is 12 kB. The tarball has 43 files and no runtime dependencies.
+- P5: the core is 8.1 kB after gzip for `layout`, and 8.7 kB for all of the core. The budget is 12 kB. The tarball has 43 files and no runtime dependencies. Since 2026-12-29, the package has one: `@mark1russell7/highways`.
 - The work on the site found three defects of the library. The first frame of an animation gave a negative size, because the time of a frame can come before its start. No renderer drew edge labels. The parser had parameter properties.

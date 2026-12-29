@@ -13,9 +13,9 @@ for each unit, and the module of that program in the entry `ireko`. Four units a
 | `shape` | `ireko/shapes` | A smaller module. The decision D10 of `docs/REVIEW.md` keeps the hand code in `ireko`. |
 | `tree` | `ireko/shapes` | A smaller module, after `shape`. The two modules together are larger than `shape` alone. |
 | `layers` | `hand` | A smaller module. The program is in Vex. |
-| `straight` | `hand` | A smaller module. The program is in Vex. |
-| `orthogonal` | `hand` | A smaller module. The program is in Vex. |
-| `avoid` | `hand` | A smaller module. The program is in Vex. |
+| `straight` | `hand` | A smaller module. The program is in Vex. The hand code is in `@mark1russell7/highways` since 2026-12-29, so the module goes there. |
+| `orthogonal` | `hand` | A smaller module. The program is in Vex. The hand code is in `@mark1russell7/highways` since 2026-12-29, so the module goes there. |
+| `avoid` | `hand` | A smaller module. The program is in Vex. The hand code is in `@mark1russell7/highways` since 2026-12-29, so the module goes there. |
 | `audit` | `hand` | One program for the pass. Vex has three parts: `overlap`, `bounds` and `between`. |
 | `route` | `hand` | One program for the pass. Vex has three parts: `direction`, `label` and `obstacles`. |
 | `text` | `hand` | A program in Vex. Need 1 below. |
@@ -117,3 +117,6 @@ The module of `tree` is a file `tree.generated.ts`, and the other modules are fi
   prints that change (`shape` and `tree`) and the change note. The entry `ireko/shapes` gets 281 B smaller. A person who
   can change a workflow applies it with `git apply notes/vex-modules-pin.workflow.patch`. Apply it as one commit, because
   the job `Module bytes` compares the prints with the pin.
+  Do not apply it before the time of the small shapes is correct. On one Xeon 8573C the ratio of `shape-12` to the hand
+  code went from 0.919 to 1.127 with the new print, and the limit is 1.1. These are one run before and one run after
+  (2026-12-29). On an EPYC 9V74 there is no run with the new print.
