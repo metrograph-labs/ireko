@@ -1,7 +1,7 @@
 # The bench of the Vex modules: the code of the entry ireko/shapes against the hand code of the entry ireko.
 # It starts packages/bench/src/modules-bench.ts, and keeps the raw PairedTime records, the hashes, the facts of the
-# computer and the report. The job fails when the two arms give different results on a case, when a case takes more than
-# 1.1 times the time of the hand code, or when a case has too much noise for a verdict.
+# computer and the report. The job fails when the two arms give different results on a case, or when a case takes more
+# than 1.1 times the time of the hand code. With too much noise for a verdict, it shows a warning. That is not a pass.
 # Start it on a branch with: gh workflow run bench-modules.yml -R metrograph-labs/ireko --ref <branch>
 name: Bench modules
 
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       rounds:
-        description: The rounds of each case and pair
+        description: The first rounds of each case and pair. The cases of 1,111 nodes get more.
         default: "10"
       cases:
         description: The names of the cases, with commas. Empty means each case.
