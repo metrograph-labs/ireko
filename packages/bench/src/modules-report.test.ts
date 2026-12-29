@@ -1,6 +1,6 @@
 import type { PairedTime } from "@mark1russell7/rigor-bench";
 import { describe, expect, it } from "vitest";
-import { MODULE_LIMIT, moduleLine, moduleMarkdown, moduleOutcome, type ModuleReport, moduleReport } from "./modules-report.ts";
+import { MODULE_LIMIT, MODULE_NOISE_CAP, moduleLine, moduleMarkdown, moduleOutcome, type ModuleReport, moduleReport } from "./modules-report.ts";
 import type { HashLine } from "./report.ts";
 
 const ROUNDS = 10;
@@ -15,6 +15,9 @@ const hashes = (id: string, vex = "same"): HashLine[] => [
 
 /** This function gives the report of the cases `names` when only `tree-12` has records. */
 const run = (names: readonly string[], vex = "same", noise = 0.004): ModuleReport => moduleReport(records("tree-12", 1), records("tree-12", 1, noise), hashes("tree-12", vex), names);
+
+/** This function gives the report of a case at `ratio` times the hand code, with A/A rounds above the noise cap. */
+const noisyRun = (ratio: number): ModuleReport => moduleReport(records("pass-1111", ratio), records("pass-1111", 1, 0.06), hashes("pass-1111"), ["pass-1111"]);
 
 describe("the report of the bench of the Vex modules", () => {
   it("passes a case at the time of the hand code, and tells that it has no loss", () => {
@@ -79,6 +82,19 @@ describe("the report of the bench of the Vex modules", () => {
     expect(moduleOutcome(noisy)).toBe("no verdict");
   });
 
+  it("fails for a loss that is larger than the noise, also when the A/A rounds are above the noise cap", () => {
+    const slow = noisyRun(1.6);
+    const spread = slow.rows[0]?.spread ?? 0;
+    expect(slow.rows[0]).toMatchObject({ outcome: "cannot decide" });
+    expect(spread).toBeGreaterThan(MODULE_NOISE_CAP);
+    expect(moduleOutcome(slow)).toBe("fail");
+    expect(moduleLine(slow)).toMatchObject({ level: "error" });
+    expect(moduleMarkdown(slow)).toContain("| too slow: the loss is larger than the noise |");
+    // The line between the two outcomes is the limit with the A/A spread of the case.
+    expect(moduleOutcome(noisyRun(MODULE_LIMIT * Math.exp(spread) * 1.02))).toBe("fail");
+    expect(moduleOutcome(noisyRun(MODULE_LIMIT * Math.exp(spread) * 0.98))).toBe("no verdict");
+  });
+
   it("fails for a different result and for a case with no record, and a pass has no line", () => {
     expect(moduleOutcome(run(["tree-12"]))).toBe("pass");
     expect(moduleLine(run(["tree-12"]))).toBeUndefined();
@@ -87,6 +103,7 @@ describe("the report of the bench of the Vex modules", () => {
     expect(moduleLine(run(["tree-12", "tree-200"]))).toMatchObject({ level: "error" });
     expect(moduleOutcome({ ...run(["tree-12", "tree-200"]), badResults: [] })).toBe("fail");
     expect(moduleMarkdown(run(["tree-12", "tree-200"]))).toContain("- **No record** of: tree-200.");
+    expect(moduleMarkdown(run(["tree-12", "tree-200"]))).toContain("- The gate of the time: **no read**.");
   });
 
   it("does not read the time of a run with too few rounds, but reads its results", () => {

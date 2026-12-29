@@ -8,6 +8,8 @@
  * - A case with more A/A noise than `MODULE_NOISE_CAP` cannot decide. A case with the limit inside its interval cannot
  *   decide too. The report calls this "no verdict". It is not a pass and not a failure.
  * - A case with quiet A/A rounds and a median above the limit fails, also when the limit is inside its interval.
+ * - A case with noisy A/A rounds fails when its loss is larger than the noise. For this, the low end of its interval is
+ *   above the limit by more than the A/A spread.
  * - The column "no loss" tells if the interval of a case holds 1.0 or is below it.
  *
  * @packageDocumentation
@@ -84,10 +86,12 @@ export function moduleReport(vex: readonly PairedTime[], aa: readonly PairedTime
 
 /**
  * This function tells if a case is too slow. A case that is `beyond` is too slow. A case with quiet A/A rounds and a median
- * above the limit is too slow too. Noise is not the cause of its open outcome.
+ * above the limit is too slow too. Noise is not the cause of its open outcome. With noisy A/A rounds, the low end of the
+ * interval must be above the limit by more than the A/A spread. Thus noise cannot hide a large loss.
  */
-function tooSlow({ outcome, ratio, spread }: ModuleRow): boolean {
-  return outcome === "beyond" || (outcome === "cannot decide" && ratio > MODULE_LIMIT && spread <= MODULE_NOISE_CAP);
+function tooSlow({ outcome, ratio, low, spread }: ModuleRow): boolean {
+  if (outcome !== "cannot decide") return outcome === "beyond";
+  return spread <= MODULE_NOISE_CAP ? ratio > MODULE_LIMIT : low * Math.exp(-spread) > MODULE_LIMIT;
 }
 
 /**
@@ -114,7 +118,7 @@ export function moduleLine(report: ModuleReport): GateLine | undefined {
 /** This function gives the word of a case in the table. For no verdict, it tells the cause. */
 function outcomeText(row: ModuleRow): string {
   if (row.outcome !== "cannot decide") return row.outcome;
-  if (tooSlow(row)) return "too slow: the median is above the limit";
+  if (tooSlow(row)) return row.spread > MODULE_NOISE_CAP ? "too slow: the loss is larger than the noise" : "too slow: the median is above the limit";
   return row.spread > MODULE_NOISE_CAP ? `no verdict: the A/A spread is ${row.spread.toFixed(3)}` : "no verdict: the limit is in the interval";
 }
 
@@ -132,7 +136,7 @@ export function moduleMarkdown({ rows, gate, badResults, missing }: ModuleReport
         `| ${row.case} | ${String(row.rounds)} | ${row.ratio.toFixed(3)} | ${row.low.toFixed(3)} to ${row.high.toFixed(3)} | ${row.bound.toFixed(3)} | ${row.noLoss ? "yes" : "NO"} | ${outcomeText(row)} | ${row.sameResult === undefined ? "no read" : row.sameResult ? "yes" : "NO"} |`,
     ),
     "",
-    `- The gate of the time: **${gate.outcome !== "no read" ? gate.outcome : rows.some((row) => tooSlow(row)) ? "fail" : "no verdict"}**. ${gate.reason}`,
+    `- The gate of the time: **${gate.outcome !== "no read" ? gate.outcome : rows.some((row) => tooSlow(row)) ? "fail" : missing.length > 0 ? "no read" : "no verdict"}**. ${gate.reason}`,
     ...(missing.length === 0 ? [] : [`- **No record** of: ${missing.join(", ")}.`]),
     `- The gate of the results: **${badResults.length === 0 ? "pass" : "block"}**.${badResults.length === 0 ? "" : ` The arms differ, or an arm has no result, on: ${badResults.join(", ")}.`}`,
     "",
