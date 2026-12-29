@@ -117,3 +117,6 @@ The module of `tree` is a file `tree.generated.ts`, and the other modules are fi
   prints that change (`shape` and `tree`) and the change note. The entry `ireko/shapes` gets 281 B smaller. A person who
   can change a workflow applies it with `git apply notes/vex-modules-pin.workflow.patch`. Apply it as one commit, because
   the job `Module bytes` compares the prints with the pin.
+  Do not apply it before the time of the small shapes is correct. On one Xeon 8573C the ratio of `shape-12` to the hand
+  code went from 0.919 to 1.127 with the new print, and the limit is 1.1. These are one run before and one run after
+  (2026-12-29). On an EPYC 9V74 there is no run with the new print.
