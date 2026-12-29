@@ -8,6 +8,9 @@ import { MODULE_CASES } from "./modules.ts";
 const CPU = "AMD EPYC 7763 64-Core Processor";
 const NAMES = MODULE_CASES.map((entry) => entry.id);
 
+/** The check of the model makes one fit for each read of the record. With the coverage of V8 this took 27 s in CI. */
+const CHECK_TIMEOUT_MS = 120_000;
+
 /** This function gives the rounds of `layout-1111` when each width of the record is `factor` times as large. */
 function scaled(factor: number): number | undefined {
   const runs = NOISE_RUNS.map((run) => ({ ...run, widths: Object.fromEntries(Object.entries(run.widths).map(([id, width]) => [id, width * factor])) }));
@@ -42,7 +45,7 @@ describe("the computed rounds of the bench of the Vex modules", () => {
     expect(noiseModelCheck(reads).covers).toBe(true);
     // Each name of the record is a case of the bench, so a new name of a case shows here.
     for (const { gate } of reads) expect(NAMES).toContain(gate);
-  });
+  }, CHECK_TIMEOUT_MS);
 });
 
 /** The time of one round of one case in the clock of these tests, in milliseconds. */

@@ -27,13 +27,13 @@ import { MODULE_LIMIT } from "./modules-report.ts";
  */
 export const COMPUTED_CASES: readonly string[] = ["layout-1111", "pass-1111"];
 /** The wanted width of a case on a log scale: the distance from the time of the hand code to the limit. */
-export const MODULE_WIDTH = Math.log(MODULE_LIMIT);
+export const MODULE_WIDTH: number = Math.log(MODULE_LIMIT);
 /** The largest count of rounds of a case. */
 export const MOST_ROUNDS = 40;
 /** The rounds of one step. An even count keeps the two orders of the arms equal. */
 export const STEP_ROUNDS = 2;
 /** The limit of the total time of the bench, in milliseconds. The job of the workflow stops after 30 minutes. */
-export const BUDGET_MS = 25 * 60_000;
+export const BUDGET_MS: number = 25 * 60_000;
 
 /** This function fits the noise model of the harness on the widths of the earlier runs. */
 export function widthModel(runs: readonly NoiseRun[]): NoiseModel {
