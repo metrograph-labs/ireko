@@ -188,11 +188,11 @@ export default function Playground(): ReactElement {
   return (
     <div className="pg">
       <header className="pg-top">
-        <a className="pg-brand" href={href("")}>
+        <span className="pg-brand">
           <img src={href("favicon.svg")} alt="" width="24" height="24" />
           <span>ireko</span>
           <span className="pg-sub">playground</span>
-        </a>
+        </span>
         <label className="pg-control">
           <select className="ik-select" value="" onChange={(e) => loadExample(e.target.value)} aria-label="Load an example">
             <option value="">Examples…</option>
