@@ -5,8 +5,8 @@
  * pairs are (hand, vex) and the A/A pair (hand, hand). The arm `hand` is the code of the entry `ireko`, and the arm
  * `vex` is the code of the entry `ireko/shapes`. The two arms are the source of this commit.
  *
- * `--rounds` gives the first rounds of each case. The cases of 1,111 nodes then get the rounds that `modules-rounds.ts`
- * computes from the noise of earlier runs, in a limit of the total time.
+ * `--rounds` gives the first rounds of each case. The cases of 1,111 nodes get more rounds when `modules-rounds.ts` computes
+ * them from the noise of earlier runs, in a limit of the total time.
  *
  * It writes the records of each pair, the skips, the hashes, the facts of the computer and the report. The workflow
  * `bench-modules.yml` starts it in CI. Do not start a full bench on a shared computer.

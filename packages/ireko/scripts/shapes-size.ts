@@ -53,7 +53,6 @@ export function mergeBands(bands: readonly Band[], limit: number): readonly Band
 }
 `,
   },
-  { file: "core/engine/shape-vex.ts", from: `import type { Shape } from "../strategy.ts";`, to: `import type { Band, Shape } from "../strategy.ts";` },
   { file: "core/strategies/tree.ts", from: "let packed: Band[] = [];", to: "let packed: readonly Band[] = [];" },
 ];
 

@@ -10,36 +10,26 @@
  * - A case with quiet A/A rounds and a median above the limit fails, also when the limit is inside its interval.
  * - A case with noisy A/A rounds fails when its loss is larger than the noise. For this, the low end of its interval is
  *   above the limit by more than the A/A spread.
+ * - The column "unsteady" counts the processes whose time changed in the counted samples. Such a process was not warm.
  * - The column "no loss" tells if the interval of a case holds 1.0 or is below it.
  *
  * @packageDocumentation
  */
 
 import { type Gate, type GateLine, gateLine, gateOf, limitVerdict, type PairedTime } from "@mark1russell7/rigor-bench";
+import type { FreshRecord } from "@mark1russell7/rigor-bench/fresh";
 import type { HashLine } from "./report.ts";
 
-/** The largest ratio vex / hand that the bench permits for a case with no entry in `CASE_LIMITS`. */
+/** The largest ratio vex / hand that the bench permits for a case. */
 export const MODULE_LIMIT = 1.1;
-/**
- * The cases with a known loss, each with its own limit. The limit is the worst median of the CI runs, plus the spread.
- *
- * The loss of `shape-200` depends on the processor, and not on the date. The source is 23 CI runs from 2026-12-26 to
- * 2026-12-29. With the limit 1.1, the machine of a run decided the outcome. A lower loss lets this limit go down.
- *
- * | Processor | Runs | Largest median |
- * | --- | ---: | ---: |
- * | EPYC 7763 | 6 | 1.007 |
- * | EPYC 9V74 | 9 | 1.082 |
- * | EPYC 9V45 | 2 | 1.103 |
- * | Xeon 8370C | 2 | 1.061 |
- * | Xeon 6975P-C | 3 | 1.077 |
- * | Xeon 8573C | 1 | 1.120 |
- */
-export const CASE_LIMITS: Readonly<Record<string, number>> = { "shape-200": 1.15 };
-/** This function gives the limit of the case `id`. */
-export const limitOf = (id: string): number => (Object.hasOwn(CASE_LIMITS, id) ? (CASE_LIMITS[id] ?? MODULE_LIMIT) : MODULE_LIMIT);
 /** The largest spread of the A/A rounds of a case, on a log scale. A case with more noise cannot decide. */
 export const MODULE_NOISE_CAP = 0.1;
+
+/** The largest change of the time of a warm process, from the first half to the last half of its samples, on a log scale. */
+export const MODULE_WARM_CAP = 0.1;
+
+/** One record of the bench. A record of `freshRun` also has the fields of its two processes. */
+export type ModuleRecord = PairedTime & Partial<Pick<FreshRecord, "fields">>;
 
 /** The read of one case. */
 export interface ModuleRow {
@@ -58,6 +48,8 @@ export interface ModuleRow {
   readonly spread: number;
   /** `true` when the interval holds 1.0 or is below it. Then the bench shows no loss of the module. */
   readonly noLoss: boolean;
+  /** The count of the processes of the case, in both pairs, whose time changed by more than `MODULE_WARM_CAP`. */
+  readonly unsteady: number;
   readonly outcome: "within" | "beyond" | "cannot decide";
   /** `true` when each hash of the two arms is the same, `false` when they differ, and `undefined` when an arm has no hash. */
   readonly sameResult: boolean | undefined;
@@ -86,18 +78,18 @@ function sameResult(hashes: readonly HashLine[], id: string): boolean | undefine
   return new Set(own.map((line) => line.hash)).size === 1;
 }
 
+/** This function counts the processes of a case that were not warm. A process with no warm check does not count. */
+function unsteady(records: readonly ModuleRecord[], id: string): number {
+  const checks = records.filter((record) => record.case === id).flatMap(({ fields }) => [fields?.a.warm, fields?.b.warm]);
+  return checks.filter((warm) => warm !== undefined && Math.abs(Math.log(warm)) > MODULE_WARM_CAP).length;
+}
+
 /** This function makes the report of the cases `names`. A case with no record cannot decide, so the gate gives no pass. */
-export function moduleReport(vex: readonly PairedTime[], aa: readonly PairedTime[], hashes: readonly HashLine[], names: readonly string[]): ModuleReport {
-  const readCase = (id: string): ReturnType<typeof limitVerdict>["cases"] =>
-    limitVerdict(
-      vex.filter((record) => record.case === id),
-      aa.filter((record) => record.case === id),
-      { limit: limitOf(id), noiseCap: MODULE_NOISE_CAP, aaFrom: "rounds" },
-    ).cases;
-  const cases = [...new Set(vex.map((record) => record.case))].flatMap(readCase);
-  const rows = cases.map(({ case: id, ratio, low, high, bound, outcome, noiseCheck }): ModuleRow => {
+export function moduleReport(vex: readonly ModuleRecord[], aa: readonly ModuleRecord[], hashes: readonly HashLine[], names: readonly string[]): ModuleReport {
+  const verdict = limitVerdict(vex, aa, { limit: MODULE_LIMIT, noiseCap: MODULE_NOISE_CAP, aaFrom: "rounds" });
+  const rows = verdict.cases.map(({ case: id, ratio, low, high, bound, outcome, noiseCheck }): ModuleRow => {
     const rounds = vex.filter((record) => record.case === id).length;
-    return { case: id, rounds, ratio, low, high, bound, width: Math.log(bound / ratio), spread: noiseCheck?.spread ?? Number.NaN, noLoss: low <= 1, outcome, sameResult: sameResult(hashes, id) };
+    return { case: id, rounds, ratio, low, high, bound, width: Math.log(bound / ratio), spread: noiseCheck?.spread ?? Number.NaN, noLoss: low <= 1, unsteady: unsteady([...vex, ...aa], id), outcome, sameResult: sameResult(hashes, id) };
   });
   const outcomeOf = (id: string): ModuleRow["outcome"] => rows.find((row) => row.case === id)?.outcome ?? "cannot decide";
   return {
@@ -113,9 +105,9 @@ export function moduleReport(vex: readonly PairedTime[], aa: readonly PairedTime
  * above the limit is too slow too. Noise is not the cause of its open outcome. With noisy A/A rounds, the low end of the
  * interval must be above the limit by more than the A/A spread. Thus noise cannot hide a large loss.
  */
-function tooSlow({ case: id, outcome, ratio, low, spread }: ModuleRow): boolean {
+function tooSlow({ outcome, ratio, low, spread }: ModuleRow): boolean {
   if (outcome !== "cannot decide") return outcome === "beyond";
-  return spread <= MODULE_NOISE_CAP ? ratio > limitOf(id) : low * Math.exp(-spread) > limitOf(id);
+  return spread <= MODULE_NOISE_CAP ? ratio > MODULE_LIMIT : low * Math.exp(-spread) > MODULE_LIMIT;
 }
 
 /**
@@ -151,13 +143,13 @@ export function moduleMarkdown({ rows, gate, badResults, missing }: ModuleReport
   return [
     "## The bench of the Vex modules",
     "",
-    `The ratio is vex / hand. The limit of a case is ${String(MODULE_LIMIT)} (${Object.entries(CASE_LIMITS).map(([id, limit]) => `${id}: ${String(limit)}`).join(", ")}), and the largest A/A spread is ${String(MODULE_NOISE_CAP)}.`,
+    `The ratio is vex / hand. The limit of a case is ${String(MODULE_LIMIT)}, and the largest A/A spread is ${String(MODULE_NOISE_CAP)}.`,
     "",
-    "| Case | Rounds | Ratio | Interval | Bound with noise | No loss | Outcome | Same result |",
-    "| --- | ---: | ---: | --- | ---: | --- | --- | --- |",
+    "| Case | Rounds | Ratio | Interval | Bound with noise | No loss | Unsteady | Outcome | Same result |",
+    "| --- | ---: | ---: | --- | ---: | --- | ---: | --- | --- |",
     ...rows.map(
       (row) =>
-        `| ${row.case} | ${String(row.rounds)} | ${row.ratio.toFixed(3)} | ${row.low.toFixed(3)} to ${row.high.toFixed(3)} | ${row.bound.toFixed(3)} | ${row.noLoss ? "yes" : "NO"} | ${outcomeText(row)} | ${row.sameResult === undefined ? "no read" : row.sameResult ? "yes" : "NO"} |`,
+        `| ${row.case} | ${String(row.rounds)} | ${row.ratio.toFixed(3)} | ${row.low.toFixed(3)} to ${row.high.toFixed(3)} | ${row.bound.toFixed(3)} | ${row.noLoss ? "yes" : "NO"} | ${String(row.unsteady)} | ${outcomeText(row)} | ${row.sameResult === undefined ? "no read" : row.sameResult ? "yes" : "NO"} |`,
     ),
     "",
     `- The gate of the time: **${gate.outcome !== "no read" ? gate.outcome : rows.some((row) => tooSlow(row)) ? "fail" : missing.length > 0 ? "no read" : "no verdict"}**. ${gate.reason}`,

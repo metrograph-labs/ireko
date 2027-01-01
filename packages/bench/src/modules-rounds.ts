@@ -1,6 +1,6 @@
 /**
- * The rounds of the bench of the Vex modules. Each case has the rounds of the first read. The cases of 1,111 nodes have
- * more noise than the others, so they get more rounds:
+ * The rounds of the bench of the Vex modules. Each case has the rounds of the first read. The cases of 1,111 nodes had
+ * more noise than the others. They get more rounds when the record of the noise asks for them:
  *
  * - `startChoice` of `@mark1russell7/rigor-bench` gives the count from the earlier runs in `modules-noise.ts`. The wanted
  *   width is `MODULE_WIDTH`. With this width, a case that takes the time of the hand code has its bound in the limit.
@@ -9,7 +9,9 @@
  * - `timedRounds` adds the rounds in small steps. It starts no step whose estimated end is after the limit of the total time.
  *
  * More rounds make the interval of the median narrower. They do not make the spread of one round smaller. Thus a case
- * with a spread above `MODULE_NOISE_CAP` still has no verdict.
+ * with a spread above `MODULE_NOISE_CAP` still has no verdict. A longer warm-up can make the spread smaller. The one run of
+ * `layout-1111` with `LONG_TIMING` has a width of 0.022, so its count is the first rounds. `pass-1111` has no run with this
+ * timing yet, and its count is an estimate from the other cases.
  *
  * @packageDocumentation
  */
@@ -20,10 +22,10 @@ import type { NoiseRun } from "./modules-noise.ts";
 import { MODULE_LIMIT } from "./modules-report.ts";
 
 /**
- * The cases that get the computed rounds: the two layouts of 1,111 nodes. Two other cases are wide in `modules-noise.ts`:
+ * The cases that get the computed rounds: the two layouts of 1,111 nodes. Two other cases had wide reads:
  *
  * - `tree-1000` takes approximately 0.7 times the time of the hand code, so a wide bound is still in the limit.
- * - `pass-mixed` has so much noise that 40 rounds are not enough. More minutes give no verdict.
+ * - `pass-mixed` had so much noise with the short warm-up that 40 rounds were not enough. More minutes gave no verdict.
  */
 export const COMPUTED_CASES: readonly string[] = ["layout-1111", "pass-1111"];
 /** The wanted width of a case on a log scale: the distance from the time of the hand code to the limit. */

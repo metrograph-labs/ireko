@@ -22,11 +22,11 @@ for each unit, and the module of that program in the entry `ireko`. Four units a
 | `normalize` | `hand` | A program in Vex. Need 2 below. |
 | `relax` | `hand` | A program in Vex. Need 3 below. |
 | `force` | `hand` | After `relax`: this strategy only prepares the boxes and the springs for `relax`. |
-| `side` | `hand` | A decision. This unit is one constant table with four entries, so a module computes nothing. |
+| `side` | `hand` | A decision. This unit is one constant table with four entries and the corner of a block, one line for each side. A module is larger than that. |
 
 ## The room in the size budget
 
-On 2027-01-01 the entry `ireko: layout` has 20,136 B and a limit of 20,300 B, so its room is 164 B. The numbers below
+On 2027-01-01 the entry `ireko: layout` has 20,050 B and a limit of 20,300 B, so its room is 250 B. The numbers below
 are the least growth of the entry with one more unit on its module. The variant removes the hand code of the unit, and it
 has no code between the engine and the module. The real growth is larger, because the engine needs that code.
 
@@ -35,7 +35,7 @@ has no code between the engine and the module. The real growth is larger, becaus
 | `straight` | 509 B | 367 B |
 | `orthogonal` | 582 B | 444 B |
 | `layers` | 739 B | 670 B |
-| `shape` | 1,064 B at the pin, 994 B at `0eb5339c` | the print has no input checks |
+| `shape` | 1,148 B at the pin, 1,075 B at `0eb5339c`, each one with the join of equal levels | the print has no input checks |
 | `avoid` | 2,853 B | 2,723 B |
 
 No unit is in the room. The row `shape` is a read of 2027-01-01. The other rows are reads of Vex at `0bc7cd0c`, from
@@ -55,18 +55,18 @@ and the shapes are equal.
 
 | Cut | Size of the entry | Over the limit |
 |---|---|---|
-| None: `shape` is on its module | 21,130 B | 830 B |
-| 1. The prints of `measure` and `place` have no input checks (`input: "trust"`) | 20,920 B | 620 B |
-| 2. One file has one copy of the helpers that the five prints share | 20,583 B | 283 B |
-| 3. One function has the loop for the rows and for the columns | 20,581 B | 281 B |
-| 4. The sort has one pass, and no second pass for the bands that are not finite | 20,541 B | 241 B |
-| 5. The sort helper calls the sort of JavaScript | 20,350 B | 50 B |
+| None: `shape` is on its module | 21,125 B | 825 B |
+| 1. The prints of `measure` and `place` have no input checks (`input: "trust"`) | 20,918 B | 618 B |
+| 2. One file has one copy of the helpers that the five prints share | 20,581 B | 281 B |
+| 3. One function has the loop for the rows and for the columns | 20,571 B | 271 B |
+| 4. The sort has one pass, and no second pass for the bands that are not finite | 20,538 B | 238 B |
+| 5. The sort helper calls the sort of JavaScript | 20,347 B | 47 B |
 
 So these five cuts together do not put `shape` in the budget. The other units need their own room after that. Cut 5 can
 also make the module slower, and the speed gate has no run with it.
 
 Cut 1 is ready for Vex: add `input: "trust"` to the rows `place` and `measure` of the table in
-`packages/pilots/src/ireko-modules.ts`. It takes 212 B from the entry with no other change. All 396 tests of
+`packages/pilots/src/ireko-modules.ts`. It takes 207 B from the entry with no other change. All 396 tests of
 `packages/ireko` passed with the two prints, and no golden file changed. Move the pin in the same step, because the
 committed files then differ from the prints of Vex.
 
@@ -75,7 +75,7 @@ committed files then differ from the prints of Vex.
 The count is 4 of 17, and more prints of the same form do not give 17. This page changes no
 unit, so the work on the units stays open. Three decisions come first:
 
-1. The budget of the entry. With the known cuts, the first unit is over the limit by 50 B, and `layers` needs more bytes
+1. The budget of the entry. With the known cuts, the first unit is over the limit by 47 B, and `layers` needs more bytes
    after it.
 2. The place of `straight`, `orthogonal` and `avoid`. Their code is in `@mark1russell7/highways`, so a module of these
    units goes there. A count that reads only the files of ireko cannot see it. Without these units, the largest count is

@@ -10,6 +10,11 @@
  *
  * The inputs have no random values, so each arm reads the same input.
  *
+ * The cases of 1,111 nodes and `pass-mixed` have the long timing. V8 compiles by the count of calls, and a call of some
+ * milliseconds gives few calls in a short warm-up. With a warm-up of 0.7 s, V8 compiled the code of `layout-1111` again in
+ * the counted samples. Then the time of one process in 4 changed by more than 10 percent in these samples, and each
+ * process gave another time. With the long timing, no process of this case changed by more than 5 percent.
+ *
  * @packageDocumentation
  */
 
@@ -40,8 +45,10 @@ export interface ModuleTiming {
 
 /** The timing of a case with a short call. */
 export const SHORT_TIMING: ModuleTiming = { warmMs: 700, samples: 25 };
-/** The timing of a full layout. A long call gives few calls in a short warm-up, so V8 compiles its code again later. */
-export const LONG_TIMING: ModuleTiming = { warmMs: 2000, samples: 25 };
+/** The timing of `pass-111` and `pass-11111`. The time of their processes is steady, so they need no longer timing. */
+export const PASS_TIMING: ModuleTiming = { warmMs: 2000, samples: 25 };
+/** The timing of a full layout with a call of some milliseconds. */
+export const LONG_TIMING: ModuleTiming = { warmMs: 3000, samples: 75 };
 
 /** One case of the bench. */
 export interface ModuleCase {
@@ -107,8 +114,9 @@ function fullTree(depth: number, id = "n"): NodeSpec {
   return depth === 0 ? { id } : { id, layout: "tree", children: range(10, (i) => fullTree(depth - 1, `${id}.${String(i)}`)) };
 }
 
-const layoutCase = (depth: number): ModuleCase => ({
+const layoutCase = (depth: number, timing = SHORT_TIMING): ModuleCase => ({
   id: `layout-${String((10 ** (depth + 1) - 1) / 9)}`,
+  timing,
   run: ({ layout }) => {
     const input: LayoutInput = { root: fullTree(depth) };
     return () => layout(input);
@@ -125,9 +133,9 @@ function mixedTree(depth: number, index: number, id = "m"): NodeSpec {
   return { ...node, layout: "tree", children: range(1 + ((index * 13 + depth * 5) % 7), (i) => mixedTree(depth - 1, index * 3 + i, `${id}.${String(i)}`)) };
 }
 
-const passCase = (name: string, make: () => NodeSpec): ModuleCase => ({
+const passCase = (name: string, make: () => NodeSpec, timing = LONG_TIMING): ModuleCase => ({
   id: `pass-${name}`,
-  timing: LONG_TIMING,
+  timing,
   run: ({ passLayout }) => {
     const input: LayoutInput = { root: make() };
     return () => passLayout(input);
@@ -146,10 +154,10 @@ export const MODULE_CASES: readonly ModuleCase[] = [
   shapeCase(12),
   shapeCase(200),
   layoutCase(2),
-  layoutCase(3),
-  passCase("111", () => fullTree(2)),
+  layoutCase(3, LONG_TIMING),
+  passCase("111", () => fullTree(2), PASS_TIMING),
   passCase("1111", () => fullTree(3)),
-  passCase("11111", () => fullTree(4)),
+  passCase("11111", () => fullTree(4), PASS_TIMING),
   passCase("mixed", () => mixedTree(5, 1)),
 ];
 

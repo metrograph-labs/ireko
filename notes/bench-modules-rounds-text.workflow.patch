@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/bench-modules.yml b/.github/workflows/bench-modules.yml
+index d62483d..0924e0e 100644
+--- a/.github/workflows/bench-modules.yml
++++ b/.github/workflows/bench-modules.yml
+@@ -18,7 +18,7 @@ on:
+   workflow_dispatch:
+     inputs:
+       rounds:
+-        description: The first rounds of each case and pair. The cases of 1,111 nodes get more.
++        description: The first rounds of each case and pair. The cases of 1,111 nodes get more when the noise of earlier runs asks for them.
+         default: "10"
+       cases:
+         description: The names of the cases, with commas. Empty means each case.

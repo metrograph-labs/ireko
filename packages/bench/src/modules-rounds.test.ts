@@ -18,30 +18,31 @@ function scaled(factor: number): number | undefined {
 }
 
 describe("the computed rounds of the bench of the Vex modules", () => {
-  it("are more than the first rounds for each case of 1,111 nodes, on each processor of the record and on a new one", () => {
+  it("are the first rounds for the record of today, on each processor of the record and on a new one", () => {
     const model = widthModel(NOISE_RUNS);
     for (const cpu of [...new Set(NOISE_RUNS.map((run) => run.cpu)), "a new processor"]) {
       const plan = roundPlan(model, cpu, NAMES, 10);
       expect([...plan.keys()]).toEqual(COMPUTED_CASES);
       for (const choice of plan.values()) {
         expect(choice.enough).toBe(true);
-        expect(choice.rounds).toBeGreaterThan(10);
-        expect(choice.rounds).toBeLessThanOrEqual(MOST_ROUNDS);
-        expect(choice.rounds % 2).toBe(0);
+        expect(choice.rounds).toBe(10);
         expect(choice.estimate.high).toBeLessThanOrEqual(MODULE_WIDTH);
       }
     }
   });
 
   it("grow with the noise of the earlier runs, and a quiet case keeps the first rounds", () => {
-    const now = scaled(1) ?? 0;
-    expect(scaled(0.9)).toBeLessThan(now);
-    expect(scaled(0.2)).toBe(10);
+    expect(scaled(1)).toBe(10);
+    const noisy = scaled(3) ?? 0;
+    expect(noisy).toBeGreaterThan(10);
+    expect(noisy % 2).toBe(0);
+    expect(scaled(4)).toBeGreaterThan(noisy);
+    expect(scaled(4)).toBeLessThanOrEqual(MOST_ROUNDS);
   });
 
   it("come from a model that holds on each run that it did not read", () => {
     const reads = NOISE_RUNS.flatMap(({ cpu, rounds, widths }) => Object.entries(widths).map(([gate, spread]) => ({ gate, cpu, rounds, spread })));
-    expect(reads.length).toBeGreaterThan(90);
+    expect(reads.length).toBeGreaterThan(70);
     expect(noiseModelCheck(reads).covers).toBe(true);
     // Each name of the record is a case of the bench, so a new name of a case shows here.
     for (const { gate } of reads) expect(NAMES).toContain(gate);

@@ -27,3 +27,8 @@ export function finite(value: unknown, fallback: number, site: NumberSite, issue
   });
   return fallback;
 }
+
+/** This function tells if `v` is a finite number more than 0: the check of each size that the caller gives. */
+export function positive(v: unknown): v is number {
+  return typeof v === "number" && Number.isFinite(v) && v > 0;
+}

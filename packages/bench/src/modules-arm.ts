@@ -1,7 +1,7 @@
 /**
  * One arm of the bench of the Vex modules in its own process: `node src/modules-arm.ts --arm <hand | vex> --case <id>`.
  * It makes the input of the case and times many calls with `timeArm` of `@mark1russell7/rigor-bench`. Then it prints one
- * JSON line. The line has the median time `ms` of a call, the hash of the result, the warm check and the memory peak.
+ * JSON line. The line has the median time `ms` of a call, the hash of the result, the samples, the warm check and the memory peak.
  *
  * With the variable `BENCH_HASHES`, the arm also adds a line `{ arm, case, hash }` to that file.
  *
@@ -31,10 +31,10 @@ if (!isArm(arm) || id === undefined) {
   process.exit(2);
 }
 const entry = moduleCaseOf(id);
-const { samples, warmMs } = entry.timing ?? SHORT_TIMING;
+const { samples: count, warmMs } = entry.timing ?? SHORT_TIMING;
 const run = entry.run(await codeOf(arm));
 const hash = canonicalHash(run());
-const { ms, warm } = timeArm(run, { samples, targetMs: SAMPLE_MS, warmMs });
+const { ms, warm, samples } = timeArm(run, { samples: count, targetMs: SAMPLE_MS, warmMs });
 const file = process.env["BENCH_HASHES"];
 if (file !== undefined && file !== "") fs.appendFileSync(file, `${JSON.stringify({ arm, case: id, hash })}\n`);
-console.log(JSON.stringify({ ms, hash, warm, peakRss: peakRss() }));
+console.log(JSON.stringify({ ms, hash, warm, samples, peakRss: peakRss() }));

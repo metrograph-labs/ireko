@@ -10,7 +10,7 @@ import type { Router } from "../router.ts";
 import { straight } from "../routers.ts";
 import type { AnyStrategy } from "../strategy.ts";
 import { audit } from "./audit.ts";
-import { finite } from "./finite.ts";
+import { finite, positive } from "./finite.ts";
 import { graphRoute } from "./graph-route.ts";
 import { measure } from "./measure.ts";
 import { normalize } from "./normalize.ts";
@@ -153,10 +153,6 @@ function resolve(o: LayoutOptions, routers: ReadonlyMap<string, Router>, issues:
     strict: o.strict === true,
     trace: o.trace,
   };
-}
-
-function positive(v: number): boolean {
-  return Number.isFinite(v) && v > 0;
 }
 
 function invalidSize(size: LayoutOptions["nodeSize"], issues: Issue[]): { width: number; height: number } {

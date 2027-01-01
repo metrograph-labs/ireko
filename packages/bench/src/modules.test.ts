@@ -12,6 +12,12 @@ describe("the cases of the bench of the Vex modules", () => {
     expect(() => moduleCaseOf("tree-13")).toThrow(/There is no case tree-13/);
   });
 
+  it("have a long warm-up when a process changes its time after a short one, because V8 compiles by the count of calls", () => {
+    expect(LONG_TIMING.warmMs).toBeGreaterThanOrEqual(3000);
+    expect(LONG_TIMING.samples).toBeGreaterThanOrEqual(75);
+    expect(MODULE_CASES.filter((entry) => entry.timing === LONG_TIMING).map((entry) => entry.id)).toEqual(["layout-1111", "pass-1111", "pass-mixed"]);
+  });
+
   it("give the same result in the two arms, and the arms are not the same code", async () => {
     const [hand, vex] = await Promise.all([codeOf("hand"), codeOf("vex")]);
     expect(hand.tree).not.toBe(vex.tree);
@@ -24,8 +30,8 @@ describe("the cases of the bench of the Vex modules", () => {
   it("have the shapes pass alone: the arms share the other passes, and the result is the result of the full entry", async () => {
     const pass = MODULE_CASES.filter((entry) => entry.id.startsWith("pass-"));
     expect(pass.map((entry) => entry.id)).toEqual(["pass-111", "pass-1111", "pass-11111", "pass-mixed"]);
-    // A full layout has a long warm-up: V8 compiles its code again after the short one.
-    for (const entry of pass) expect(entry.timing).toBe(LONG_TIMING);
+    // A full layout has a longer warm-up than the small cases: V8 compiles its code again after the short one.
+    for (const entry of pass) expect(entry.timing?.warmMs).toBeGreaterThanOrEqual(2000);
     const vex = await codeOf("vex");
     const hash = (id: string): string => canonicalHash(moduleCaseOf(id).run(vex)());
     expect(hash("pass-1111")).toBe(hash("layout-1111"));

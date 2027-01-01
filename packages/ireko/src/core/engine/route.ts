@@ -8,6 +8,7 @@ import type { Issue, PlacedEdge, PlacedNode } from "../model.ts";
 import { straight } from "../routers.ts";
 import type { Router } from "../router.ts";
 import type { Direction } from "../strategy.ts";
+import { holdsOf } from "./audit.ts";
 import type { Context, Normalized } from "./types.ts";
 
 /** This function gives the routed edges. It adds its findings to `issues`. */
@@ -87,13 +88,7 @@ export const MAX_OBSTACLES = 32;
  */
 function obstaclesOf(norm: Normalized, nodes: readonly PlacedNode[]): (s: number, t: number) => Rect[] {
   const n = norm.nodes.length;
-  // In the pre-order, the subtree of a node is the range of indexes from the node to end[node].
-  const end = new Int32Array(n);
-  for (let i = n - 1; i >= 0; i--) {
-    const children = at(norm.nodes, i).children;
-    end[i] = children.length === 0 ? i + 1 : at(end, at(children, children.length - 1));
-  }
-  const holds = (a: number, b: number): boolean => b > a && b < at(end, a) && at(norm.nodes, a).mode === "nested";
+  const holds = holdsOf(norm);
   return (s, t) => {
     const a = centerOf(at(nodes, s));
     const b = centerOf(at(nodes, t));
