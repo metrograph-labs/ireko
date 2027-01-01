@@ -40,8 +40,7 @@ has no code between the engine and the module. The real growth is larger, becaus
 
 No unit is in the room. The row `shape` is a read of 2027-01-01. The other rows are reads of Vex at `0bc7cd0c`, from
 the time before the routers moved to `@mark1russell7/highways`. At that commit the growth of `shape` was 879 B, so its
-print got larger after it. The prints of `layers` and `straight` are the same at
-`0eb5339c`.
+print got larger after it. The prints of `layers` and `straight` are the same at `0eb5339c`.
 
 To read the row `shape` again, print the modules of a checkout of Vex into this repository. Its script
 `packages/pilots/scripts/module-bytes.ts` does this with the option `--write`. Then start `node scripts/shapes-size.ts`
@@ -50,16 +49,18 @@ in `packages/ireko`.
 ## The cuts that are known, for the unit `shape`
 
 Each cut is a change of Vex, not of ireko. Each row has the cuts of the rows above it, and the prints are those of Vex at
-`0eb5339c`. The cuts 3, 4 and 5 are edits of the print by hand, and no test examined their layouts.
+`0eb5339c`. The script `node scripts/shape-cuts.ts <checkout of Vex>` in `packages/ireko` prints this table. The cuts 3, 4
+and 5 are edits of the print by hand. The script compares each edited module with the print on 500 inputs with finite bands,
+and the shapes are equal.
 
 | Cut | Size of the entry | Over the limit |
 |---|---|---|
 | None: `shape` is on its module | 21,130 B | 830 B |
 | 1. The prints of `measure` and `place` have no input checks (`input: "trust"`) | 20,920 B | 620 B |
-| 2. One file has one copy of the helpers that the five prints share | 20,613 B | 313 B |
-| 3. One function has the loop for the rows and for the columns | 20,606 B | 306 B |
-| 4. The sort has one pass, and no second pass for the bands that are not finite | 20,570 B | 270 B |
-| 5. The sort helper calls the sort of JavaScript | 20,376 B | 76 B |
+| 2. One file has one copy of the helpers that the five prints share | 20,583 B | 283 B |
+| 3. One function has the loop for the rows and for the columns | 20,581 B | 281 B |
+| 4. The sort has one pass, and no second pass for the bands that are not finite | 20,541 B | 241 B |
+| 5. The sort helper calls the sort of JavaScript | 20,350 B | 50 B |
 
 So these five cuts together do not put `shape` in the budget. The other units need their own room after that. Cut 5 can
 also make the module slower, and the speed gate has no run with it.
@@ -71,12 +72,16 @@ committed files then differ from the prints of Vex.
 
 ## What the count of 17 needs
 
-The count is 4 of 17, and more prints of the same form do not give 17. Two decisions come first:
+The count is 4 of 17, and more prints of the same form do not give 17. This page changes no
+unit, so the work on the units stays open. Three decisions come first:
 
-1. The budget of the entry. With the known cuts, the first unit is over the limit by 76 B, and `layers` needs more bytes after it.
+1. The budget of the entry. With the known cuts, the first unit is over the limit by 50 B, and `layers` needs more bytes
+   after it.
 2. The place of `straight`, `orthogonal` and `avoid`. Their code is in `@mark1russell7/highways`, so a module of these
    units goes there. A count that reads only the files of ireko cannot see it. Without these units, the largest count is
    14.
+3. The unit `side`. It is one constant table, so a module computes nothing. Keep it as a hand unit, or take it out of the
+   list. Without `side` also, the largest count is 13.
 
 ## The needs of the compiler, with the smallest example of each
 
