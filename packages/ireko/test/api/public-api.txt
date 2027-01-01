@@ -235,6 +235,21 @@ strategyCatalog: ./strategy-catalog#strategyCatalog
 
 file ./strategy-catalog.json: strategy-catalog.json
 
+## Names: form 2
+
+CSSProperties: react#CSSProperties
+Edge: @xyflow/react#Edge
+EdgeProps: @xyflow/react#EdgeProps
+Node: @xyflow/react#Node
+NodeProps: @xyflow/react#NodeProps
+ReactElement: react#ReactElement
+layout: global
+
+## Private declarations
+
+### ~#Side
+type Side = "bottom" | "top" | "left" | "right";
+
 ## Declarations
 
 ### .#AnyStrategy
