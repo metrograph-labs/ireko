@@ -15,5 +15,7 @@
   "roadmap": "docs/REVIEW.md",
   "site-check": true,
   "site-check-pages": "/,/playground/,/releases/,/status/",
-  "data-stamps": "packages/site/dist/data-stamps.json"
+  "data-stamps": "packages/site/dist/data-stamps.json",
+  "site-bar": true,
+  "site-bar-npm": "ireko"
 }

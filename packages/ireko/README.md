@@ -6,7 +6,7 @@
 
 [Guide](https://metrograph-labs.github.io/ireko/learn/tour/) · [Playground](https://metrograph-labs.github.io/ireko/playground/) · [Gallery](https://metrograph-labs.github.io/ireko/gallery/) · [API](https://metrograph-labs.github.io/ireko/reference/api/) · [React Flow](https://metrograph-labs.github.io/ireko/guides/react-flow/)
 
-ireko (入れ子) is the Japanese word for a set of boxes that fit inside each other. The library lays out trees of nested boxes: a grid of rings of trees, an architecture diagram, a tidy organization chart or React Flow sub-flows. It has no runtime dependencies. The core is approximately 13 kB after minification and gzip.
+ireko (入れ子) is the Japanese word for a set of boxes that fit inside each other. The library lays out trees of nested boxes: a grid of rings of trees, an architecture diagram, a tidy organization chart or React Flow sub-flows. Its one runtime dependency is [`@mark1russell7/highways`](https://www.npmjs.com/package/@mark1russell7/highways), which routes the edges. The core is approximately 13 kB after minification and gzip.
 
 ## Install
 
@@ -68,7 +68,7 @@ if (parsed.ok) document.body.innerHTML = toSVG(layout(parsed.input));
 
 | Import | Contents |
 | --- | --- |
-| `ireko` | The engine, the strategies, the routers, the audit and the builder. It imports nothing. |
+| `ireko` | The engine, the strategies, the routers, the audit and the builder. It imports the routers of `@mark1russell7/highways`. |
 | `ireko/text` | `parse` and `print` for the text language |
 | `ireko/svg` | `toSVG` (a string, also on a server) and `mountSvg` (a live view) |
 | `ireko/dom` | `mountDom`: a live view with one element for each box |

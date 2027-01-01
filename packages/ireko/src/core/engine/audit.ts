@@ -81,7 +81,7 @@ function clipRoots(nodes: readonly PlacedNode[], container: readonly number[]): 
  * is its nearest nested ancestor, so `a` holds `b` when `a` is nested and `b` is in its subtree. In the pre-order,
  * a subtree is a range of indexes. Thus the test takes constant time.
  */
-function holdsOf(norm: Normalized): (a: number, b: number) => boolean {
+export function holdsOf(norm: Normalized): (a: number, b: number) => boolean {
   const n = norm.nodes.length;
   const end = new Int32Array(n);
   // The reverse pre-order visits the children of a node before the node.

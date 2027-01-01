@@ -32,8 +32,7 @@ export interface Ordering {
 export function properGraph(k: number, layer: readonly number[], edges: readonly ChildEdge[]): ProperGraph {
   const layers = [...layer];
   const segments: [number, number][] = [];
-  for (const e of edges) {
-    if (e.from === e.to || e.from < 0 || e.to < 0 || e.from >= k || e.to >= k) continue;
+  for (const e of edgesIn(k, edges)) {
     // A turned edge goes against the flow: its upper end is its target.
     const forward = at(layer, e.from) < at(layer, e.to);
     const top = forward ? e.from : e.to;
@@ -147,4 +146,9 @@ export function orderLayers(k: number, layer: readonly number[], edges: readonly
     crossings.push(fewest);
   }
   return { order: best.map((nodes) => nodes.filter((v) => v < k)), proper: best, crossings };
+}
+
+/** This function gives the edges between two different children of `k` children. */
+export function edgesIn(k: number, edges: readonly ChildEdge[]): ChildEdge[] {
+  return edges.filter((e) => e.from !== e.to && e.from >= 0 && e.to >= 0 && e.from < k && e.to < k);
 }
