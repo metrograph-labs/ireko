@@ -805,7 +805,7 @@ The research ranks these actions by effect:
 | Question | Read | Answer |
 |---|---|---|
 | Are the bits equal? | `shape-vex.test.ts` compares more than 1000 linked nodes with `Object.is`. `shapes-size.test.ts` compares more than 300 full layouts. | Yes |
-| Does the module fit in the size budget? | `{ layout }` has 20,050 B with the hand code, and 21,198 B with the module (2027-01-01). The growth is 1,148 B, and the limit of 20.3 kB leaves 250 B. The growth includes the join of children with the same levels. The newer print in `notes/` had a growth of 879 B without this join. | No |
+| Does the module fit in the size budget? | `{ layout }` has 20,050 B with the hand code, and 21,198 B with the module (2027-01-01). The growth is 1,148 B, and the limit of 20.3 kB leaves 250 B. The growth includes the join of children with the same levels. With the newer print in `notes/` the growth is 1,075 B. | No |
 | Is a layout at most 1.1 times the hand code? | The four cases `pass-*` in the table below. Each bound is less than 1.1. Two cases have an outcome, and two have too much noise for one. | Yes in two cases, no outcome in two |
 
 The time of a full layout where only the shapes pass differs, module / hand code. Each case has 10 rounds of fresh processes on GitHub Actions (AMD EPYC 7763, `actions/runs/52325745482`). The bound is the high end of the interval with the noise of the A/A pair:
