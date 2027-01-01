@@ -26,29 +26,57 @@ for each unit, and the module of that program in the entry `ireko`. Four units a
 
 ## The room in the size budget
 
-The entry `ireko: layout` has 20,099 B and a limit of 20,300 B, so its room is 201 B. The numbers below are the least
-growth of the entry with one more unit on its module. The variant removes the hand code of the unit, and it has no code
-between the engine and the module. The real growth is larger, because the engine needs that code.
+On 2027-01-01 the entry `ireko: layout` has 20,136 B and a limit of 20,300 B, so its room is 164 B. The numbers below
+are the least growth of the entry with one more unit on its module. The variant removes the hand code of the unit, and it
+has no code between the engine and the module. The real growth is larger, because the engine needs that code.
 
 | Unit | Growth with the print of Vex | Growth with the print without input checks |
 |---|---|---|
 | `straight` | 509 B | 367 B |
 | `orthogonal` | 582 B | 444 B |
 | `layers` | 739 B | 670 B |
-| `shape` | 1,059 B at the pin, 879 B at `0bc7cd0c` | the print has no input checks |
+| `shape` | 1,064 B at the pin, 994 B at `0eb5339c` | the print has no input checks |
 | `avoid` | 2,853 B | 2,723 B |
 
-No unit is in the room. The prints of `layers`, `straight`, `orthogonal` and `avoid` are those of Vex at `0bc7cd0c`.
+No unit is in the room. The row `shape` is a read of 2027-01-01. The other rows are reads of Vex at `0bc7cd0c`, from
+the time before the routers moved to `@mark1russell7/highways`. At that commit the growth of `shape` was 879 B, so its
+print got larger after it. The prints of `layers` and `straight` are the same at
+`0eb5339c`.
 
-Three changes of the prints give room. They are changes of Vex, not of ireko:
+To read the row `shape` again, print the modules of a checkout of Vex into this repository. Its script
+`packages/pilots/scripts/module-bytes.ts` does this with the option `--write`. Then start `node scripts/shapes-size.ts`
+in `packages/ireko`.
 
-1. The prints of `measure` and `place` without input checks (`input: "trust"`) take away 209 B. The other four prints of
-   ireko have no input checks.
-2. One file for more than one program has one copy of the shared helpers. The six prints have their own copies now.
-3. The program `NODE_SHAPE` has the same loop for the rows and for the columns. One function for the two loops makes the
-   print smaller.
+## The cuts that are known, for the unit `shape`
 
-In an experiment with `shape`, the changes 1 and 2 left a growth of 387 B. That is 186 B over the room.
+Each cut is a change of Vex, not of ireko. Each row has the cuts of the rows above it, and the prints are those of Vex at
+`0eb5339c`. The cuts 3, 4 and 5 are edits of the print by hand, and no test examined their layouts.
+
+| Cut | Size of the entry | Over the limit |
+|---|---|---|
+| None: `shape` is on its module | 21,130 B | 830 B |
+| 1. The prints of `measure` and `place` have no input checks (`input: "trust"`) | 20,920 B | 620 B |
+| 2. One file has one copy of the helpers that the five prints share | 20,613 B | 313 B |
+| 3. One function has the loop for the rows and for the columns | 20,606 B | 306 B |
+| 4. The sort has one pass, and no second pass for the bands that are not finite | 20,570 B | 270 B |
+| 5. The sort helper calls the sort of JavaScript | 20,376 B | 76 B |
+
+So these five cuts together do not put `shape` in the budget. The other units need their own room after that. Cut 5 can
+also make the module slower, and the speed gate has no run with it.
+
+Cut 1 is ready for Vex: add `input: "trust"` to the rows `place` and `measure` of the table in
+`packages/pilots/src/ireko-modules.ts`. It takes 212 B from the entry with no other change. All 396 tests of
+`packages/ireko` passed with the two prints, and no golden file changed. Move the pin in the same step, because the
+committed files then differ from the prints of Vex.
+
+## What the count of 17 needs
+
+The count is 4 of 17, and more prints of the same form do not give 17. Two decisions come first:
+
+1. The budget of the entry. With the known cuts, the first unit is over the limit by 76 B, and `layers` needs more bytes after it.
+2. The place of `straight`, `orthogonal` and `avoid`. Their code is in `@mark1russell7/highways`, so a module of these
+   units goes there. A count that reads only the files of ireko cannot see it. Without these units, the largest count is
+   14.
 
 ## The needs of the compiler, with the smallest example of each
 
@@ -113,10 +141,11 @@ The module of `tree` is a file `tree.generated.ts`, and the other modules are fi
 
 ## The files of this folder
 
-- `vex-modules-pin.workflow.patch` moves the pin of Vex in `ci.yml` from `5a2b53a4` to `0bc7cd0c`. It also has the two
-  prints that change (`shape` and `tree`) and the change note. The entry `ireko/shapes` gets 281 B smaller. A person who
-  can change a workflow applies it with `git apply notes/vex-modules-pin.workflow.patch`. Apply it as one commit, because
-  the job `Module bytes` compares the prints with the pin.
-  Do not apply it before the time of the small shapes is correct. On one Xeon 8573C the ratio of `shape-12` to the hand
-  code went from 0.919 to 1.127 with the new print, and the limit is 1.1. These are one run before and one run after
-  (2026-12-29). On an EPYC 9V74 there is no run with the new print.
+- `vex-modules-pin.workflow.patch` moves the pin of Vex in `ci.yml` from `5a2b53a4` to `0eb5339c`. It also has the two
+  prints that change (`shape` and `tree`) and the change note. The entry `ireko/shapes` gets 152 B smaller. All 396
+  tests of `packages/ireko` passed with the prints, and no golden file changed. A person who can change a workflow
+  applies it with `git apply notes/vex-modules-pin.workflow.patch`. Apply it as one commit, because the job
+  `Module bytes` compares the prints with the pin.
+  Read the table of `Bench modules` on that pull request before the merge. An earlier print, of Vex at `0bc7cd0c`, took
+  `shape-12` from 0.919 to 1.127 times the hand code on one Xeon 8573C, and the limit is 1.1. Vex changed the sort and the
+  fold of the print after that. The print of this patch has no run of the bench.
