@@ -80,10 +80,6 @@ export default defineConfig({
       ],
       logo: { src: "./src/assets/mark.svg", replacesTitle: false },
       favicon: "/favicon.svg",
-      social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/metrograph-labs/ireko" },
-        { icon: "npm", label: "npm", href: "https://www.npmjs.com/package/ireko" },
-      ],
       editLink: { baseUrl: "https://github.com/metrograph-labs/ireko/edit/main/packages/site/" },
       customCss: [
         "@fontsource-variable/atkinson-hyperlegible-next",
@@ -95,7 +91,12 @@ export default defineConfig({
         "./src/styles/docs.css",
         "./src/styles/figures.css",
       ],
-      components: { Hero: "./src/components/Hero.astro", Search: "./src/components/Search.astro" },
+      components: {
+        Banner: "./src/components/Banner.astro",
+        Hero: "./src/components/Hero.astro",
+        Search: "./src/components/Search.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
+      },
       expressiveCode: { defaultProps: { wrap: true } },
       routeMiddleware: "./src/routeData.ts",
       lastUpdated: true,
@@ -112,7 +113,7 @@ export default defineConfig({
         { label: "Compare", items: ["compare"] },
         { label: "Reference", items: ["reference/api", "reference/options", "reference/issues"] },
         // These two pages are not of this build: the Pages workflow adds them, so each link is a full URL.
-        { label: "About", items: ["about", { label: "Releases", link: `${site}${base}/releases/` }, { label: "Status", link: `${site}${base}/status/` }] },
+        { label: "About", items: ["about"] },
       ],
     }),
     react(),

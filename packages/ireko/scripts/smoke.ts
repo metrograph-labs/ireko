@@ -5,8 +5,8 @@
 //   pnpm smoke --tarball <file>   test a tarball that `pnpm pack` made
 //   pnpm smoke --keep             keep the temporary folder, and print its path
 //
-// The script pnpm smoke uses tsx, because Node.js 22.12 cannot read TypeScript. The release workflow starts smoke.mjs,
-// which loads this file.
+// The script pnpm smoke uses tsx, because Node.js 22.12 cannot read TypeScript. The release workflow starts this file
+// directly, with the Node.js version of .nvmrc.
 //
 // The steps:
 //   1. The packed manifest: each entry point is in the tarball, with the README, the LICENSE and the CHANGELOG.
@@ -129,7 +129,7 @@ try {
     .flatMap(([f, content]) => ((JSON.parse(content.toString("utf8")) as { readonly sources?: readonly string[] }).sources ?? []).filter((s) => s.includes("node_modules/.pnpm/")).map((s) => `${f}: ${s}`));
   check(storePaths.length === 0, `no source map names a path in the pnpm store${storePaths.length ? `: ${storePaths.join(", ")}` : ""}`);
   ok(`${String(files.size)} files`);
-  check(manifest.dependencies === undefined || Object.keys(manifest.dependencies).length === 0, "the package has no runtime dependencies");
+  check(Object.keys(manifest.dependencies ?? {}).join() === "@mark1russell7/highways", "the only runtime dependency is @mark1russell7/highways");
 
   // 2. publint and attw.
   step("publint and attw");

@@ -13,7 +13,7 @@ import { timeArm } from "@mark1russell7/rigor-bench";
 import { peakRss } from "@mark1russell7/rigor-bench/fresh";
 import { canonicalHash } from "@mark1russell7/rigor-generators";
 import { codeOf } from "./modules-code.ts";
-import { MODULE_ARMS, type ModuleArm, moduleCaseOf } from "./modules.ts";
+import { MODULE_ARMS, type ModuleArm, moduleCaseOf, SHORT_TIMING } from "./modules.ts";
 
 /** The least time of one sample, in milliseconds. */
 const SAMPLE_MS = 10;
@@ -30,10 +30,11 @@ if (!isArm(arm) || id === undefined) {
   console.error("Usage: node src/modules-arm.ts --arm <hand | vex> --case <id>");
   process.exit(2);
 }
-const { run: runOf, timing: { warmMs, samples: count } } = moduleCaseOf(id);
-const run = runOf(await codeOf(arm));
+const entry = moduleCaseOf(id);
+const { samples: count, warmMs } = entry.timing ?? SHORT_TIMING;
+const run = entry.run(await codeOf(arm));
 const hash = canonicalHash(run());
-const { ms, warm, samples } = timeArm(run, { warmMs, samples: count, targetMs: SAMPLE_MS });
+const { ms, warm, samples } = timeArm(run, { samples: count, targetMs: SAMPLE_MS, warmMs });
 const file = process.env["BENCH_HASHES"];
 if (file !== undefined && file !== "") fs.appendFileSync(file, `${JSON.stringify({ arm, case: id, hash })}\n`);
 console.log(JSON.stringify({ ms, hash, warm, samples, peakRss: peakRss() }));

@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { layout } from "../core/engine.ts";
-import type { Layout } from "../core/model.ts";
 import { examples } from "../examples/index.ts";
+import { goldenJson } from "../test/golden.ts";
 import { defectsOf } from "../test/invariants.ts";
 import { esc } from "./escape.ts";
 import { toSVG } from "./index.ts";
-
-/** This function writes a layout as JSON, with numbers rounded to three decimals, so a golden file is short and stable. */
-function goldenJson(out: Layout): string {
-  return `${JSON.stringify(out, (_key, value: unknown) => (typeof value === "number" ? Math.round(value * 1000) / 1000 || 0 : value), 2)}\n`;
-}
 
 describe("golden files of the examples", () => {
   for (const example of examples) {

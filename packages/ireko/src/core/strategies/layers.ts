@@ -11,8 +11,8 @@
  */
 import { at } from "../at.ts";
 import { defineStrategy, type ChildEdge, type LaneArea, type MeasuredChild, type Strategy } from "../strategy.ts";
-import { orderLayers, PASSES } from "./crossings.ts";
-import { DIRECTION, type Side } from "./side.ts";
+import { edgesIn, orderLayers, PASSES } from "./crossings.ts";
+import { DIRECTION, originOf, type Side } from "./side.ts";
 
 /** The options of the strategy `layers`. */
 export interface LayersOptions {
@@ -101,7 +101,7 @@ export const layers: Strategy<LayersOptions> = defineStrategy<LayersOptions>({
 
     const edgeFlow = DIRECTION[options.side];
     // In the linked mode, the layers go on the side of the node, centered on it.
-    const shift = mode === "nested" ? { x: 0, y: 0 } : linkedShift(options.side, self, widest, total, distance);
+    const shift = mode === "nested" ? { x: 0, y: 0 } : originOf(options.side, self, down ? { width: widest, height: total } : { width: total, height: widest }, distance);
     const lanes = names.map((name, i): LaneArea => {
       const from = at(starts, i);
       const size = beforeRun + at(breadths, i) + pad;
@@ -150,27 +150,13 @@ function laneOf(run: readonly number[], lane: readonly number[]): number {
   return at(lane, at(run, 0));
 }
 
-/** This function gives the move of the block of layers to the side of the node, in the linked mode. */
-function linkedShift(side: Side, self: { readonly width: number; readonly height: number }, widest: number, total: number, distance: number): { x: number; y: number } {
-  switch (side) {
-    case "bottom":
-      return { x: (self.width - widest) / 2, y: self.height + distance };
-    case "top":
-      return { x: (self.width - widest) / 2, y: -distance - total };
-    case "right":
-      return { x: self.width + distance, y: (self.height - widest) / 2 };
-    case "left":
-      return { x: -distance - total, y: (self.height - widest) / 2 };
-  }
-}
-
 /**
  * This function gives the layer of each child. It turns around the edges that close a cycle: the back edges of a
  * depth-first search. Then it gives each child the length of its longest path from a child with no edge into it.
  */
 function layersOf(k: number, edges: readonly ChildEdge[]): number[] {
   const next: number[][] = Array.from({ length: k }, () => []);
-  for (const e of edges) if (e.from !== e.to && e.from >= 0 && e.to >= 0 && e.from < k && e.to < k) at(next, e.from).push(e.to);
+  for (const e of edgesIn(k, edges)) at(next, e.from).push(e.to);
   // A depth-first search without recursion. A back edge goes to a child on the stack of the search.
   const state = new Uint8Array(k);
   const forward: number[][] = Array.from({ length: k }, () => []);

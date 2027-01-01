@@ -2,12 +2,13 @@
  * The route phase. It makes the tree edges and the extra edges, and it asks the router for the points of each edge.
  */
 import { at } from "../at.ts";
-import { clean, type Point, type Rect } from "../geometry.ts";
+import { centerOf, clean, type Point, type Rect } from "../geometry.ts";
 import { estimateWidth } from "../text.ts";
 import type { Issue, PlacedEdge, PlacedNode } from "../model.ts";
 import { straight } from "../routers.ts";
 import type { Router } from "../router.ts";
 import type { Direction } from "../strategy.ts";
+import { holdsOf } from "./audit.ts";
 import type { Context, Normalized } from "./types.ts";
 
 /** This function gives the routed edges. It adds its findings to `issues`. */
@@ -87,17 +88,10 @@ export const MAX_OBSTACLES = 32;
  */
 function obstaclesOf(norm: Normalized, nodes: readonly PlacedNode[]): (s: number, t: number) => Rect[] {
   const n = norm.nodes.length;
-  // In the pre-order, the subtree of a node is the range of indexes from the node to end[node].
-  const end = new Int32Array(n);
-  for (let i = n - 1; i >= 0; i--) {
-    const children = at(norm.nodes, i).children;
-    end[i] = children.length === 0 ? i + 1 : at(end, at(children, children.length - 1));
-  }
-  const holds = (a: number, b: number): boolean => b > a && b < at(end, a) && at(norm.nodes, a).mode === "nested";
+  const holds = holdsOf(norm);
   return (s, t) => {
-    const a = at(nodes, s);
-    const b = at(nodes, t);
-    const middle = { x: (a.x + a.width / 2 + b.x + b.width / 2) / 2, y: (a.y + a.height / 2 + b.y + b.height / 2) / 2 };
+    const a = centerOf(at(nodes, s));
+    const b = centerOf(at(nodes, t));
     const found: { r: Rect; d: number }[] = [];
     // The label of a container that holds an end is an obstacle too: the edge goes inside the container, not over its label.
     const labels: Rect[] = [];
@@ -108,8 +102,8 @@ function obstaclesOf(norm: Normalized, nodes: readonly PlacedNode[]): (s: number
         labels.push(labelBoxOf(r));
         continue;
       }
-      const d = Math.hypot(r.x + r.width / 2 - middle.x, r.y + r.height / 2 - middle.y);
-      found.push({ r: { x: r.x, y: r.y, width: r.width, height: r.height }, d });
+      const c = centerOf(r);
+      found.push({ r: { x: r.x, y: r.y, width: r.width, height: r.height }, d: Math.hypot(c.x - (a.x + b.x) / 2, c.y - (a.y + b.y) / 2) });
     }
     return [...found.toSorted((p, q) => p.d - q.d).slice(0, MAX_OBSTACLES).map((f) => f.r), ...labels];
   };

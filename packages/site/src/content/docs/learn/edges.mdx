@@ -82,7 +82,7 @@ An edge to a node that is not in the tree gives the finding [`UNKNOWN_EDGE_END`]
 
 ## Routers
 
-The router draws each edge after the engine places all boxes. The option `router` selects the router for the layout.
+The router draws each edge after the engine places all boxes. The option `router` selects the router for the layout. The code of the three routers is in [`@mark1russell7/highways`](https://www.npmjs.com/package/@mark1russell7/highways), and ireko has no routing code of its own.
 
 <Morph client:visible title="The router" height="18rem" states={routers} />
 
@@ -137,7 +137,7 @@ const through = result.issues.filter((issue) => issue.code === "EDGE_THROUGH_BOX
 
 For routes with horizontal and vertical lines in the containers, give `cornersRouter` the options `inner: "gutter"` and `outside: "clamp"`. These routes go around the boxes, as the routes of `avoid` do. In a layout with no edge between two containers, the routes outside the containers can have diagonal lines.
 
-ireko has no dependency on highways. A graph router is an object with a `route` function and an optional `name`:
+The entry `ireko` contains only the three small routers of highways. For `cornersRouter`, add highways to your own project. A graph router is an object with a `route` function and an optional `name`:
 
 ```ts
 interface GraphRouter {

@@ -300,7 +300,7 @@ interface Router {
 
 The anchors (center, or the point where the line crosses the box edge) move into the core, next to the routers. The built-in routers are `straight`, `orthogonal` and `curved`. Later versions add these routers (§13, P3):
 
-- `avoid`: an orthogonal router that goes around boxes. It uses A* on a sparse grid, with a cost for each bend. The obstacles of an edge are the siblings along its path through the tree, not its own ancestors.
+- `avoid`: an orthogonal router that goes around boxes. It uses A* on a sparse grid, with a cost for each bend. The obstacles of an edge are the siblings along its path through the tree, not its own ancestors. Since 2026-12-29, the code of the three routers is in `@mark1russell7/highways`.
 - `bundle`: hierarchical edge bundling. The control points of an edge follow the tree path through the lowest common ancestor.
 
 By default, the engine draws an edge from a parent to each linked child. A nested child has no edge, because its container already shows the relation. The option `edges: "linked" | "all" | "none"` changes this.
@@ -333,7 +333,7 @@ A layout with errors still gives all the nodes that it can place. The option `st
 
 | Subpath | Content | Dependency |
 |---|---|---|
-| `ireko` | The engine, the built-in strategies and routers, the builder | none |
+| `ireko` | The engine, the built-in strategies and routers, the builder | `@mark1russell7/highways`, for the routers (since 2026-12-29) |
 | `ireko/svg` | `toSVG(layout, theme)`: an SVG string. It escapes the text. It operates in Node. | none |
 | `ireko/dom` | `mountDom(element)`: draws a layout with elements, and animates from one layout to the next | none |
 | `ireko/canvas` | `mountCanvas(element)`: the same interface, on a canvas, with hit tests | none |
@@ -594,7 +594,7 @@ The properties run at the end of the pipeline and also between its phases, the s
 | `release.yml` | a change of the version on `main`, or by hand | The standard release of the template: CI again, build and pack, smoke test of the tarball, publish with provenance from a job with no checkout, then the tag and the GitHub release. |
 | `nightly.yml` | each night | Mutation tests and benchmarks |
 | `bench-relax.yml` | a change of the relaxation or of `packages/bench`, or by hand | The bench of `relaxForces` against ireko 0.2.4: each arm in a fresh process, with the raw records as an artifact. It fails when the default gives a different position. |
-| `bench-modules.yml` | a change of the Vex modules of `ireko/shapes` or of their bench, or by hand | The bench of the Vex modules against the hand code: each arm in a fresh process, with an A/A pair. It fails when a result differs, or when a case takes more than 1.1 times the time of the hand code. |
+| `bench-modules.yml` | a change of the Vex modules of `ireko/shapes` or of their bench, or by hand | The bench of the Vex modules against the hand code, for one step, a full layout, and the shapes pass alone in a full layout. It starts each arm in a fresh process, with an A/A pair. The cases of 1,111 nodes get more rounds, computed from the noise of earlier runs, in a limit of the total time. It fails when a result differs, or when a case takes more than 1.1 times the time of the hand code. With too much noise, it shows a warning with "no verdict". This is not a pass. |
 
 Each workflow starts with `permissions: {}` and gives each job only what it needs. Each action is pinned to a commit SHA, with the version in a comment. Renovate keeps the pins current.
 
@@ -730,6 +730,7 @@ The research ranks these actions by effect:
 | D7 | The text language | Yes, in P2. It is the surface that makes the "builder language" visible. |
 | D8 | The old code | Remove it after parity. Git keeps it. No compatibility layer, because there are no users. |
 | D9 | The first publish | The owner publishes 0.1.0 by hand with two-factor authentication. CI publishes 0.1.1 within 48 hours (§10.2). |
+| D10 | The shapes pass of the entry `ireko`: the hand code, or the module that the Vex compiler prints | Keep the hand code. The module gives the same bits, and a full layout is not slower. But the module does not fit in the size budget: it adds 1,148 B, and the room is 250 B. The entry `ireko/shapes` keeps the module. The numbers are in §16.3. The test `packages/ireko/scripts/shapes-size.test.ts` fails when the module fits. Then read this decision again. |
 
 ---
 
@@ -799,6 +800,23 @@ The research ranks these actions by effect:
 | 11111 nodes, grid | 8.1 s | 58 ms |
 | 11111 nodes, mixed | 9.1 s | 48 ms |
 
+- The shapes pass on the Vex module, against the hand code (2026-12-28, decision D10). The switch needs a yes in each row:
+
+| Question | Read | Answer |
+|---|---|---|
+| Are the bits equal? | `shape-vex.test.ts` compares more than 1000 linked nodes with `Object.is`. `shapes-size.test.ts` compares more than 300 full layouts. | Yes |
+| Does the module fit in the size budget? | `{ layout }` has 20,050 B with the hand code, and 21,198 B with the module (2027-01-01). The growth is 1,148 B, and the limit of 20.3 kB leaves 250 B. The growth includes the join of children with the same levels. The newer print in `notes/` had a growth of 879 B without this join. | No |
+| Is a layout at most 1.1 times the hand code? | The four cases `pass-*` in the table below. Each bound is less than 1.1. Two cases have an outcome, and two have too much noise for one. | Yes in two cases, no outcome in two |
+
+The time of a full layout where only the shapes pass differs, module / hand code. Each case has 10 rounds of fresh processes on GitHub Actions (AMD EPYC 7763, `actions/runs/52325745482`). The bound is the high end of the interval with the noise of the A/A pair:
+
+| Case | Nodes | Ratio | Interval | Bound | Outcome |
+|---|---|---|---|---|---|
+| `pass-111` | 111 | 0.943 | 0.937 to 0.956 | 0.969 | In the limit |
+| `pass-1111` | 1111 | 0.921 | 0.861 to 0.933 | 1.054 | Too much noise |
+| `pass-11111` | 11111 | 0.914 | 0.897 to 0.944 | 0.969 | In the limit |
+| `pass-mixed` | 923 | 0.818 | 0.743 to 0.922 | 1.054 | Too much noise |
+
 - Coverage of `src/core` and `src/svg`: 99.7 % of the statements, 99.1 % of the branches, 100 % of the functions and lines.
 - The property tests found three defects of the new core before the first commit. The test of the audit found one defect of the test itself.
 - P2 found two more defects with its tests. Trigonometry gave positions, for example `2e-14`, and some CSS parsers reject an exponent. The engine writes 0 for these values, but only for positions. A size can be very small, and it stays positive.
@@ -811,5 +829,5 @@ The research ranks these actions by effect:
 - P3 (2026-10-13): the example tidy-tree is 712 px wide with the strategy `tree`, and 1128 px with linked grids. 20000 random inputs with grid, radial and tree give no defect.
 - P3: the audit of a linked chain of 10000 nodes takes 11 ms (658 ms before). A nested chain is still quadratic: each box overlaps all its containers. The core with `tree` is 9.8 kB after gzip. The router `avoid`: 1164 random extra edges on 300 random trees cross boxes 36 times, against 662 times with `orthogonal`. It took approximately 2.6 ms for each edge. With the blocked points and steps in arrays, it takes 0.7 ms, with the same routes.
 - P3 benchmarks (GitHub Actions, ubuntu-latest): 11111 nodes take 70 to 80 ms with each strategy, linked or nested. The router `avoid` takes 194 ms for 100 extra edges on 1111 nodes, and `straight` takes 5 ms.
-- P5: the core is 8.1 kB after gzip for `layout`, and 8.7 kB for all of the core. The budget is 12 kB. The tarball has 43 files and no runtime dependencies.
+- P5: the core is 8.1 kB after gzip for `layout`, and 8.7 kB for all of the core. The budget is 12 kB. The tarball has 43 files and no runtime dependencies. Since 2026-12-29, the package has one: `@mark1russell7/highways`.
 - The work on the site found three defects of the library. The first frame of an animation gave a negative size, because the time of a frame can come before its start. No renderer drew edge labels. The parser had parameter properties.

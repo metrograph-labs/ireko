@@ -12,6 +12,40 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.4.1
+
+### Patch Changes
+
+- Release the files that the current dependencies build. The shipped files differed from npm at the same version, and no code of the package changed (a dependency or tool update).
+
+## 0.4.0
+
+### Minor Changes
+
+- d619328: The built-in routers `straight`, `orthogonal` and `avoid` come from `@mark1russell7/highways`, and ireko has no routing code of its own.
+  
+  - `@mark1russell7/highways` is a runtime dependency. Before, the package had none.
+  - The names, the options and the types stay. `straight` and `orthogonal` give the same routes as before.
+  - `avoid` gives routes of the same cost: the length, and 40 pixels for each bend. When two routes have an equal cost, an edge can take the other one: 21 of 2269 edges in the comparison.
+
+## 0.3.5
+
+### Patch Changes
+
+- Release the files that the current dependencies build. The shipped files differed from npm at the same version, and no code of the package changed (a dependency or tool update).
+
+## 0.3.4
+
+### Patch Changes
+
+- Release the files that the current dependencies build. The shipped files differed from npm at the same version, and no code of the package changed (a dependency or tool update).
+
+## 0.3.3
+
+### Patch Changes
+
+- Release the files that the current dependencies build. The shipped files differed from npm at the same version, and no code of the package changed (a dependency or tool update).
+
 ## 0.3.2
 
 ### Patch Changes

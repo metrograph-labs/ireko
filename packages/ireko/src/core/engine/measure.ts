@@ -9,7 +9,7 @@ import type { Issue, NodeSpec } from "../model.ts";
 import { resolveOptions } from "../options.ts";
 import { grid } from "../strategies/grid.ts";
 import type { AnyStrategy, ArrangeInput, Arrangement, ChildEdge, Direction, LaneArea, MeasuredChild, Shape } from "../strategy.ts";
-import { finite } from "./finite.ts";
+import { finite, positive } from "./finite.ts";
 import { measureOf, type MeasureColumn, type MeasureRecord } from "./measure.generated.js";
 import { boxShape, moveShape } from "./shape.ts";
 import type { Context, Normalized, Placement } from "./types.ts";
@@ -202,10 +202,6 @@ function ownSize(spec: NodeSpec, size: { readonly width?: number; readonly heigh
 function validSize(s: Size | undefined): Size | undefined {
   if (s === undefined) return undefined;
   return positive(s.width) && positive(s.height) ? s : undefined;
-}
-
-function positive(v: number): boolean {
-  return Number.isFinite(v) && v > 0;
 }
 
 function commonNumber(raw: Readonly<Record<string, unknown>> | undefined, key: string, fallback: number, node: string, issues: Issue[]): number {

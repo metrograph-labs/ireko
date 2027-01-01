@@ -4,6 +4,7 @@
  * A node with a fatal defect does not go into the list, and neither does its subtree.
  */
 import type { EdgeSpec, Fit, Issue, LayoutInput, Mode, NodeSpec } from "../model.ts";
+import { positive } from "./finite.ts";
 import type { Context, EdgeRecord, NodeRecord, Normalized } from "./types.ts";
 
 const MODES: readonly Mode[] = ["nested", "linked"];
@@ -119,7 +120,7 @@ function sizeOf(spec: NodeSpec, id: string, issues: Issue[]): NodeRecord["size"]
   for (const key of ["width", "height"] as const) {
     const v = size[key];
     if (v === undefined) continue;
-    if (typeof v === "number" && Number.isFinite(v) && v > 0) out[key] = v;
+    if (positive(v)) out[key] = v;
     else issues.push({ code: "INVALID_SIZE", severity: "error", message: `The ${key} of the node "${id}" must be a finite number more than 0. The engine uses the default.`, node: id, detail: { [key]: v } });
   }
   return out;

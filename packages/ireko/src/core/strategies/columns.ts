@@ -9,7 +9,7 @@
 import { at } from "../at.ts";
 import type { MeasuredChild } from "../strategy.ts";
 import { defineStrategy, type Strategy } from "../strategy.ts";
-import { DIRECTION } from "./side.ts";
+import { DIRECTION, originOf } from "./side.ts";
 
 /** The options of the strategy `columns`. */
 export interface ColumnsOptions {
@@ -123,18 +123,4 @@ function pack(children: readonly MeasuredChild[], k: number, justify: ColumnsOpt
     return { x: at(lefts, j) + move - c.extent.x, y: at(top, i) - c.extent.y };
   });
   return { offsets, width, height };
-}
-
-/** This function gives the top-left corner of the columns in the linked mode, relative to the node box. */
-function originOf(side: ColumnsOptions["side"], self: { readonly width: number; readonly height: number }, p: Packing, distance: number): { x: number; y: number } {
-  switch (side) {
-    case "bottom":
-      return { x: self.width / 2 - p.width / 2, y: self.height + distance };
-    case "top":
-      return { x: self.width / 2 - p.width / 2, y: -distance - p.height };
-    case "right":
-      return { x: self.width + distance, y: self.height / 2 - p.height / 2 };
-    case "left":
-      return { x: -distance - p.width, y: self.height / 2 - p.height / 2 };
-  }
 }

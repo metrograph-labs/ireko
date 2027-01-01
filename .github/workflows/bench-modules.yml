@@ -1,7 +1,7 @@
 # The bench of the Vex modules: the code of the entry ireko/shapes against the hand code of the entry ireko.
 # It starts packages/bench/src/modules-bench.ts, and keeps the raw PairedTime records, the hashes, the facts of the
-# computer and the report. The job fails when the two arms give different results on a case, when a case takes more than
-# 1.1 times the time of the hand code, or when a case has too much noise for a verdict.
+# computer and the report. The job fails when the two arms give different results on a case, or when a case takes more
+# than 1.1 times the time of the hand code. With too much noise for a verdict, it shows a warning. That is not a pass.
 # Start it on a branch with: gh workflow run bench-modules.yml -R metrograph-labs/ireko --ref <branch>
 name: Bench modules
 
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       rounds:
-        description: The rounds of each case and pair
+        description: The first rounds of each case and pair. The cases of 1,111 nodes get more.
         default: "10"
       cases:
         description: The names of the cases, with commas. Empty means each case.
@@ -45,7 +45,7 @@ jobs:
       match: ${{ steps.changes.outputs.match }}
     steps:
       - id: changes
-        uses: mark1russell7/template/.github/actions/changes@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+        uses: mark1russell7/template/.github/actions/changes@ca945514a1cbabebc74d5382ae0dcc376ce54aee # main
         with:
           paths: |
             packages/ireko/src/core/strategies/tree*.ts
@@ -70,12 +70,12 @@ jobs:
         with:
           persist-credentials: false
       # The pnpm version comes from "packageManager" in package.json
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@ca945514a1cbabebc74d5382ae0dcc376ce54aee # main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@e925b4eafad204447aa33c6073a737e81e16be57 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@ca945514a1cbabebc74d5382ae0dcc376ce54aee # main
       - name: The computer
         run: |
           mkdir -p "$RUNNER_TEMP/out"
@@ -104,6 +104,6 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@ca945514a1cbabebc74d5382ae0dcc376ce54aee # main
         with:
           needs: ${{ toJSON(needs) }}

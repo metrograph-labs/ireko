@@ -6,230 +6,230 @@
 
 ## . (dist/index.d.ts): names
 
-AnyStrategy: dist/model.chunk.d.ts#AnyStrategy
-ArrangeInput: dist/model.chunk.d.ts#ArrangeInput
-Arrangement: dist/model.chunk.d.ts#Arrangement
-AuditInput: dist/model.chunk.d.ts#AuditInput
-BUILTIN_STRATEGY_NAMES: dist/index.d.ts#BUILTIN_STRATEGY_NAMES
-Band: dist/model.chunk.d.ts#Band
-type BooleanOption: dist/model.chunk.d.ts#BooleanOption
-type BuildOptions: dist/build.chunk.d.ts#BuildOptions
-type Builder: dist/build.chunk.d.ts#Builder
-type Child: dist/build.chunk.d.ts#Child
-ChildEdge: dist/model.chunk.d.ts#ChildEdge
-type ColumnsOptions: dist/build.chunk.d.ts#ColumnsOptions
-type ContainerOptions: dist/build.chunk.d.ts#ContainerOptions
-Direction: dist/model.chunk.d.ts#Direction
-EdgeSpec: dist/model.chunk.d.ts#EdgeSpec
-type Engine: dist/make.chunk.d.ts#Engine
-type EngineConfig: dist/make.chunk.d.ts#EngineConfig
-type EnumOption: dist/model.chunk.d.ts#EnumOption
-Fit: dist/model.chunk.d.ts#Fit
-type FitTextOptions: dist/index.d.ts#FitTextOptions
-type GraphBox: dist/model.chunk.d.ts#GraphBox
-type GraphEdge: dist/model.chunk.d.ts#GraphEdge
-type GraphNode: dist/model.chunk.d.ts#GraphNode
-type GraphRoute: dist/model.chunk.d.ts#GraphRoute
-type GraphRouter: dist/model.chunk.d.ts#GraphRouter
-type GraphRouterInput: dist/model.chunk.d.ts#GraphRouterInput
-type GraphRouterResult: dist/model.chunk.d.ts#GraphRouterResult
-type GridOptions: dist/build.chunk.d.ts#GridOptions
-IrekoError: dist/model.chunk.d.ts#IrekoError
-Issue: dist/model.chunk.d.ts#Issue
-IssueCode: dist/model.chunk.d.ts#IssueCode
-LaneArea: dist/model.chunk.d.ts#LaneArea
-type LayersOptions: dist/build.chunk.d.ts#LayersOptions
-Layout: dist/model.chunk.d.ts#Layout
-LayoutInput: dist/model.chunk.d.ts#LayoutInput
-LayoutOptions: dist/model.chunk.d.ts#LayoutOptions
-LayoutRef: dist/model.chunk.d.ts#LayoutRef
-LayoutWithOptions: dist/model.chunk.d.ts#LayoutWithOptions
-type Limits: dist/make.chunk.d.ts#Limits
-type LinkedShape: dist/make.chunk.d.ts#LinkedShape
-MeasuredChild: dist/model.chunk.d.ts#MeasuredChild
-Mode: dist/model.chunk.d.ts#Mode
-NodeSpec: dist/model.chunk.d.ts#NodeSpec
-type NumberOption: dist/model.chunk.d.ts#NumberOption
-type OptionSchema: dist/model.chunk.d.ts#OptionSchema
-type OptionSpec: dist/model.chunk.d.ts#OptionSpec
-type OptionSpecFor: dist/model.chunk.d.ts#OptionSpecFor
-PlacedEdge: dist/model.chunk.d.ts#PlacedEdge
-PlacedLane: dist/model.chunk.d.ts#PlacedLane
-PlacedNode: dist/model.chunk.d.ts#PlacedNode
-type Point: dist/model.chunk.d.ts#Point
-type RadialOptions: dist/build.chunk.d.ts#RadialOptions
-type Rect: dist/model.chunk.d.ts#Rect
-type RouteInput: dist/model.chunk.d.ts#RouteInput
-type Router: dist/model.chunk.d.ts#Router
-Severity: dist/model.chunk.d.ts#Severity
-Shape: dist/model.chunk.d.ts#Shape
-type ShapePart: dist/make.chunk.d.ts#ShapePart
-type Size: dist/model.chunk.d.ts#Size
-Strategy: dist/model.chunk.d.ts#Strategy
-type TextOption: dist/model.chunk.d.ts#TextOption
-TraceEvent: dist/model.chunk.d.ts#TraceEvent
-TreeEdges: dist/model.chunk.d.ts#TreeEdges
-type TreeOptions: dist/build.chunk.d.ts#TreeOptions
-avoid: dist/index.d.ts#avoid
-borderPoint: dist/model.chunk.d.ts#borderPoint
-builder: dist/build.chunk.d.ts#builder
-builtinRouters: dist/index.d.ts#builtinRouters
-builtinStrategies: dist/index.d.ts#builtinStrategies
-centerOf: dist/model.chunk.d.ts#centerOf
-columns: dist/build.chunk.d.ts#columns
-columnsStrategy: dist/build.chunk.d.ts#columns$1
-contains: dist/model.chunk.d.ts#contains
-createEngine: dist/index.d.ts#createEngine
-defaultLimits: dist/make.chunk.d.ts#defaultLimits
-defaultsOf: dist/model.chunk.d.ts#defaultsOf
-defineRouter: dist/model.chunk.d.ts#defineRouter
-defineStrategy: dist/model.chunk.d.ts#defineStrategy
-estimateWidth: dist/index.d.ts#estimateWidth
-fitText: dist/index.d.ts#fitText
-grid: dist/build.chunk.d.ts#grid
-gridStrategy: dist/build.chunk.d.ts#grid$1
-inflate: dist/model.chunk.d.ts#inflate
-layers: dist/build.chunk.d.ts#layers
-layersStrategy: dist/build.chunk.d.ts#layers$1
-layout: dist/index.d.ts#layout
-node: dist/build.chunk.d.ts#node
-orthogonal: dist/index.d.ts#orthogonal
-overlaps: dist/model.chunk.d.ts#overlaps
-radial: dist/build.chunk.d.ts#radial
-radialStrategy: dist/build.chunk.d.ts#radial$1
-rectAt: dist/model.chunk.d.ts#rectAt
-straight: dist/index.d.ts#straight
-translate: dist/model.chunk.d.ts#translate
-tree: dist/build.chunk.d.ts#tree
-treeStrategy: dist/index.d.ts#tree$1
-union: dist/model.chunk.d.ts#union
-unionAll: dist/model.chunk.d.ts#unionAll
+AnyStrategy: .#AnyStrategy
+ArrangeInput: .#ArrangeInput
+Arrangement: .#Arrangement
+AuditInput: .#AuditInput
+BUILTIN_STRATEGY_NAMES: .#BUILTIN_STRATEGY_NAMES
+Band: .#Band
+type BooleanOption: .#BooleanOption
+type BuildOptions: .#BuildOptions
+type Builder: .#Builder
+type Child: .#Child
+ChildEdge: .#ChildEdge
+type ColumnsOptions: .#ColumnsOptions
+type ContainerOptions: .#ContainerOptions
+Direction: .#Direction
+EdgeSpec: .#EdgeSpec
+type Engine: .#Engine
+type EngineConfig: .#EngineConfig
+type EnumOption: .#EnumOption
+Fit: .#Fit
+type FitTextOptions: .#FitTextOptions
+type GraphBox: .#GraphBox
+type GraphEdge: .#GraphEdge
+type GraphNode: .#GraphNode
+type GraphRoute: .#GraphRoute
+type GraphRouter: .#GraphRouter
+type GraphRouterInput: .#GraphRouterInput
+type GraphRouterResult: .#GraphRouterResult
+type GridOptions: .#GridOptions
+IrekoError: .#IrekoError
+Issue: .#Issue
+IssueCode: .#IssueCode
+LaneArea: .#LaneArea
+type LayersOptions: .#LayersOptions
+Layout: .#Layout
+LayoutInput: .#LayoutInput
+LayoutOptions: .#LayoutOptions
+LayoutRef: .#LayoutRef
+LayoutWithOptions: .#LayoutWithOptions
+type Limits: .#Limits
+type LinkedShape: .#LinkedShape
+MeasuredChild: .#MeasuredChild
+Mode: .#Mode
+NodeSpec: .#NodeSpec
+type NumberOption: .#NumberOption
+type OptionSchema: .#OptionSchema
+type OptionSpec: .#OptionSpec
+type OptionSpecFor: .#OptionSpecFor
+PlacedEdge: .#PlacedEdge
+PlacedLane: .#PlacedLane
+PlacedNode: .#PlacedNode
+type Point: .#Point
+type RadialOptions: .#RadialOptions
+type Rect: .#Rect
+type RouteInput: .#RouteInput
+type Router: .#Router
+Severity: .#Severity
+Shape: .#Shape
+type ShapePart: .#ShapePart
+type Size: .#Size
+Strategy: .#Strategy
+type TextOption: .#TextOption
+TraceEvent: .#TraceEvent
+TreeEdges: .#TreeEdges
+type TreeOptions: .#TreeOptions
+avoid: .#avoid
+borderPoint: .#borderPoint
+builder: .#builder
+builtinRouters: .#builtinRouters
+builtinStrategies: .#builtinStrategies
+centerOf: .#centerOf
+columns: .#columns
+columnsStrategy: .:columnsStrategy#columns$1
+contains: .#contains
+createEngine: .#createEngine
+defaultLimits: .#defaultLimits
+defaultsOf: .#defaultsOf
+defineRouter: .#defineRouter
+defineStrategy: .#defineStrategy
+estimateWidth: .#estimateWidth
+fitText: .#fitText
+grid: .#grid
+gridStrategy: .:gridStrategy#grid$1
+inflate: .#inflate
+layers: .#layers
+layersStrategy: .:layersStrategy#layers$1
+layout: .#layout
+node: .#node
+orthogonal: .#orthogonal
+overlaps: .#overlaps
+radial: .#radial
+radialStrategy: .:radialStrategy#radial$1
+rectAt: .#rectAt
+straight: .#straight
+translate: .#translate
+tree: .#tree
+treeStrategy: .:treeStrategy#tree$1
+union: .#union
+unionAll: .#unionAll
 
 ## ./text (dist/text.d.ts): names
 
-KEYWORDS: dist/text.d.ts#KEYWORDS
-type ParseOptions: dist/text.d.ts#ParseOptions
-type ParseResult: dist/text.d.ts#ParseResult
-type PrintOptions: dist/text.d.ts#PrintOptions
-type SyntaxIssue: dist/text.d.ts#SyntaxIssue
-parse: dist/text.d.ts#parse
-print: dist/text.d.ts#print
+KEYWORDS: ./text#KEYWORDS
+type ParseOptions: ./text#ParseOptions
+type ParseResult: ./text#ParseResult
+type PrintOptions: ./text#PrintOptions
+type SyntaxIssue: ./text#SyntaxIssue
+parse: ./text#parse
+print: ./text#print
 
 ## ./svg (dist/svg.d.ts): names
 
-type Renderer: dist/renderer.chunk.d.ts#Renderer
-type RendererOptions: dist/renderer.chunk.d.ts#RendererOptions
-SvgOptions: dist/svg.d.ts#SvgOptions
-isContainer: dist/renderer.chunk.d.ts#isContainer
-mountSvg: dist/svg.d.ts#mountSvg
-svgSurface: dist/svg.d.ts#svgSurface
-toSVG: dist/svg.d.ts#toSVG
+type Renderer: ./svg#Renderer
+type RendererOptions: ./svg#RendererOptions
+SvgOptions: ./svg#SvgOptions
+isContainer: ./svg#isContainer
+mountSvg: ./svg#mountSvg
+svgSurface: ./svg#svgSurface
+toSVG: ./svg#toSVG
 
 ## ./dom (dist/dom.d.ts): names
 
-type Renderer: dist/renderer.chunk.d.ts#Renderer
-type RendererOptions: dist/renderer.chunk.d.ts#RendererOptions
-domSurface: dist/dom.d.ts#domSurface
-mountDom: dist/dom.d.ts#mountDom
+type Renderer: ./svg#Renderer
+type RendererOptions: ./svg#RendererOptions
+domSurface: ./dom#domSurface
+mountDom: ./dom#mountDom
 
 ## ./canvas (dist/canvas.d.ts): names
 
-Context2D: dist/canvas.d.ts#Context2D
-type Renderer: dist/renderer.chunk.d.ts#Renderer
-type RendererOptions: dist/renderer.chunk.d.ts#RendererOptions
-Screen: dist/canvas.d.ts#Screen
-canvasSurface: dist/canvas.d.ts#canvasSurface
-drawFrame: dist/canvas.d.ts#drawFrame
-mountCanvas: dist/canvas.d.ts#mountCanvas
+Context2D: ./canvas#Context2D
+type Renderer: ./svg#Renderer
+type RendererOptions: ./svg#RendererOptions
+Screen: ./canvas#Screen
+canvasSurface: ./canvas#canvasSurface
+drawFrame: ./canvas#drawFrame
+mountCanvas: ./canvas#mountCanvas
 
 ## ./render (dist/render.d.ts): names
 
-type Frame: dist/renderer.chunk.d.ts#Frame
-type FrameEdge: dist/renderer.chunk.d.ts#FrameEdge
-type FrameNode: dist/renderer.chunk.d.ts#FrameNode
-LABEL_SCALE: dist/render.d.ts#LABEL_SCALE
-type PaintBox: dist/renderer.chunk.d.ts#PaintBox
-type Renderer: dist/renderer.chunk.d.ts#Renderer
-type RendererOptions: dist/renderer.chunk.d.ts#RendererOptions
-type Surface: dist/renderer.chunk.d.ts#Surface
-type Theme: dist/viewport.chunk.d.ts#Theme
-type View: dist/viewport.chunk.d.ts#View
-type Viewport: dist/viewport.chunk.d.ts#Viewport
-type ViewportOptions: dist/viewport.chunk.d.ts#ViewportOptions
-boxesOf: dist/renderer.chunk.d.ts#boxesOf
-clipRoots: dist/renderer.chunk.d.ts#clipRoots
-createViewport: dist/viewport.chunk.d.ts#createViewport
-darkTheme: dist/viewport.chunk.d.ts#darkTheme
-easeInOut: dist/renderer.chunk.d.ts#easeInOut
-frameOf: dist/renderer.chunk.d.ts#frameOf
-haloOf: dist/render.d.ts#haloOf
-interpolate: dist/renderer.chunk.d.ts#interpolate
-isContainer: dist/renderer.chunk.d.ts#isContainer
-labelAt: dist/render.d.ts#labelAt
-lightTheme: dist/viewport.chunk.d.ts#lightTheme
-morph: dist/renderer.chunk.d.ts#morph
-mount: dist/renderer.chunk.d.ts#mount
-paintOrder: dist/renderer.chunk.d.ts#paintOrder
-pickIn: dist/renderer.chunk.d.ts#pickIn
-resample: dist/renderer.chunk.d.ts#resample
-themeOf: dist/viewport.chunk.d.ts#themeOf
-widthOfCanvas: dist/render.d.ts#widthOfCanvas
+type Frame: ./render#Frame
+type FrameEdge: ./render#FrameEdge
+type FrameNode: ./render#FrameNode
+LABEL_SCALE: ./render#LABEL_SCALE
+type PaintBox: ./render#PaintBox
+type Renderer: ./svg#Renderer
+type RendererOptions: ./svg#RendererOptions
+type Surface: ./render#Surface
+type Theme: ./render#Theme
+type View: ./render#View
+type Viewport: ./render#Viewport
+type ViewportOptions: ./render#ViewportOptions
+boxesOf: ./render#boxesOf
+clipRoots: ./render#clipRoots
+createViewport: ./render#createViewport
+darkTheme: ./render#darkTheme
+easeInOut: ./render#easeInOut
+frameOf: ./render#frameOf
+haloOf: ./render#haloOf
+interpolate: ./render#interpolate
+isContainer: ./svg#isContainer
+labelAt: ./render#labelAt
+lightTheme: ./render#lightTheme
+morph: ./render#morph
+mount: ./render#mount
+paintOrder: ./render#paintOrder
+pickIn: ./render#pickIn
+resample: ./render#resample
+themeOf: ./render#themeOf
+widthOfCanvas: ./render#widthOfCanvas
 
 ## ./react (dist/react.d.ts): names
 
-LayoutSvg: dist/react.d.ts#LayoutSvg
-LayoutSvgProps: dist/react.d.ts#LayoutSvgProps
-LayoutView: dist/react.d.ts#LayoutView
-LayoutViewProps: dist/react.d.ts#LayoutViewProps
-RendererKind: dist/react.d.ts#RendererKind
-useLayout: dist/react.d.ts#useLayout
+LayoutSvg: ./react#LayoutSvg
+LayoutSvgProps: ./react#LayoutSvgProps
+LayoutView: ./react#LayoutView
+LayoutViewProps: ./react#LayoutViewProps
+RendererKind: ./react#RendererKind
+useLayout: ./react#useLayout
 
 ## ./xyflow (dist/xyflow.d.ts): names
 
-FlowNodeSpec: dist/xyflow.d.ts#FlowNodeSpec
-GroupNode: dist/xyflow.d.ts#GroupNode
-IrekoEdge: dist/xyflow.d.ts#IrekoEdge
-IrekoEdgeData: dist/xyflow.d.ts#IrekoEdgeData
-IrekoNode: dist/xyflow.d.ts#IrekoNode
-IrekoNodeData: dist/xyflow.d.ts#IrekoNodeData
-LayoutFlowOptions: dist/xyflow.d.ts#LayoutFlowOptions
-PolylineEdge: dist/xyflow.d.ts#PolylineEdge
-ToXYFlowOptions: dist/xyflow.d.ts#ToXYFlowOptions
-edgeTypes: dist/xyflow.d.ts#edgeTypes
-layoutFlow: dist/xyflow.d.ts#layoutFlow
-nodeTypes: dist/xyflow.d.ts#nodeTypes
-pathOf: dist/xyflow.d.ts#pathOf
-toXYFlow: dist/xyflow.d.ts#toXYFlow
+FlowNodeSpec: ./xyflow#FlowNodeSpec
+GroupNode: ./xyflow#GroupNode
+IrekoEdge: ./xyflow#IrekoEdge
+IrekoEdgeData: ./xyflow#IrekoEdgeData
+IrekoNode: ./xyflow#IrekoNode
+IrekoNodeData: ./xyflow#IrekoNodeData
+LayoutFlowOptions: ./xyflow#LayoutFlowOptions
+PolylineEdge: ./xyflow#PolylineEdge
+ToXYFlowOptions: ./xyflow#ToXYFlowOptions
+edgeTypes: ./xyflow#edgeTypes
+layoutFlow: ./xyflow#layoutFlow
+nodeTypes: ./xyflow#nodeTypes
+pathOf: ./xyflow#pathOf
+toXYFlow: ./xyflow#toXYFlow
 
 ## ./examples (dist/examples.d.ts): names
 
-Example: dist/examples.d.ts#Example
-examples: dist/examples.d.ts#examples
+Example: ./examples#Example
+examples: ./examples#examples
 
 ## ./strategies/force (dist/strategies/force.d.ts): names
 
-type ForceOptions: dist/strategies/force.d.ts#ForceOptions
-MAX_SPRING_STRENGTH: dist/strategies/force.d.ts#MAX_SPRING_STRENGTH
-MAX_THETA: dist/strategies/force.d.ts#MAX_THETA
-RELAX_DEFAULTS: dist/strategies/force.d.ts#RELAX_DEFAULTS
-type RelaxEdge: dist/strategies/force.d.ts#RelaxEdge
-type RelaxNode: dist/strategies/force.d.ts#RelaxNode
-type RelaxOptions: dist/strategies/force.d.ts#RelaxOptions
-force: dist/strategies/force.d.ts#force
-forceStrategy: dist/strategies/force.d.ts#force$1
-relaxForces: dist/strategies/force.d.ts#relaxForces
+type ForceOptions: ./strategies/force#ForceOptions
+MAX_SPRING_STRENGTH: ./strategies/force#MAX_SPRING_STRENGTH
+MAX_THETA: ./strategies/force#MAX_THETA
+RELAX_DEFAULTS: ./strategies/force#RELAX_DEFAULTS
+type RelaxEdge: ./strategies/force#RelaxEdge
+type RelaxNode: ./strategies/force#RelaxNode
+type RelaxOptions: ./strategies/force#RelaxOptions
+force: ./strategies/force#force
+forceStrategy: ./strategies/force:forceStrategy#force$1
+relaxForces: ./strategies/force#relaxForces
 
 ## ./shapes (dist/shapes.d.ts): names
 
-layout: dist/shapes.d.ts#layout
+layout: ./shapes#layout
 
 ## ./strategy-catalog (dist/strategy-catalog.d.ts): names
 
-CONTROL_MAX: dist/strategy-catalog.d.ts#CONTROL_MAX
-CatalogEntry: dist/strategy-catalog.d.ts#CatalogEntry
-CatalogOption: dist/strategy-catalog.d.ts#CatalogOption
-StrategyCatalogSource: dist/strategy-catalog.d.ts#StrategyCatalogSource
-strategyCatalog: dist/strategy-catalog.d.ts#strategyCatalog
+CONTROL_MAX: ./strategy-catalog#CONTROL_MAX
+CatalogEntry: ./strategy-catalog#CatalogEntry
+CatalogOption: ./strategy-catalog#CatalogOption
+StrategyCatalogSource: ./strategy-catalog#StrategyCatalogSource
+strategyCatalog: ./strategy-catalog#strategyCatalog
 
 ## ./strategy-catalog.json: no declaration file for ./strategy-catalog.json
 
@@ -237,232 +237,7 @@ file ./strategy-catalog.json: strategy-catalog.json
 
 ## Declarations
 
-### dist/build.chunk.d.ts#BuildOptions
-export type BuildOptions<O> = Partial<O> & ContainerOptions;
-
-### dist/build.chunk.d.ts#Builder
-export interface Builder<O> {
-  (id: string, ...children: readonly Child[]): NodeSpec;
-  (id: string, options: BuildOptions<O>, ...children: readonly Child[]): NodeSpec;
-  nested: {
-    (id: string, ...children: readonly Child[]): NodeSpec;
-    (id: string, options: BuildOptions<O>, ...children: readonly Child[]): NodeSpec;
-  };
-}
-
-### dist/build.chunk.d.ts#Child
-export type Child = NodeSpec | string;
-
-### dist/build.chunk.d.ts#ColumnsOptions
-export interface ColumnsOptions {
-  readonly columns: number;
-  readonly shape: number;
-  readonly justify: "start" | "center" | "end";
-  readonly side: "bottom" | "top" | "left" | "right";
-  readonly distance: number;
-}
-
-### dist/build.chunk.d.ts#ContainerOptions
-export interface ContainerOptions {
-  readonly label?: string;
-  readonly size?: Partial<Size>;
-  readonly fit?: Fit;
-  readonly data?: unknown;
-  readonly gap?: number;
-  readonly padding?: number;
-  readonly header?: number;
-}
-
-### dist/build.chunk.d.ts#GridOptions
-export interface GridOptions {
-  readonly columns: number;
-  readonly justify: "start" | "center" | "end";
-  readonly align: "auto" | "start" | "center" | "end";
-  readonly uniform: boolean;
-  readonly side: "bottom" | "top" | "left" | "right";
-  readonly distance: number;
-}
-
-### dist/build.chunk.d.ts#LayersOptions
-export interface LayersOptions {
-  readonly side: Side;
-  readonly distance: number;
-  readonly align: "center" | "start" | "end";
-  readonly lanes: string;
-  readonly laneOrder: string;
-  readonly laneHeader: number;
-}
-
-### dist/build.chunk.d.ts#RadialOptions
-export interface RadialOptions {
-  readonly startAngle: number;
-  readonly sweep: number;
-  readonly clockwise: boolean;
-  readonly distance: number;
-}
-
-### dist/build.chunk.d.ts#TreeOptions
-export interface TreeOptions {
-  readonly side: "bottom" | "top" | "left" | "right";
-  readonly distance: number;
-  readonly align: "center" | "start" | "end";
-}
-
-### dist/build.chunk.d.ts#builder
-export declare function builder<O>(type: string): Builder<O>;
-
-### dist/build.chunk.d.ts#columns
-export declare const columns: Builder<ColumnsOptions>;
-
-### dist/build.chunk.d.ts#columns$1
-declare const columns$1: Strategy<ColumnsOptions>;
-
-### dist/build.chunk.d.ts#grid
-export declare const grid: Builder<GridOptions>;
-
-### dist/build.chunk.d.ts#grid$1
-declare const grid$1: Strategy<GridOptions>;
-
-### dist/build.chunk.d.ts#layers
-export declare const layers: Builder<LayersOptions>;
-
-### dist/build.chunk.d.ts#layers$1
-declare const layers$1: Strategy<LayersOptions>;
-
-### dist/build.chunk.d.ts#node
-export declare function node(id: string, options?: Omit<ContainerOptions, "gap" | "padding" | "header">): NodeSpec;
-
-### dist/build.chunk.d.ts#radial
-export declare const radial: Builder<RadialOptions>;
-
-### dist/build.chunk.d.ts#radial$1
-declare const radial$1: Strategy<RadialOptions>;
-
-### dist/build.chunk.d.ts#tree
-export declare const tree: Builder<TreeOptions>;
-
-### dist/canvas.d.ts#Context2D
-export type Context2D = Pick<CanvasRenderingContext2D, "save" | "restore" | "setTransform" | "clearRect" | "fillRect" | "beginPath" | "moveTo" | "lineTo" | "arcTo" | "closePath" | "fill" | "stroke" | "rect" | "clip" | "fillText" | "strokeText" | "lineJoin" | "setLineDash" | "fillStyle" | "strokeStyle" | "lineWidth" | "font" | "textAlign" | "textBaseline" | "globalAlpha">;
-
-### dist/canvas.d.ts#Screen
-export interface Screen {
-  readonly width: number;
-  readonly height: number;
-  readonly dpr: number;
-  readonly selected?: ReadonlySet<string>;
-}
-
-### dist/canvas.d.ts#canvasSurface
-export declare function canvasSurface(host: HTMLElement, theme: Theme): Surface;
-
-### dist/canvas.d.ts#drawFrame
-export declare function drawFrame(ctx: Context2D, frame: Frame, view: View, theme: Theme, screen: Screen): void;
-
-### dist/canvas.d.ts#mountCanvas
-export declare function mountCanvas(container: HTMLElement, options?: RendererOptions): Renderer;
-
-### dist/dom.d.ts#domSurface
-export declare function domSurface(host: HTMLElement, theme: Theme): Surface;
-
-### dist/dom.d.ts#mountDom
-export declare function mountDom(container: HTMLElement, options?: RendererOptions): Renderer;
-
-### dist/examples.d.ts#Example
-export interface Example {
-  readonly name: string;
-  readonly title: string;
-  readonly description: string;
-  readonly input: LayoutInput;
-  readonly options?: LayoutOptions;
-}
-
-### dist/examples.d.ts#examples
-export declare const examples: readonly Example[];
-
-### dist/index.d.ts#BUILTIN_STRATEGY_NAMES
-export declare const BUILTIN_STRATEGY_NAMES: readonly string[];
-
-### dist/index.d.ts#FitTextOptions
-interface FitTextOptions {
-  readonly fontSize?: number;
-  readonly padding?: {
-    readonly x: number;
-    readonly y: number;
-  };
-  readonly minWidth?: number;
-  readonly minHeight?: number;
-  readonly widthOf?: (text: string, fontSize: number) => number;
-}
-
-### dist/index.d.ts#avoid
-export declare const avoid: Router;
-
-### dist/index.d.ts#builtinRouters
-export declare const builtinRouters: readonly Router[];
-
-### dist/index.d.ts#builtinStrategies
-export declare const builtinStrategies: readonly AnyStrategy[];
-
-### dist/index.d.ts#createEngine
-export declare function createEngine(config?: EngineConfig): Engine;
-
-### dist/index.d.ts#estimateWidth
-export declare function estimateWidth(text: string, fontSize: number): number;
-
-### dist/index.d.ts#fitText
-export declare function fitText(options?: FitTextOptions): (node: NodeSpec) => Size;
-
-### dist/index.d.ts#layout
-export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
-
-### dist/index.d.ts#orthogonal
-export declare const orthogonal: Router;
-
-### dist/index.d.ts#straight
-export declare const straight: Router;
-
-### dist/index.d.ts#tree$1
-declare const tree$1: Strategy<TreeOptions>;
-
-### dist/make.chunk.d.ts#Engine
-export interface Engine {
-  layout(input: LayoutInput, options?: LayoutOptions): Layout;
-  extend(config: EngineConfig): Engine;
-  readonly strategies: ReadonlyMap<string, AnyStrategy>;
-  readonly routers: ReadonlyMap<string, Router>;
-  readonly limits: Limits;
-}
-
-### dist/make.chunk.d.ts#EngineConfig
-export interface EngineConfig {
-  readonly strategies?: readonly AnyStrategy[];
-  readonly routers?: readonly Router[];
-  readonly defaults?: LayoutOptions;
-  readonly limits?: Partial<Limits>;
-  readonly linkedShape?: LinkedShape;
-}
-
-### dist/make.chunk.d.ts#Limits
-export interface Limits {
-  readonly maxNodes: number;
-  readonly maxDepth: number;
-  readonly maxChildren: number;
-}
-
-### dist/make.chunk.d.ts#LinkedShape
-export type LinkedShape = (own: Size, parts: readonly ShapePart[]) => Shape;
-
-### dist/make.chunk.d.ts#ShapePart
-export interface ShapePart {
-  readonly shape: Shape;
-  readonly x: number;
-  readonly y: number;
-}
-
-### dist/make.chunk.d.ts#defaultLimits
-export declare const defaultLimits: Limits;
-
-### dist/model.chunk.d.ts#AnyStrategy
+### .#AnyStrategy
 export interface AnyStrategy {
   readonly type: string;
   readonly description: string;
@@ -472,7 +247,7 @@ export interface AnyStrategy {
   audit?(input: AuditInput<unknown>): readonly Issue[];
 }
 
-### dist/model.chunk.d.ts#ArrangeInput
+### .#ArrangeInput
 export interface ArrangeInput<O> {
   readonly id: string;
   readonly mode: Mode;
@@ -484,7 +259,7 @@ export interface ArrangeInput<O> {
   readonly edges?: readonly ChildEdge[];
 }
 
-### dist/model.chunk.d.ts#Arrangement
+### .#Arrangement
 export interface Arrangement {
   readonly direction?: Direction;
   readonly flow?: Direction;
@@ -493,7 +268,7 @@ export interface Arrangement {
   readonly lanes?: readonly LaneArea[];
 }
 
-### dist/model.chunk.d.ts#AuditInput
+### .#AuditInput
 export interface AuditInput<O> {
   readonly node: PlacedNode;
   readonly children: readonly PlacedNode[];
@@ -501,7 +276,10 @@ export interface AuditInput<O> {
   readonly gap: number;
 }
 
-### dist/model.chunk.d.ts#Band
+### .#BUILTIN_STRATEGY_NAMES
+export declare const BUILTIN_STRATEGY_NAMES: readonly string[];
+
+### .#Band
 export interface Band {
   readonly from: number;
   readonly to: number;
@@ -509,23 +287,59 @@ export interface Band {
   readonly max: number;
 }
 
-### dist/model.chunk.d.ts#BooleanOption
+### .#BooleanOption
 export interface BooleanOption {
   readonly type: "boolean";
   readonly default: boolean;
   readonly description: string;
 }
 
-### dist/model.chunk.d.ts#ChildEdge
+### .#BuildOptions
+export type BuildOptions<O> = Partial<O> & ContainerOptions;
+
+### .#Builder
+export interface Builder<O> {
+  (id: string, ...children: readonly Child[]): NodeSpec;
+  (id: string, options: BuildOptions<O>, ...children: readonly Child[]): NodeSpec;
+  nested: {
+    (id: string, ...children: readonly Child[]): NodeSpec;
+    (id: string, options: BuildOptions<O>, ...children: readonly Child[]): NodeSpec;
+  };
+}
+
+### .#Child
+export type Child = NodeSpec | string;
+
+### .#ChildEdge
 export interface ChildEdge {
   readonly from: number;
   readonly to: number;
 }
 
-### dist/model.chunk.d.ts#Direction
+### .#ColumnsOptions
+export interface ColumnsOptions {
+  readonly columns: number;
+  readonly shape: number;
+  readonly justify: "start" | "center" | "end";
+  readonly side: "bottom" | "top" | "left" | "right";
+  readonly distance: number;
+}
+
+### .#ContainerOptions
+export interface ContainerOptions {
+  readonly label?: string;
+  readonly size?: Partial<Size>;
+  readonly fit?: Fit;
+  readonly data?: unknown;
+  readonly gap?: number;
+  readonly padding?: number;
+  readonly header?: number;
+}
+
+### .#Direction
 export type Direction = "down" | "up" | "left" | "right";
 
-### dist/model.chunk.d.ts#EdgeSpec
+### .#EdgeSpec
 export interface EdgeSpec {
   readonly id?: string;
   readonly source: string;
@@ -534,7 +348,25 @@ export interface EdgeSpec {
   readonly data?: unknown;
 }
 
-### dist/model.chunk.d.ts#EnumOption
+### .#Engine
+export interface Engine {
+  layout(input: LayoutInput, options?: LayoutOptions): Layout;
+  extend(config: EngineConfig): Engine;
+  readonly strategies: ReadonlyMap<string, AnyStrategy>;
+  readonly routers: ReadonlyMap<string, Router>;
+  readonly limits: Limits;
+}
+
+### .#EngineConfig
+export interface EngineConfig {
+  readonly strategies?: readonly AnyStrategy[];
+  readonly routers?: readonly Router[];
+  readonly defaults?: LayoutOptions;
+  readonly limits?: Partial<Limits>;
+  readonly linkedShape?: LinkedShape;
+}
+
+### .#EnumOption
 export interface EnumOption<V extends string = string> {
   readonly type: "enum";
   readonly values: readonly V[];
@@ -542,10 +374,22 @@ export interface EnumOption<V extends string = string> {
   readonly description: string;
 }
 
-### dist/model.chunk.d.ts#Fit
+### .#Fit
 export type Fit = "grow" | "scale" | "clip";
 
-### dist/model.chunk.d.ts#GraphBox
+### .#FitTextOptions
+interface FitTextOptions {
+  readonly fontSize?: number;
+  readonly padding?: {
+    readonly x: number;
+    readonly y: number;
+  };
+  readonly minWidth?: number;
+  readonly minHeight?: number;
+  readonly widthOf?: (text: string, fontSize: number) => number;
+}
+
+### .#GraphBox
 export interface GraphBox {
   readonly x: number;
   readonly y: number;
@@ -553,7 +397,7 @@ export interface GraphBox {
   readonly h: number;
 }
 
-### dist/model.chunk.d.ts#GraphEdge
+### .#GraphEdge
 export interface GraphEdge {
   readonly id: string;
   readonly source: {
@@ -564,44 +408,54 @@ export interface GraphEdge {
   };
 }
 
-### dist/model.chunk.d.ts#GraphNode
+### .#GraphNode
 export interface GraphNode {
   readonly id: string;
   readonly box: GraphBox;
   readonly parent?: string;
 }
 
-### dist/model.chunk.d.ts#GraphRoute
+### .#GraphRoute
 export interface GraphRoute {
   readonly edge: string;
   readonly points: readonly Point[];
   readonly through?: readonly string[];
 }
 
-### dist/model.chunk.d.ts#GraphRouter
+### .#GraphRouter
 export interface GraphRouter {
   readonly name?: string;
   route(input: GraphRouterInput): GraphRouterResult;
 }
 
-### dist/model.chunk.d.ts#GraphRouterInput
+### .#GraphRouterInput
 export interface GraphRouterInput {
   readonly nodes: readonly GraphNode[];
   readonly edges: readonly GraphEdge[];
 }
 
-### dist/model.chunk.d.ts#GraphRouterResult
+### .#GraphRouterResult
 export interface GraphRouterResult {
   readonly routes: readonly GraphRoute[];
 }
 
-### dist/model.chunk.d.ts#IrekoError
+### .#GridOptions
+export interface GridOptions {
+  readonly columns: number;
+  readonly justify: "start" | "center" | "end";
+  readonly align: "auto" | "start" | "center" | "end";
+  readonly uniform: boolean;
+  readonly side: "bottom" | "top" | "left" | "right";
+  readonly distance: number;
+}
+
+### .#IrekoError
 export declare class IrekoError extends Error {
   readonly issues: readonly Issue[];
   constructor(issues: readonly Issue[]);
 }
 
-### dist/model.chunk.d.ts#Issue
+### .#Issue
 export interface Issue {
   readonly code: IssueCode;
   readonly severity: Severity;
@@ -611,16 +465,26 @@ export interface Issue {
   readonly detail?: Readonly<Record<string, unknown>>;
 }
 
-### dist/model.chunk.d.ts#IssueCode
+### .#IssueCode
 export type IssueCode = "DUPLICATE_ID" | "EMPTY_ID" | "UNKNOWN_LAYOUT" | "UNKNOWN_ROUTER" | "INVALID_OPTION" | "INVALID_SIZE" | "UNKNOWN_EDGE_END" | "SELF_LOOP" | "LIMIT_NODES" | "LIMIT_DEPTH" | "LIMIT_CHILDREN" | "STRATEGY_FAILED" | "ROUTER_FAILED" | "EDGE_THROUGH_BOX" | "NON_FINITE" | "OVERLAP" | "ESCAPE" | (string & {});
 
-### dist/model.chunk.d.ts#LaneArea
+### .#LaneArea
 export interface LaneArea extends Rect {
   readonly name: string;
   readonly header: number;
 }
 
-### dist/model.chunk.d.ts#Layout
+### .#LayersOptions
+export interface LayersOptions {
+  readonly side: Side;
+  readonly distance: number;
+  readonly align: "center" | "start" | "end";
+  readonly lanes: string;
+  readonly laneOrder: string;
+  readonly laneHeader: number;
+}
+
+### .#Layout
 export interface Layout {
   readonly nodes: readonly PlacedNode[];
   readonly edges: readonly PlacedEdge[];
@@ -629,13 +493,13 @@ export interface Layout {
   readonly issues: readonly Issue[];
 }
 
-### dist/model.chunk.d.ts#LayoutInput
+### .#LayoutInput
 export interface LayoutInput {
   readonly root: NodeSpec;
   readonly edges?: readonly EdgeSpec[];
 }
 
-### dist/model.chunk.d.ts#LayoutOptions
+### .#LayoutOptions
 export interface LayoutOptions {
   readonly spacing?: number;
   readonly nodeSize?: Size;
@@ -650,16 +514,26 @@ export interface LayoutOptions {
   readonly trace?: (event: TraceEvent) => void;
 }
 
-### dist/model.chunk.d.ts#LayoutRef
+### .#LayoutRef
 export type LayoutRef = string | LayoutWithOptions;
 
-### dist/model.chunk.d.ts#LayoutWithOptions
+### .#LayoutWithOptions
 export interface LayoutWithOptions {
   readonly type: string;
   readonly [option: string]: unknown;
 }
 
-### dist/model.chunk.d.ts#MeasuredChild
+### .#Limits
+export interface Limits {
+  readonly maxNodes: number;
+  readonly maxDepth: number;
+  readonly maxChildren: number;
+}
+
+### .#LinkedShape
+export type LinkedShape = (own: Size, parts: readonly ShapePart[]) => Shape;
+
+### .#MeasuredChild
 export interface MeasuredChild {
   readonly id: string;
   readonly box: Size;
@@ -669,10 +543,10 @@ export interface MeasuredChild {
   readonly data?: unknown;
 }
 
-### dist/model.chunk.d.ts#Mode
+### .#Mode
 export type Mode = "nested" | "linked";
 
-### dist/model.chunk.d.ts#NodeSpec
+### .#NodeSpec
 export interface NodeSpec {
   readonly id: string;
   readonly label?: string;
@@ -684,7 +558,7 @@ export interface NodeSpec {
   readonly data?: unknown;
 }
 
-### dist/model.chunk.d.ts#NumberOption
+### .#NumberOption
 export interface NumberOption {
   readonly type: "number";
   readonly default: number;
@@ -694,16 +568,16 @@ export interface NumberOption {
   readonly description: string;
 }
 
-### dist/model.chunk.d.ts#OptionSchema
+### .#OptionSchema
 export type OptionSchema<O> = { readonly [K in keyof O]-?: OptionSpecFor<O[K]>; };
 
-### dist/model.chunk.d.ts#OptionSpec
+### .#OptionSpec
 export type OptionSpec = NumberOption | BooleanOption | EnumOption | TextOption;
 
-### dist/model.chunk.d.ts#OptionSpecFor
+### .#OptionSpecFor
 export type OptionSpecFor<T> = [T] extends [number] ? NumberOption : [T] extends [boolean] ? BooleanOption : [T] extends [string] ? (string extends T ? EnumOption<T> | TextOption : EnumOption<T>) : never;
 
-### dist/model.chunk.d.ts#PlacedEdge
+### .#PlacedEdge
 export interface PlacedEdge {
   readonly id: string;
   readonly source: string;
@@ -714,7 +588,7 @@ export interface PlacedEdge {
   readonly data?: unknown;
 }
 
-### dist/model.chunk.d.ts#PlacedLane
+### .#PlacedLane
 export interface PlacedLane extends Rect {
   readonly node: string;
   readonly name: string;
@@ -722,7 +596,7 @@ export interface PlacedLane extends Rect {
   readonly scale: number;
 }
 
-### dist/model.chunk.d.ts#PlacedNode
+### .#PlacedNode
 export interface PlacedNode extends Rect {
   readonly id: string;
   readonly label: string;
@@ -737,16 +611,24 @@ export interface PlacedNode extends Rect {
   readonly data?: unknown;
 }
 
-### dist/model.chunk.d.ts#Point
+### .#Point
 export interface Point {
   readonly x: number;
   readonly y: number;
 }
 
-### dist/model.chunk.d.ts#Rect
+### .#RadialOptions
+export interface RadialOptions {
+  readonly startAngle: number;
+  readonly sweep: number;
+  readonly clockwise: boolean;
+  readonly distance: number;
+}
+
+### .#Rect
 export interface Rect extends Point, Size {}
 
-### dist/model.chunk.d.ts#RouteInput
+### .#RouteInput
 export interface RouteInput {
   readonly id: string;
   readonly kind: "tree" | "extra";
@@ -756,7 +638,7 @@ export interface RouteInput {
   readonly obstacles?: readonly Rect[];
 }
 
-### dist/model.chunk.d.ts#Router
+### .#Router
 export interface Router {
   readonly type: string;
   readonly description: string;
@@ -764,22 +646,29 @@ export interface Router {
   route(input: RouteInput): readonly Point[];
 }
 
-### dist/model.chunk.d.ts#Severity
+### .#Severity
 export type Severity = "error" | "warning";
 
-### dist/model.chunk.d.ts#Shape
+### .#Shape
 export interface Shape {
   readonly rows: readonly Band[];
   readonly columns: readonly Band[];
 }
 
-### dist/model.chunk.d.ts#Size
+### .#ShapePart
+export interface ShapePart {
+  readonly shape: Shape;
+  readonly x: number;
+  readonly y: number;
+}
+
+### .#Size
 export interface Size {
   readonly width: number;
   readonly height: number;
 }
 
-### dist/model.chunk.d.ts#Strategy
+### .#Strategy
 export interface Strategy<O = Record<string, never>> {
   readonly type: string;
   readonly description: string;
@@ -789,62 +678,158 @@ export interface Strategy<O = Record<string, never>> {
   audit?(input: AuditInput<O>): readonly Issue[];
 }
 
-### dist/model.chunk.d.ts#TextOption
+### .#TextOption
 export interface TextOption {
   readonly type: "text";
   readonly default: string;
   readonly description: string;
 }
 
-### dist/model.chunk.d.ts#TraceEvent
+### .#TraceEvent
 export interface TraceEvent {
   readonly phase: "normalize" | "measure" | "place" | "route" | "audit";
   readonly data: unknown;
 }
 
-### dist/model.chunk.d.ts#TreeEdges
+### .#TreeEdges
 export type TreeEdges = "linked" | "all" | "none";
 
-### dist/model.chunk.d.ts#borderPoint
+### .#TreeOptions
+export interface TreeOptions {
+  readonly side: "bottom" | "top" | "left" | "right";
+  readonly distance: number;
+  readonly align: "center" | "start" | "end";
+}
+
+### .#avoid
+export declare const avoid: Router;
+
+### .#borderPoint
 export declare function borderPoint(box: Rect, toward: Point): Point;
 
-### dist/model.chunk.d.ts#centerOf
+### .#builder
+export declare function builder<O>(type: string): Builder<O>;
+
+### .#builtinRouters
+export declare const builtinRouters: readonly Router[];
+
+### .#builtinStrategies
+export declare const builtinStrategies: readonly AnyStrategy[];
+
+### .#centerOf
 export declare function centerOf(r: Rect): Point;
 
-### dist/model.chunk.d.ts#contains
+### .#columns
+export declare const columns: Builder<ColumnsOptions>;
+
+### .#contains
 export declare function contains(outer: Rect, inner: Rect, tolerance?: number): boolean;
 
-### dist/model.chunk.d.ts#defaultsOf
+### .#createEngine
+export declare function createEngine(config?: EngineConfig): Engine;
+
+### .#defaultLimits
+export declare const defaultLimits: Limits;
+
+### .#defaultsOf
 export declare function defaultsOf<O>(schema: OptionSchema<O>): O;
 
-### dist/model.chunk.d.ts#defineRouter
+### .#defineRouter
 export declare function defineRouter(router: Router): Router;
 
-### dist/model.chunk.d.ts#defineStrategy
+### .#defineStrategy
 export declare function defineStrategy<O>(strategy: Strategy<O>): Strategy<O>;
 
-### dist/model.chunk.d.ts#inflate
+### .#estimateWidth
+export declare function estimateWidth(text: string, fontSize: number): number;
+
+### .#fitText
+export declare function fitText(options?: FitTextOptions): (node: NodeSpec) => Size;
+
+### .#grid
+export declare const grid: Builder<GridOptions>;
+
+### .#inflate
 export declare function inflate(r: Rect, pad: number): Rect;
 
-### dist/model.chunk.d.ts#overlaps
+### .#layers
+export declare const layers: Builder<LayersOptions>;
+
+### .#layout
+export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
+
+### .#node
+export declare function node(id: string, options?: Omit<ContainerOptions, "gap" | "padding" | "header">): NodeSpec;
+
+### .#orthogonal
+export declare const orthogonal: Router;
+
+### .#overlaps
 export declare function overlaps(a: Rect, b: Rect, tolerance?: number): boolean;
 
-### dist/model.chunk.d.ts#rectAt
+### .#radial
+export declare const radial: Builder<RadialOptions>;
+
+### .#rectAt
 export declare function rectAt(at: Point, size: Size): Rect;
 
-### dist/model.chunk.d.ts#translate
+### .#straight
+export declare const straight: Router;
+
+### .#translate
 export declare function translate(r: Rect, dx: number, dy: number): Rect;
 
-### dist/model.chunk.d.ts#union
+### .#tree
+export declare const tree: Builder<TreeOptions>;
+
+### .#union
 export declare function union(a: Rect, b: Rect): Rect;
 
-### dist/model.chunk.d.ts#unionAll
+### .#unionAll
 export declare function unionAll(rects: Iterable<Rect>): Rect;
 
-### dist/react.d.ts#LayoutSvg
+### ./canvas#Context2D
+export type Context2D = Pick<CanvasRenderingContext2D, "save" | "restore" | "setTransform" | "clearRect" | "fillRect" | "beginPath" | "moveTo" | "lineTo" | "arcTo" | "closePath" | "fill" | "stroke" | "rect" | "clip" | "fillText" | "strokeText" | "lineJoin" | "setLineDash" | "fillStyle" | "strokeStyle" | "lineWidth" | "font" | "textAlign" | "textBaseline" | "globalAlpha">;
+
+### ./canvas#Screen
+export interface Screen {
+  readonly width: number;
+  readonly height: number;
+  readonly dpr: number;
+  readonly selected?: ReadonlySet<string>;
+}
+
+### ./canvas#canvasSurface
+export declare function canvasSurface(host: HTMLElement, theme: Theme): Surface;
+
+### ./canvas#drawFrame
+export declare function drawFrame(ctx: Context2D, frame: Frame, view: View, theme: Theme, screen: Screen): void;
+
+### ./canvas#mountCanvas
+export declare function mountCanvas(container: HTMLElement, options?: RendererOptions): Renderer;
+
+### ./dom#domSurface
+export declare function domSurface(host: HTMLElement, theme: Theme): Surface;
+
+### ./dom#mountDom
+export declare function mountDom(container: HTMLElement, options?: RendererOptions): Renderer;
+
+### ./examples#Example
+export interface Example {
+  readonly name: string;
+  readonly title: string;
+  readonly description: string;
+  readonly input: LayoutInput;
+  readonly options?: LayoutOptions;
+}
+
+### ./examples#examples
+export declare const examples: readonly Example[];
+
+### ./react#LayoutSvg
 export declare function LayoutSvg({ layout, theme: partial, padding, title, className, style }: LayoutSvgProps): ReactElement;
 
-### dist/react.d.ts#LayoutSvgProps
+### ./react#LayoutSvgProps
 export interface LayoutSvgProps {
   readonly layout: Layout;
   readonly theme?: Partial<Theme> | undefined;
@@ -854,10 +839,10 @@ export interface LayoutSvgProps {
   readonly style?: CSSProperties;
 }
 
-### dist/react.d.ts#LayoutView
+### ./react#LayoutView
 export declare function LayoutView({ layout, renderer, theme, viewport, duration, interactive, selected, onPick, className, style }: LayoutViewProps): ReactElement;
 
-### dist/react.d.ts#LayoutViewProps
+### ./react#LayoutViewProps
 export interface LayoutViewProps {
   readonly layout: Layout;
   readonly renderer?: RendererKind;
@@ -871,116 +856,144 @@ export interface LayoutViewProps {
   readonly style?: CSSProperties;
 }
 
-### dist/react.d.ts#RendererKind
+### ./react#RendererKind
 export type RendererKind = "svg" | "dom" | "canvas";
 
-### dist/react.d.ts#useLayout
+### ./react#useLayout
 export declare function useLayout(input: LayoutInput, options?: LayoutOptions, engine?: Engine): Layout;
 
-### dist/render.d.ts#LABEL_SCALE
-export declare const LABEL_SCALE = .85;
-
-### dist/render.d.ts#haloOf
-export declare function haloOf(theme: Theme): string;
-
-### dist/render.d.ts#labelAt
-export declare function labelAt(points: readonly Point[]): Point;
-
-### dist/render.d.ts#widthOfCanvas
-export declare function widthOfCanvas(fontFamily: string): (text: string, fontSize: number) => number;
-
-### dist/renderer.chunk.d.ts#Frame
+### ./render#Frame
 export interface Frame {
   readonly nodes: readonly FrameNode[];
   readonly edges: readonly FrameEdge[];
   readonly bounds: Rect;
 }
 
-### dist/renderer.chunk.d.ts#FrameEdge
+### ./render#FrameEdge
 export interface FrameEdge extends PlacedEdge {
   readonly opacity: number;
 }
 
-### dist/renderer.chunk.d.ts#FrameNode
+### ./render#FrameNode
 export interface FrameNode extends PaintBox {
   readonly opacity: number;
 }
 
-### dist/renderer.chunk.d.ts#PaintBox
+### ./render#LABEL_SCALE
+export declare const LABEL_SCALE = .85;
+
+### ./render#PaintBox
 export interface PaintBox extends PlacedNode {
   readonly lane?: true;
 }
 
-### dist/renderer.chunk.d.ts#Renderer
-export interface Renderer {
-  readonly element: HTMLElement;
-  readonly viewport: Viewport;
-  update(layout: Layout): void;
-  fit(padding?: number): void;
-  select(ids: Iterable<string>): void;
-  pick(point: Point): string | undefined;
-  destroy(): void;
-}
-
-### dist/renderer.chunk.d.ts#RendererOptions
-export interface RendererOptions {
-  readonly theme?: Partial<Theme>;
-  readonly viewport?: Viewport;
-  readonly interactive?: boolean;
-  readonly duration?: number;
-  readonly fit?: boolean;
-}
-
-### dist/renderer.chunk.d.ts#Surface
+### ./render#Surface
 export interface Surface {
   draw(frame: Frame, view: View, selected: ReadonlySet<string>): void;
   resize?(width: number, height: number): void;
   destroy(): void;
 }
 
-### dist/renderer.chunk.d.ts#boxesOf
+### ./render#Theme
+export interface Theme {
+  readonly background: string;
+  readonly nodeFill: string;
+  readonly nodeStroke: string;
+  readonly containerFill: string;
+  readonly containerStroke: string;
+  readonly text: string;
+  readonly mutedText: string;
+  readonly edge: string;
+  readonly extraEdge: string;
+  readonly accent: string;
+  readonly radius: number;
+  readonly fontSize: number;
+  readonly fontFamily: string;
+}
+
+### ./render#View
+export interface View {
+  readonly x: number;
+  readonly y: number;
+  readonly k: number;
+}
+
+### ./render#Viewport
+export interface Viewport {
+  get(): View;
+  set(view: Partial<View>): void;
+  zoom(factor: number, at: Point): void;
+  pan(dx: number, dy: number): void;
+  fit(bounds: Rect, width: number, height: number, padding?: number): void;
+  toLayout(screen: Point): Point;
+  subscribe(listener: (view: View) => void): () => void;
+  attach(element: HTMLElement): () => void;
+}
+
+### ./render#ViewportOptions
+export interface ViewportOptions {
+  readonly minZoom?: number;
+  readonly maxZoom?: number;
+}
+
+### ./render#boxesOf
 export declare function boxesOf(layout: Layout): readonly PaintBox[];
 
-### dist/renderer.chunk.d.ts#clipRoots
+### ./render#clipRoots
 export declare function clipRoots(nodes: readonly FrameNode[]): Map<string, FrameNode>;
 
-### dist/renderer.chunk.d.ts#easeInOut
+### ./render#createViewport
+export declare function createViewport(options?: ViewportOptions): Viewport;
+
+### ./render#darkTheme
+export declare const darkTheme: Theme;
+
+### ./render#easeInOut
 export declare function easeInOut(t: number): number;
 
-### dist/renderer.chunk.d.ts#frameOf
+### ./render#frameOf
 export declare function frameOf(layout: Layout): Frame;
 
-### dist/renderer.chunk.d.ts#interpolate
+### ./render#haloOf
+export declare function haloOf(theme: Theme): string;
+
+### ./render#interpolate
 export declare function interpolate(from: Frame, to: Layout, t: number): Frame;
 
-### dist/renderer.chunk.d.ts#isContainer
-export declare function isContainer(n: {
-  readonly mode: string;
-  readonly childCount: number;
-}): boolean;
+### ./render#labelAt
+export declare function labelAt(points: readonly Point[]): Point;
 
-### dist/renderer.chunk.d.ts#morph
+### ./render#lightTheme
+export declare const lightTheme: Theme;
+
+### ./render#morph
 export declare function morph(a: readonly Point[], b: readonly Point[], t: number): Point[];
 
-### dist/renderer.chunk.d.ts#mount
+### ./render#mount
 export declare function mount(container: HTMLElement, create: (host: HTMLElement, theme: Theme) => Surface, options?: RendererOptions): Renderer;
 
-### dist/renderer.chunk.d.ts#paintOrder
+### ./render#paintOrder
 export declare function paintOrder(nodes: readonly FrameNode[]): {
   containers: FrameNode[];
   leaves: FrameNode[];
 };
 
-### dist/renderer.chunk.d.ts#pickIn
+### ./render#pickIn
 export declare function pickIn(frame: Frame, p: Point): string | undefined;
 
-### dist/renderer.chunk.d.ts#resample
+### ./render#resample
 export declare function resample(points: readonly Point[], count: number): Point[];
 
-### dist/shapes.d.ts#layout
+### ./render#themeOf
+export declare function themeOf(partial: Partial<Theme> | undefined, base?: Theme): Theme;
+
+### ./render#widthOfCanvas
+export declare function widthOfCanvas(fontFamily: string): (text: string, fontSize: number) => number;
+
+### ./shapes#layout
 export declare function layout(input: LayoutInput, options?: LayoutOptions): Layout;
 
-### dist/strategies/force.d.ts#ForceOptions
+### ./strategies/force#ForceOptions
 interface ForceOptions {
   readonly iterations: number;
   readonly springLength: number;
@@ -994,30 +1007,30 @@ interface ForceOptions {
   readonly rounds: number;
 }
 
-### dist/strategies/force.d.ts#MAX_SPRING_STRENGTH
+### ./strategies/force#MAX_SPRING_STRENGTH
 export declare const MAX_SPRING_STRENGTH = .5;
 
-### dist/strategies/force.d.ts#MAX_THETA
+### ./strategies/force#MAX_THETA
 export declare const MAX_THETA = 1;
 
-### dist/strategies/force.d.ts#RELAX_DEFAULTS
+### ./strategies/force#RELAX_DEFAULTS
 export declare const RELAX_DEFAULTS: Omit<RelaxOptions, "bound">;
 
-### dist/strategies/force.d.ts#RelaxEdge
+### ./strategies/force#RelaxEdge
 interface RelaxEdge {
   readonly from: string;
   readonly to: string;
   readonly strength: number;
 }
 
-### dist/strategies/force.d.ts#RelaxNode
+### ./strategies/force#RelaxNode
 interface RelaxNode {
   readonly id: string;
   readonly rect: Rect;
   readonly fixed?: boolean;
 }
 
-### dist/strategies/force.d.ts#RelaxOptions
+### ./strategies/force#RelaxOptions
 interface RelaxOptions {
   readonly iterations: number;
   readonly springLength: number;
@@ -1035,19 +1048,19 @@ interface RelaxOptions {
   };
 }
 
-### dist/strategies/force.d.ts#force
+### ./strategies/force#force
 export declare const force: Builder<ForceOptions>;
 
-### dist/strategies/force.d.ts#force$1
-declare const force$1: Strategy<ForceOptions>;
-
-### dist/strategies/force.d.ts#relaxForces
+### ./strategies/force#relaxForces
 export declare function relaxForces(nodes: readonly RelaxNode[], edges: readonly RelaxEdge[], options: Partial<RelaxOptions> & Pick<RelaxOptions, "bound">): Map<string, Point>;
 
-### dist/strategy-catalog.d.ts#CONTROL_MAX
+### ./strategies/force:forceStrategy#force$1
+declare const force$1: Strategy<ForceOptions>;
+
+### ./strategy-catalog#CONTROL_MAX
 export declare const CONTROL_MAX: Readonly<Record<string, number>>;
 
-### dist/strategy-catalog.d.ts#CatalogEntry
+### ./strategy-catalog#CatalogEntry
 export interface CatalogEntry {
   readonly key: string;
   readonly id: string;
@@ -1062,7 +1075,7 @@ export interface CatalogEntry {
   readonly options: Readonly<Record<string, CatalogOption>>;
 }
 
-### dist/strategy-catalog.d.ts#CatalogOption
+### ./strategy-catalog#CatalogOption
 export type CatalogOption = {
   readonly type: "number" | "integer";
   readonly describe: string;
@@ -1080,16 +1093,36 @@ export type CatalogOption = {
   readonly default: string;
 };
 
-### dist/strategy-catalog.d.ts#StrategyCatalogSource
+### ./strategy-catalog#StrategyCatalogSource
 export interface StrategyCatalogSource {
   readonly engine: string;
   readonly strategies: readonly CatalogEntry[];
 }
 
-### dist/strategy-catalog.d.ts#strategyCatalog
+### ./strategy-catalog#strategyCatalog
 export declare const strategyCatalog: StrategyCatalogSource;
 
-### dist/svg.d.ts#SvgOptions
+### ./svg#Renderer
+export interface Renderer {
+  readonly element: HTMLElement;
+  readonly viewport: Viewport;
+  update(layout: Layout): void;
+  fit(padding?: number): void;
+  select(ids: Iterable<string>): void;
+  pick(point: Point): string | undefined;
+  destroy(): void;
+}
+
+### ./svg#RendererOptions
+export interface RendererOptions {
+  readonly theme?: Partial<Theme>;
+  readonly viewport?: Viewport;
+  readonly interactive?: boolean;
+  readonly duration?: number;
+  readonly fit?: boolean;
+}
+
+### ./svg#SvgOptions
 export interface SvgOptions {
   readonly theme?: Partial<Theme>;
   readonly padding?: number;
@@ -1100,24 +1133,30 @@ export interface SvgOptions {
   readonly dashes?: boolean;
 }
 
-### dist/svg.d.ts#mountSvg
+### ./svg#isContainer
+export declare function isContainer(n: {
+  readonly mode: string;
+  readonly childCount: number;
+}): boolean;
+
+### ./svg#mountSvg
 export declare function mountSvg(container: HTMLElement, options?: RendererOptions): Renderer;
 
-### dist/svg.d.ts#svgSurface
+### ./svg#svgSurface
 export declare function svgSurface(host: HTMLElement, theme: Theme): Surface;
 
-### dist/svg.d.ts#toSVG
+### ./svg#toSVG
 export declare function toSVG(layout: Layout, options?: SvgOptions): string;
 
-### dist/text.d.ts#KEYWORDS
+### ./text#KEYWORDS
 export declare const KEYWORDS: ReadonlySet<string>;
 
-### dist/text.d.ts#ParseOptions
+### ./text#ParseOptions
 interface ParseOptions {
   readonly strategies?: readonly string[];
 }
 
-### dist/text.d.ts#ParseResult
+### ./text#ParseResult
 type ParseResult = {
   readonly ok: true;
   readonly input: LayoutInput;
@@ -1126,13 +1165,13 @@ type ParseResult = {
   readonly error: SyntaxIssue;
 };
 
-### dist/text.d.ts#PrintOptions
+### ./text#PrintOptions
 interface PrintOptions {
   readonly strategies?: readonly string[];
   readonly width?: number;
 }
 
-### dist/text.d.ts#SyntaxIssue
+### ./text#SyntaxIssue
 interface SyntaxIssue {
   readonly message: string;
   readonly offset: number;
@@ -1141,96 +1180,42 @@ interface SyntaxIssue {
   readonly column: number;
 }
 
-### dist/text.d.ts#parse
+### ./text#parse
 export declare function parse(text: string, options?: ParseOptions): ParseResult;
 
-### dist/text.d.ts#print
+### ./text#print
 export declare function print(input: LayoutInput, options?: PrintOptions): string;
 
-### dist/viewport.chunk.d.ts#Theme
-export interface Theme {
-  readonly background: string;
-  readonly nodeFill: string;
-  readonly nodeStroke: string;
-  readonly containerFill: string;
-  readonly containerStroke: string;
-  readonly text: string;
-  readonly mutedText: string;
-  readonly edge: string;
-  readonly extraEdge: string;
-  readonly accent: string;
-  readonly radius: number;
-  readonly fontSize: number;
-  readonly fontFamily: string;
-}
-
-### dist/viewport.chunk.d.ts#View
-export interface View {
-  readonly x: number;
-  readonly y: number;
-  readonly k: number;
-}
-
-### dist/viewport.chunk.d.ts#Viewport
-export interface Viewport {
-  get(): View;
-  set(view: Partial<View>): void;
-  zoom(factor: number, at: Point): void;
-  pan(dx: number, dy: number): void;
-  fit(bounds: Rect, width: number, height: number, padding?: number): void;
-  toLayout(screen: Point): Point;
-  subscribe(listener: (view: View) => void): () => void;
-  attach(element: HTMLElement): () => void;
-}
-
-### dist/viewport.chunk.d.ts#ViewportOptions
-export interface ViewportOptions {
-  readonly minZoom?: number;
-  readonly maxZoom?: number;
-}
-
-### dist/viewport.chunk.d.ts#createViewport
-export declare function createViewport(options?: ViewportOptions): Viewport;
-
-### dist/viewport.chunk.d.ts#darkTheme
-export declare const darkTheme: Theme;
-
-### dist/viewport.chunk.d.ts#lightTheme
-export declare const lightTheme: Theme;
-
-### dist/viewport.chunk.d.ts#themeOf
-export declare function themeOf(partial: Partial<Theme> | undefined, base?: Theme): Theme;
-
-### dist/xyflow.d.ts#FlowNodeSpec
+### ./xyflow#FlowNodeSpec
 export interface FlowNodeSpec {
   readonly layout?: LayoutRef;
   readonly mode?: Mode;
   readonly fit?: Fit;
 }
 
-### dist/xyflow.d.ts#GroupNode
+### ./xyflow#GroupNode
 export declare function GroupNode({ data }: NodeProps<Node<{
   label?: unknown;
 }>>): ReactElement;
 
-### dist/xyflow.d.ts#IrekoEdge
+### ./xyflow#IrekoEdge
 export type IrekoEdge = Edge<IrekoEdgeData>;
 
-### dist/xyflow.d.ts#IrekoEdgeData
+### ./xyflow#IrekoEdgeData
 export interface IrekoEdgeData extends Record<string, unknown> {
   readonly points: readonly Point[];
 }
 
-### dist/xyflow.d.ts#IrekoNode
+### ./xyflow#IrekoNode
 export type IrekoNode = Node<IrekoNodeData>;
 
-### dist/xyflow.d.ts#IrekoNodeData
+### ./xyflow#IrekoNodeData
 export interface IrekoNodeData extends Record<string, unknown> {
   readonly label: string;
   readonly ireko: PlacedNode;
 }
 
-### dist/xyflow.d.ts#LayoutFlowOptions
+### ./xyflow#LayoutFlowOptions
 export interface LayoutFlowOptions extends LayoutOptions {
   readonly nodeSpec?: (node: Node) => FlowNodeSpec | undefined;
   readonly rootLayout?: LayoutRef;
@@ -1239,37 +1224,52 @@ export interface LayoutFlowOptions extends LayoutOptions {
   readonly edgeType?: string;
 }
 
-### dist/xyflow.d.ts#PolylineEdge
+### ./xyflow#PolylineEdge
 export declare function PolylineEdge({ data, sourceX, sourceY, targetX, targetY, markerEnd, markerStart, style, label, interactionWidth }: EdgeProps<Edge<Partial<IrekoEdgeData>>>): ReactElement;
 
-### dist/xyflow.d.ts#ToXYFlowOptions
+### ./xyflow#ToXYFlowOptions
 export interface ToXYFlowOptions {
   readonly nodeType?: (node: PlacedNode) => string | undefined;
   readonly edgeType?: string;
 }
 
-### dist/xyflow.d.ts#edgeTypes
+### ./xyflow#edgeTypes
 export declare const edgeTypes: {
   readonly ireko: typeof PolylineEdge;
 };
 
-### dist/xyflow.d.ts#layoutFlow
+### ./xyflow#layoutFlow
 export declare function layoutFlow<N extends Node, E extends Edge>(nodes: readonly N[], edges: readonly E[], options?: LayoutFlowOptions): {
   nodes: N[];
   edges: E[];
   layout: Layout;
 };
 
-### dist/xyflow.d.ts#nodeTypes
+### ./xyflow#nodeTypes
 export declare const nodeTypes: {
   readonly group: typeof GroupNode;
 };
 
-### dist/xyflow.d.ts#pathOf
+### ./xyflow#pathOf
 export declare function pathOf(points: readonly Point[]): string;
 
-### dist/xyflow.d.ts#toXYFlow
+### ./xyflow#toXYFlow
 export declare function toXYFlow(layout: Layout, options?: ToXYFlowOptions): {
   nodes: IrekoNode[];
   edges: IrekoEdge[];
 };
+
+### .:columnsStrategy#columns$1
+declare const columns$1: Strategy<ColumnsOptions>;
+
+### .:gridStrategy#grid$1
+declare const grid$1: Strategy<GridOptions>;
+
+### .:layersStrategy#layers$1
+declare const layers$1: Strategy<LayersOptions>;
+
+### .:radialStrategy#radial$1
+declare const radial$1: Strategy<RadialOptions>;
+
+### .:treeStrategy#tree$1
+declare const tree$1: Strategy<TreeOptions>;
