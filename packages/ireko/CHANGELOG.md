@@ -12,6 +12,16 @@ This file records the changes to `ireko` in each version. The release workflow c
 
 A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other version goes to `latest`.
 
+## 0.4.2
+
+### Patch Changes
+
+- 7dba559: The entry `ireko/shapes` joins the bands of children with the same levels before it calls the module of the shapes. A node with many children side by side needs less time. A node whose children all have different levels needs approximately 15 percent more time for its shape. The full layouts of the bench need the same time. The layouts have the same bits as before.
+  
+  The strategies and the passes share helpers that they had two times, so the two entries do not get larger.
+  
+  PATCH: the public API does not change.
+
 ## 0.4.1
 
 ### Patch Changes
