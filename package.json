@@ -29,7 +29,7 @@
     "@changesets/cli": "^3.2.0",
     "@mark1russell7/api-report": "^0.8.4",
     "@mark1russell7/conventions": "^0.74.20",
-    "@mark1russell7/cue": "^9.0.0",
+    "@mark1russell7/cue": "^10.0.0",
     "@mark1russell7/ste-lint": "^0.14.0",
     "@mark1russell7/template-cli": "^0.2.0",
     "@size-limit/preset-small-lib": "^14.3.0",
