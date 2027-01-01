@@ -150,7 +150,7 @@
     "@mark1russell7/highways": "^0.25.0"
   },
   "devDependencies": {
-    "@mark1russell7/cue": "^9.0.0",
+    "@mark1russell7/cue": "^10.0.0",
     "@mark1russell7/layout-contract": "^0.12.1",
     "@mark1russell7/text": "^0.3.0",
     "@stryker-mutator/core": "10.1.1",
