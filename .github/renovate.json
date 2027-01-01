@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "The shared settings of mark1russell7 (template renovate/default), with the rules of ireko: a wait of 14 days after a release, and ranges that follow the new versions (bump).",
   "extends": ["github>mark1russell7/template//renovate/default"],
+  "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "14 days",
   "rangeStrategy": "bump",
   "packageRules": [
