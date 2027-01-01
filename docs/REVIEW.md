@@ -817,6 +817,23 @@ The time of a full layout where only the shapes pass differs, module / hand code
 | `pass-11111` | 11111 | 0.914 | 0.897 to 0.944 | 0.969 | In the limit |
 | `pass-mixed` | 923 | 0.818 | 0.743 to 0.922 | 1.054 | Too much noise |
 
+This table is older than the join of equal levels in `shape-vex.ts` and the long timing of two of its cases.
+
+- The join of equal levels before the shapes module (2027-01-01), each time as a ratio to the hand code. A local process changes between the two codes every few milliseconds, and each number is the middle of 3 processes. The computer had other work, so the numbers are not a gate:
+
+| Case | Without the join | With the join |
+|---|---|---|
+| Shape of 200 children, equal levels (`shape-200`) | 1.11 | 0.79 |
+| Shape of 12 children, equal levels (`shape-12`) | 1.10 | 0.83 |
+| Shape of 3 children, equal levels (`shape-3`) | 0.87 | 0.86 |
+| Shape of 200 children, different levels | 1.12 | 1.29 |
+| Shape of 12 children, different levels | 1.10 | 1.23 |
+| Full layout `pass-111` | 0.99 | 0.98 |
+| Full layout `pass-1111` | 1.01 | 0.99 |
+| Full layout `pass-mixed` | 0.99 | 1.01 |
+
+A join that makes no copies for different levels costs 6 percent more than no join there, and not 15 percent. It needs approximately 80 B more, and the size limit has no room for it.
+
 - Coverage of `src/core` and `src/svg`: 99.7 % of the statements, 99.1 % of the branches, 100 % of the functions and lines.
 - The property tests found three defects of the new core before the first commit. The test of the audit found one defect of the test itself.
 - P2 found two more defects with its tests. Trigonometry gave positions, for example `2e-14`, and some CSS parsers reject an exponent. The engine writes 0 for these values, but only for positions. A size can be very small, and it stays positive.

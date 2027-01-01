@@ -5,6 +5,7 @@
  *
  * The module sorts two cuts for each band, also when many bands have the same cuts. Children side by side have the same
  * levels, so `joinLevels` joins their bands first. The code of ireko removes equal cuts with a `Set` for the same reason.
+ * A row with no equal levels gets no gain, and it pays for the copies of its bands. `docs/REVIEW.md` has the times (§16.3).
  */
 import { at } from "../at.ts";
 import type { Size } from "../geometry.ts";

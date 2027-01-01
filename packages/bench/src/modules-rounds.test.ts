@@ -18,7 +18,7 @@ function scaled(factor: number): number | undefined {
 }
 
 describe("the computed rounds of the bench of the Vex modules", () => {
-  it("are enough for each case of 1,111 nodes, and with the long warm-up they are the first rounds, on each processor of the record and on a new one", () => {
+  it("are the first rounds for the record of today, on each processor of the record and on a new one", () => {
     const model = widthModel(NOISE_RUNS);
     for (const cpu of [...new Set(NOISE_RUNS.map((run) => run.cpu)), "a new processor"]) {
       const plan = roundPlan(model, cpu, NAMES, 10);

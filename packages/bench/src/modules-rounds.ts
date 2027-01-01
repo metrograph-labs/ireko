@@ -9,8 +9,9 @@
  * - `timedRounds` adds the rounds in small steps. It starts no step whose estimated end is after the limit of the total time.
  *
  * More rounds make the interval of the median narrower. They do not make the spread of one round smaller. Thus a case
- * with a spread above `MODULE_NOISE_CAP` still has no verdict. A longer warm-up can make the spread smaller: with
- * `LONG_TIMING`, the record asks for the first rounds only.
+ * with a spread above `MODULE_NOISE_CAP` still has no verdict. A longer warm-up can make the spread smaller. The one run of
+ * `layout-1111` with `LONG_TIMING` has a width of 0.022, so its count is the first rounds. `pass-1111` has no run with this
+ * timing yet, and its count is an estimate from the other cases.
  *
  * @packageDocumentation
  */

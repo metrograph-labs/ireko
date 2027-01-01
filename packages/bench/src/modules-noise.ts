@@ -7,7 +7,8 @@
  * A case with a different count of rounds goes in a row of its own.
  *
  * A width is the noise of a case with the timing of its run. When the timing of a case changes, remove its old widths. The
- * cases with `LONG_TIMING` have only the widths of runs with this timing.
+ * cases with `LONG_TIMING` have only the widths of runs with this timing. `pass-1111` and `pass-mixed` have no such run yet,
+ * so the model estimates `pass-1111` from the other cases. Add the widths of the next runs.
  *
  * @packageDocumentation
  */

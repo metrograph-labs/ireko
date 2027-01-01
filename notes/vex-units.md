@@ -48,7 +48,7 @@ Three changes of the prints give room. They are changes of Vex, not of ireko:
 3. The program `NODE_SHAPE` has the same loop for the rows and for the columns. One function for the two loops makes the
    print smaller.
 
-In an experiment with `shape`, the changes 1 and 2 left a growth of 387 B. That is 186 B over the room.
+In an experiment with `shape`, the changes 1 and 2 left a growth of 387 B, without the join of equal levels. That is 137 B over the room.
 
 ## The needs of the compiler, with the smallest example of each
 
